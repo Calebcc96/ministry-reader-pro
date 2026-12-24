@@ -1647,11 +1647,15 @@
     body.gpb-immersive #v10FabGroup {
       display: none !important;
     }
+    body.gpb-immersive #v10Viewport {
+      padding-top: calc(16px + env(safe-area-inset-top, 0px)) !important;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+    }
     body.gpb-immersive #v10Viewport.paged-mode {
       padding-top: calc(18px + env(safe-area-inset-top, 0px)) !important;
-      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
     }
-    body.gpb-immersive #v10ImmersivePagePill { display: inline-flex; }
+    body.gpb-immersive #v10ImmersivePagePill { display: none !important; }
     .v10-fab-group {
       position: fixed; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); right: 12px; z-index: 235;
       display: flex; align-items: center; gap: 6px; user-select: none;
@@ -2536,12 +2540,13 @@
 
   <div class="v10-footer">
     <span id="v10FooterLeft"></span>
-    <span id="v10FooterHint" style="padding-right:156px;">↕ 上下捲動｜↔ 左右滑換日/篇</span>
+    <span id="v10FooterHint" style="padding-right:196px;">↕ 上下捲動｜↔ 左右滑換日/篇</span>
   </div>
 
   <div id="v10ImmersivePagePill">1 / 1</div>
 
   <div class="v10-fab-group" id="v10FabGroup">
+    <button class="v10-fab" id="v10FabImmersive" onclick="V10.toggleImmersive(true)" title="沉浸閱讀（隱藏全部按鈕）" aria-label="沉浸閱讀" style="padding:7px 10px;">⛶</button>
     <button class="v10-fab" id="v10FabLang" onclick="V10.cycleLang()" title="切換 繁體 / 中英對照 / English">中英</button>
     <button class="v10-fab" onclick="openUnifiedSettings()" title="開啟閱讀設置">⚙️ 設置</button>
   </div>
@@ -2653,8 +2658,8 @@
     <button onclick="closeUnifiedSettings();V10.openDrawer('lib');">
       <span style="font-size:17px;">☰</span><span id="usFootTocLbl">全書庫總覽</span>
     </button>
-    <button onclick="V10.toggleTopBar();closeUnifiedSettings();">
-      <span style="font-size:17px;">📖</span><span id="usFootMidLbl">收合頂欄</span>
+    <button onclick="closeUnifiedSettings();V10.toggleImmersive(true);">
+      <span style="font-size:17px;">⛶</span><span id="usFootMidLbl">沉浸閱讀</span>
     </button>
     <button onclick="toggleUnifiedDayNight()">
       <span id="usDayNightIco" style="font-size:17px;">🌙</span><span id="usDayNightTxt">夜間</span>
@@ -5899,17 +5904,30 @@ function cyclePaperTheme() {
 }
 
 document.addEventListener('fullscreenchange', () => {
-  if (!document.fullscreenElement && STATE.isFullscreen && !window.IS_ANDROID_APK) {
-    STATE.isFullscreen = false;
-    document.body.classList.remove('reader-fullscreen');
-    const btn = document.getElementById('btnReaderFullscreen');
-    if (btn) btn.classList.remove('active');
+  if (!document.fullscreenElement && !window.IS_ANDROID_APK) {
+    if (STATE.isFullscreen) {
+      STATE.isFullscreen = false;
+      document.body.classList.remove('reader-fullscreen');
+      const btn = document.getElementById('btnReaderFullscreen');
+      if (btn) btn.classList.remove('active');
+    }
+    if (document.body.classList.contains('gpb-immersive') && window.innerWidth >= 900) {
+      V10.toggleImmersive(false);
+    }
   }
 });
 
 document.addEventListener('keydown', (ev) => {
-  if (ev.key === 'Escape' && STATE.isFullscreen) {
-    toggleReaderFullscreen(false);
+  if (ev.key === 'Escape') {
+    if (document.getElementById('enLinksSheet') && document.getElementById('enLinksSheet').classList.contains('open')) {
+      closeEnLinksSheet();
+      return;
+    }
+    if (document.body.classList.contains('gpb-immersive')) {
+      V10.toggleImmersive(false);
+      return;
+    }
+    if (STATE.isFullscreen) toggleReaderFullscreen(false);
   }
 });
 
@@ -8767,7 +8785,7 @@ function syncUnifiedSettingsUI() {
   const tocLbl = document.getElementById('usFootTocLbl');
   const midLbl = document.getElementById('usFootMidLbl');
   if (tocLbl) tocLbl.textContent = '全書庫總覽';
-  if (midLbl) midLbl.textContent = (typeof V10 !== 'undefined' && V10.topContentOpen) ? '收合頂部列' : '展開頂部列';
+  if (midLbl) midLbl.textContent = document.body.classList.contains('gpb-immersive') ? '退出沉浸' : '沉浸閱讀';
   const arBtn = document.getElementById('usAutoResumeBtn');
   if (arBtn) {
     arBtn.classList.toggle('active', !!STATE.autoResume);
@@ -9064,11 +9082,33 @@ const V10 = {
   },
 
   toggleImmersive(forceState) {
-    if (!this.isPagedMode()) return;
-    const next = typeof forceState === 'boolean' ? forceState : !document.body.classList.contains('gpb-immersive');
-    const keepPct = this.pagedTotal > 1 ? Math.round((this.pagedIdx / (this.pagedTotal - 1)) * 100) : 0;
+    const wasImm = document.body.classList.contains('gpb-immersive');
+    const next = typeof forceState === 'boolean' ? forceState : !wasImm;
+    if (next === wasImm) return;
+    const vp = document.getElementById('v10Viewport');
+    const isPaged = this.isPagedMode();
+    const keepPct = (isPaged && this.pagedTotal > 1) ? Math.round((this.pagedIdx / (this.pagedTotal - 1)) * 100) : 0;
+    const keepScrollTop = (!isPaged && vp) ? vp.scrollTop : 0;
     document.body.classList.toggle('gpb-immersive', next);
-    requestAnimationFrame(() => this.applyPagedLayout(false, keepPct));
+    if (window.AndroidApp && typeof window.AndroidApp.setFullscreen === 'function') {
+      try { window.AndroidApp.setFullscreen(next); } catch (e) {}
+    }
+    try {
+      if (next && !window.IS_ANDROID_APK && !document.fullscreenElement && document.documentElement && document.documentElement.requestFullscreen) {
+        // Keep optional: only request browser fullscreen when triggered on desktop widths to avoid jarring iOS Safari errors
+        if (window.innerWidth >= 900) document.documentElement.requestFullscreen().catch(() => {});
+      } else if (!next && document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    } catch (e) {}
+    if (isPaged) {
+      requestAnimationFrame(() => this.applyPagedLayout(false, keepPct));
+    } else if (vp) {
+      requestAnimationFrame(() => { vp.scrollTop = keepScrollTop; });
+    }
+    if (next) {
+      showToast(isPaged ? '已進入沉浸閱讀・點螢幕中央退出' : '已進入沉浸閱讀・輕點畫面任意處退出');
+    }
   },
 
   goPaged(delta) {
@@ -10908,11 +10948,15 @@ const V10 = {
   }, { passive: true });
   vp.addEventListener('touchcancel', () => { tracking = false; resetDrag(); }, { passive: true });
   vp.addEventListener('click', e => {
-    if (!V10.isOpen || !V10.isPagedMode()) return;
+    if (!V10.isOpen) return;
     if (Date.now() - lastDragAt < 350) return;
     if (e.target && e.target.closest && e.target.closest('button, a, mark, audio, input, textarea, summary, details, .verse-pill, .ch-ref-link, .cite-pill, .verse-toggle-btn, .chapter-row')) return;
     const sel = window.getSelection();
     if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
+    if (!V10.isPagedMode()) {
+      if (document.body.classList.contains('gpb-immersive')) V10.toggleImmersive(false);
+      return;
+    }
     const r = vp.getBoundingClientRect();
     const xRatio = (e.clientX - r.left) / Math.max(1, r.width);
     if (xRatio < 0.22) V10.goPaged(-1);
