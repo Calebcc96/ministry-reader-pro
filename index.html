@@ -1450,8 +1450,8 @@
     }
     .ch-ref-link:hover, .ch-ref-link:active { background: var(--p-chip-bg); border-radius: 3px; }
     .cite-pill {
-      display: inline; padding: 1px 4px; margin: 0; border-radius: 5px;
-      font: inherit; font-size: 0.9em; cursor: pointer; text-align: left;
+      display: inline; padding: 0 2px; margin: 0; border-radius: 4px;
+      font: inherit; font-size: 0.86em; cursor: pointer; text-align: left;
       background: rgba(180, 130, 50, 0.11); color: inherit;
       border: 1px solid rgba(180, 130, 50, 0.44); vertical-align: baseline;
       white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone;
@@ -3465,8 +3465,8 @@ function applyPaperAndFont() {
   document.body.classList.remove('paper-white', 'paper-ivory', 'paper-warm', 'paper-green', 'paper-dark', 'paper-default');
   document.body.classList.add('paper-' + t);
   if (t !== 'dark') STATE.lastLightPaper = t;
-  const fzNum = Math.max(10, Math.min(28, Number(STATE.fontSize) || 19));
-  const uiScale = Number((fzNum >= 19 ? Math.min(1.38, 1 + (fzNum - 19) * 0.042) : Math.max(0.82, 1 + (fzNum - 19) * 0.02)).toFixed(3));
+  const fzNum = Math.max(10, Math.min(35, Number(STATE.fontSize) || 19));
+  const uiScale = Number((fzNum >= 19 ? Math.min(1.40, 1 + (fzNum - 19) * 0.042) : Math.max(0.82, 1 + (fzNum - 19) * 0.02)).toFixed(3));
   document.documentElement.style.setProperty('--reader-font-size', fzNum + 'px');
   document.documentElement.style.setProperty('--ui-scale', String(uiScale));
   document.documentElement.style.setProperty('--reader-line-height', String(STATE.lineHeight || 1.92));
@@ -3517,7 +3517,7 @@ function setPaperTheme(theme) {
 }
 
 function changeFontSize(delta) {
-  STATE.fontSize = Math.max(10, Math.min(28, (STATE.fontSize || 19) + delta));
+  STATE.fontSize = Math.max(10, Math.min(35, (STATE.fontSize || 19) + delta));
   localStorage.setItem('ministry_font_size', String(STATE.fontSize));
   applyPaperAndFont();
   const fv = document.getElementById('usFontSizeVal');
@@ -7720,7 +7720,7 @@ const SmartRefs = (() => {
     ['約翰二書',63],['約翰貳書',63],['約貳',63],
     ['約翰三書',64],['約翰參書',64],['約參',64],
     ['約翰福音',43],['約翰',43],['約',43],
-    ['使徒行傳',44],['徒',44],
+    ['使徒行傳',44],['行傳',44],['徒',44],
     ['羅馬書',45],['羅馬',45],['羅',45],
     ['哥林多前書',46],['哥林多前',46],['林前',46],
     ['哥林多後書',47],['哥林多後',47],['林後',47],
@@ -7747,7 +7747,7 @@ const SmartRefs = (() => {
   const ABBR_NAMES = [
     ['撒上',9],['撒下',10],['王上',11],['王下',12],['代上',13],['代下',14],
     ['林前',46],['林後',47],['帖前',52],['帖後',53],['提前',54],['提後',55],
-    ['彼前',60],['彼後',61],['約壹',62],['約貳',63],['約參',64],
+    ['彼前',60],['彼後',61],['約壹',62],['約貳',63],['約參',64],['行傳',44],
     ['創',1],['出',2],['利',3],['民',4],['申',5],['書',6],['士',7],['得',8],
     ['拉',15],['尼',16],['斯',17],['伯',18],['詩',19],['箴',20],['傳',21],['歌',22],
     ['賽',23],['耶',24],['哀',25],['結',26],['但',27],['何',28],['珥',29],['摩',30],
@@ -7764,7 +7764,7 @@ const SmartRefs = (() => {
   const RE_CITE = /[（(]((?:李常受文集|倪柝聲文集|倪氏文集)[^）)]{2,90})[）)]/g;
   const RE_BRK_V = /[〔\[]\s*([0-9~～\-–、，,;；\s上下節]+)\s*[〕\]]/g;
   const RE_CTX_CH_V = /([（(〔\[,，;；、參]\s*)([一二三四五六七八九十百○〇]{1,4})\s*(\d+)(?:上|下)?(?:\s*[~～\-–]\s*(\d+)(?:上|下)?)?((?:\s*[、，,]\s*\d+(?:上|下)?(?:\s*[~～\-–]\s*\d+(?:上|下)?)?)*)/g;
-  const RE_CTX_PROSE_CH_V = /([；，、。：（(參見看讀及與和]\s*)([一二三四五六七八九十百\d]{1,3})\s*(章|篇)\s*([一二三四五六七八九十百\d]{1,3})(?:\s*(?:至|到|~|～|\-|–)\s*([一二三四五六七八九十百\d]{1,3}))?\s*節(?!課|車|日|目|段|度|操|拍|慶|氣|省|約|制|奏|電)/g;
+  const RE_CTX_PROSE_CH_V = /(^|[；，、。：（(參見看讀及與和是在由從將把]\s*)([一二三四五六七八九十百\d]{1,3})\s*(章|篇)\s*([一二三四五六七八九十百\d]{1,3})(?:\s*(?:至|到|~|～|\-|–)\s*([一二三四五六七八九十百\d]{1,3}))?\s*節(?!課|車|日|目|段|度|操|拍|慶|氣|省|約|制|奏|電)/g;
   const RE_SEC_V = /(在|第|看|讀|見|講|說|到|從|由|至|於|章|篇|及|與|和|，|。|；|、|（|\(|\s)\s*(?:第\s*)?(\d+|[一二三四五六七八九十]{1,3})(?:\s*(?:至|到|~|～|\-|–)\s*(\d+|[一二三四五六七八九十]{1,3}))?\s*節(?!一節|課|車|日|目|段|度|操|拍|慶|氣|省|約|制|奏|電)/g;
 
   function maxVerse(book, ch) {
@@ -8125,7 +8125,7 @@ function _polishEnHtml(raw) {
   const h = escHtml(raw);
   // Single-pass token glue (no nested spans!): keeps short parentheticals like "(including satisfaction)"
   // and trailing/leading punctuation tightly attached to their words.
-  return h.replace(/\(([A-Za-z0-9.,;:'"\-\u2013\u2014 ]{1,28})\)|([(\[{“‘][A-Za-z0-9]+)|([A-Za-z0-9]+[)\]}”’.,;:!?]+)/g, '<span class="nw">$&</span>');
+  return h.replace(/([(\[{“‘][A-Za-z0-9]+)|([A-Za-z0-9]+[)\]}”’.,;:!?]+)/g, '<span class="nw">$&</span>');
 }
 
 function _glueVersePillsHtml(html) {
