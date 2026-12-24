@@ -1806,6 +1806,58 @@
     }
     #canduSheet.open { transform: translate(-50%, 0); }
 
+    #enLinksSheetBackdrop { position: fixed; inset: 0; z-index: 336; background: rgba(0,0,0,0.42); display: none; }
+    #enLinksSheetBackdrop.open { display: block; }
+    #enLinksSheet {
+      position: fixed; bottom: 0; left: 50%; transform: translate(-50%, 100%);
+      width: 100%; max-width: 700px; max-height: 75vh; overflow-y: auto; z-index: 345;
+      background: var(--panel-solid); color: var(--panel-fg);
+      border-top: 1px solid var(--panel-border); border-radius: 18px 18px 0 0;
+      padding: 14px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -8px 32px rgba(0,0,0,0.28);
+      transition: transform 0.2s ease;
+    }
+    #enLinksSheet.open { transform: translate(-50%, 0); }
+    .en-ext-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; text-align: left; text-decoration: none; box-sizing: border-box;
+      padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--panel-border); background: var(--panel-bg);
+      color: var(--panel-fg); cursor: pointer; font-family: inherit;
+    }
+    .en-ext-item:active { opacity: 0.78; transform: scale(0.99); }
+    .en-ext-main { min-width: 0; flex: 1; }
+    .en-ext-title {
+      font-size: calc(13.5px * min(var(--ui-scale, 1), 1.3)); font-weight: 700;
+      color: var(--panel-fg); line-height: 1.35; overflow-wrap: anywhere;
+    }
+    .en-ext-sub {
+      font-size: calc(11.5px * min(var(--ui-scale, 1), 1.25)); color: var(--panel-muted);
+      margin-top: 2px; line-height: 1.35; overflow-wrap: anywhere;
+    }
+    .en-ext-badge {
+      flex-shrink: 0; padding: 3px 8px; border-radius: 999px;
+      font-size: calc(11px * min(var(--ui-scale, 1), 1.2)); font-weight: 700;
+      background: var(--panel-pill-active); color: var(--panel-pill-active-fg);
+      white-space: nowrap;
+    }
+    .en-ext-note {
+      font-size: calc(11.5px * min(var(--ui-scale, 1), 1.22)); color: var(--panel-muted);
+      line-height: 1.5; margin-top: 8px; padding-top: 8px;
+      border-top: 1px dashed var(--panel-border);
+    }
+    .vs-en-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px;
+    }
+    .vs-en-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--panel-border); background: var(--panel-bg);
+      color: var(--panel-accent); font-size: calc(12px * min(var(--ui-scale, 1), 1.25));
+      font-weight: 700; text-decoration: none; font-family: inherit;
+    }
+    .vs-en-btn:active { opacity: 0.78; }
+
     /* Explicit text selection enabled on iOS Safari / WKWebView */
     #v10Content, #v10Content .zh-txt, #v10Content .en-txt, #readerBody, #readerBody .block-content {
       user-select: text;
@@ -2628,6 +2680,16 @@
     <button class="v10-btn" onclick="closeCanduSheet()">關閉 ✕</button>
   </div>
   <div id="canduSheetBody" style="display:flex;flex-direction:column;gap:7px;"></div>
+</div>
+
+<!-- Shared EN 英文對照 External Links Bottom Sheet -->
+<div id="enLinksSheetBackdrop" onclick="closeEnLinksSheet()"></div>
+<div id="enLinksSheet" role="dialog" aria-label="英文對照外連">
+  <div class="vs-head">
+    <span class="vs-title" id="enLinksSheetTitle">↗ EN 英文對照</span>
+    <button class="v10-btn" onclick="closeEnLinksSheet()">關閉 ✕</button>
+  </div>
+  <div id="enLinksSheetBody" style="display:flex;flex-direction:column;gap:8px;"></div>
 </div>
 
 <!-- Shared Main Reader ☰ 總覽 Drawer (倪／李文集, 生命讀經, 聖經, 詩歌跳號) -->
@@ -7595,8 +7657,14 @@ async function openVerseSheet(key, label, ev, opts = null) {
       }
     } catch (e) {}
   }
+  const _kp = String(key || '').split(':').map(Number);
+  const _enB = (_kp.length >= 2 && _kp[0] >= 1 && _kp[0] <= 66 && _kp[1] >= 1) ? EnLinks.bibleUrls(_kp[0], _kp[1]) : null;
+  const enRefRow = _enB ? `<div class="vs-en-row">
+      <a class="vs-en-btn" href="${escHtml(_enB.rcvText)}" target="_blank" rel="noopener noreferrer" onclick="EnLinks.openUrl('${escHtml(_enB.rcvText)}', event)">↗ EN 經文（官方）</a>
+      <a class="vs-en-btn" href="${escHtml(_enB.brNote)}" target="_blank" rel="noopener noreferrer" onclick="EnLinks.openUrl('${escHtml(_enB.brNote)}', event)">↗ EN 註解（bibleread）</a>
+    </div>` : '';
   if (!data || !data.rows || !data.rows.length) {
-    bodyEl.innerHTML = '<div style="padding:12px 0;color:var(--panel-muted);font-size:13px;">暫未收錄此節經文（或目前為離線狀態）。</div>';
+    bodyEl.innerHTML = `${enRefRow}<div style="padding:10px 0;color:var(--panel-muted);font-size:13px;">暫未收錄此節經文（或目前為離線狀態）。</div>`;
     return;
   }
   const bookShort = String(data.title || '').replace(/ 第\d+[章篇]/, '');
@@ -7607,7 +7675,7 @@ async function openVerseSheet(key, label, ev, opts = null) {
     ? `<button type="button" class="vs-open-ch-btn" onclick="openBibleChapterFull(${opts.book},${opts.ch})">📖 開啟完整一章（${escHtml(bookShort)} 第${opts.ch}${opts.book === 19 ? '篇' : '章'}） →</button>`
     : '';
   bodyEl.innerHTML = `
-    ${openChBtn}
+    ${openChBtn}${enRefRow}
     <div>
       ${data.rows.map(r => `<div style="margin-bottom:6px;"><strong style="color:var(--panel-accent);margin-right:5px;">${multiCh ? r.c + ':' : ''}${r.v}</strong>${fmtVerseFootnotes(r.text)}</div>`).join('')}
     </div>
@@ -7621,6 +7689,193 @@ async function openVerseSheet(key, label, ev, opts = null) {
 }
 
 
+
+// ==================== EnLinks: External English Reference Links ====================
+const EnLinks = {
+  RCV_BOOKS: [
+    '01_Genesis','02_Exodus','03_Leviticus','04_Numbers','05_Deuteronomy','06_Joshua','07_Judges','08_Ruth',
+    '09_1Samuel','10_2Samuel','11_1Kings','12_2Kings','13_1Chronicles','14_2Chronicles','15_Ezra','16_Nehemiah','17_Esther',
+    '18_Job','19_Psalms','20_Proverbs','21_Ecclesiastes','22_SongofSongs','23_Isaiah','24_Jeremiah','25_Lamentations',
+    '26_Ezekiel','27_Daniel','28_Hosea','29_Joel','30_Amos','31_Obadiah','32_Jonah','33_Micah','34_Nahum','35_Habakkuk',
+    '36_Zephaniah','37_Haggai','38_Zechariah','39_Malachi','40_Matthew','41_Mark','42_Luke','43_John','44_Acts','45_Romans',
+    '46_1Corinthians','47_2Corinthians','48_Galatians','49_Ephesians','50_Philippians','51_Colossians','52_1Thessalonians',
+    '53_2Thessalonians','54_1Timothy','55_2Timothy','56_Titus','57_Philemon','58_Hebrews','59_James','60_1Peter','61_2Peter',
+    '62_1John','63_2John','64_3John','65_Jude','66_Revelation'
+  ],
+  BR_BIBLE: [
+    'genesis','exodus','leviticus','numbers','deuteronomy','joshua','judges','ruth',
+    'first-samuel','second-samuel','first-kings','second-kings','first-chronicles','second-chronicles','ezra','nehemiah','esther',
+    'job','psalms','proverbs','ecclesiastes','song-of-songs','isaiah','jeremiah','lamentations',
+    'ezekiel','daniel','hosea','joel','amos','obadiah','jonah','micah','nahum','habakkuk',
+    'zephaniah','haggai','zechariah','malachi','the-gospel-according-to-matthew','the-gospel-according-to-mark',
+    'the-gospel-according-to-luke','the-gospel-according-to-john','the-acts-of-the-apostles','the-epistle-of-paul-to-the-romans',
+    'the-first-epistle-of-paul-to-the-corinthians','the-second-epistle-of-paul-to-the-corinthians','the-epistle-of-paul-to-the-galatians',
+    'the-epistle-of-paul-to-the-ephesians','the-epistle-of-paul-to-the-philippians','the-epistle-of-paul-to-the-colossians',
+    'the-first-epistle-of-paul-to-the-thessalonians','the-second-epistle-of-paul-to-the-thessalonians','the-first-epistle-of-paul-to-timothy',
+    'the-second-epistle-of-paul-to-timothy','the-epistle-of-paul-to-titus','the-epistle-of-paul-to-philemon','the-epistle-to-the-hebrews',
+    'the-epistle-of-james','the-first-epistle-of-peter','the-second-epistle-of-peter','the-first-epistle-of-john',
+    'the-second-epistle-of-john','the-third-epistle-of-john','the-epistle-of-jude','revelation'
+  ],
+  BIBLE8_RANGES: [[1,50],[51,90],[91,117],[118,153],[154,187],[188,211],[212,232],[233,236],[237,267],[268,291],[292,313],[314,338],[339,367],[368,403],[404,413],[414,426],[427,436],[437,478],[479,628],[629,659],[660,671],[672,679],[680,745],[746,797],[798,802],[803,850],[851,862],[863,876],[877,879],[880,888],[889,889],[890,893],[894,900],[901,903],[904,906],[907,909],[910,911],[912,925],[926,929],[930,957],[958,973],[974,997],[998,1018],[1019,1046],[1047,1062],[1063,1078],[1079,1091],[1092,1097],[1098,1103],[1104,1107],[1108,1111],[1112,1116],[1117,1119],[1120,1125],[1126,1129],[1130,1132],[1133,1133],[1134,1146],[1147,1151],[1152,1156],[1157,1159],[1160,1164],[1165,1165],[1166,1166],[1167,1167],[1168,1189]],
+  SMDJ8_RANGES: [[1,120,"life-study-of-genesis","Genesis"],[121,305,"life-study-of-exodus","Exodus"],[306,369,"life-study-of-leviticus","Leviticus"],[370,422,"life-study-of-numbers","Numbers"],[423,452,"life-study-of-deuteronomy","Deuteronomy"],[453,467,"life-study-of-joshua","Joshua"],[468,477,"life-study-of-judges","Judges"],[478,485,"life-study-of-ruth","Ruth"],[486,523,"life-study-of-1-samuel","1 & 2 Samuel"],[524,546,"life-study-of-1-kings","1 & 2 Kings"],[547,559,"life-study-of-1-chronicles","1 & 2 Chronicles"],[560,564,"life-study-of-ezra","Ezra"],[565,569,"life-study-of-nehemiah","Nehemiah"],[570,572,"life-study-of-esther","Esther"],[573,610,"life-study-of-job","Job"],[611,655,"life-study-of-psalms","Psalms"],[656,663,"life-study-of-proverbs","Proverbs"],[664,665,"life-study-of-ecclesiastes","Ecclesiastes"],[666,675,"life-study-of-song-of-songs","Song of Songs"],[676,729,"life-study-of-isaiah","Isaiah"],[730,769,"life-study-of-jeremiah","Jeremiah"],[770,773,"life-study-of-lamentations","Lamentations"],[774,800,"life-study-of-ezekiel","Ezekiel"],[801,817,"life-study-of-daniel","Daniel"],[818,826,"life-study-of-hosea","Hosea"],[827,833,"life-study-of-joel","Joel"],[834,836,"life-study-of-amos","Amos"],[837,837,"life-study-of-obadiah","Obadiah"],[838,838,"life-study-of-jonah","Jonah"],[839,842,"life-study-of-micah","Micah"],[843,843,"life-study-of-nahum","Nahum"],[844,846,"life-study-of-habakkuk","Habakkuk"],[847,847,"life-study-of-zephaniah","Zephaniah"],[848,848,"life-study-of-haggai","Haggai"],[849,863,"life-study-of-zechariah","Zechariah"],[864,867,"life-study-of-malachi","Malachi"],[868,939,"life-study-of-matthew","Matthew"],[940,1009,"life-study-of-mark","Mark"],[1010,1088,"life-study-of-luke","Luke"],[1089,1139,"life-study-of-john","John"],[1140,1211,"life-study-of-acts","Acts"],[1212,1280,"life-study-of-romans","Romans"],[1281,1349,"life-study-of-1-corinthians","1 Corinthians"],[1350,1408,"life-study-of-2-corinthians","2 Corinthians"],[1409,1454,"life-study-of-galatians","Galatians"],[1455,1551,"life-study-of-ephesians","Ephesians"],[1552,1613,"life-study-of-philippians","Philippians"],[1614,1678,"life-study-of-colossians","Colossians"],[1679,1702,"life-study-of-1-thessalonians","1 Thessalonians"],[1703,1709,"life-study-of-2-thessalonians","2 Thessalonians"],[1710,1721,"life-study-of-1-timothy","1 Timothy"],[1722,1729,"life-study-of-2-timothy","2 Timothy"],[1730,1735,"life-study-of-titus","Titus"],[1736,1737,"life-study-of-philemon","Philemon"],[1738,1806,"life-study-of-hebrews","Hebrews"],[1807,1820,"life-study-of-james","James"],[1821,1854,"life-study-of-1-peter","1 Peter"],[1855,1867,"life-study-of-2-peter","2 Peter"],[1868,1907,"life-study-of-1-john","1 John"],[1908,1909,"life-study-of-2-john","2 John"],[1910,1911,"life-study-of-3-john","3 John"],[1912,1916,"life-study-of-jude","Jude"],[1917,1984,"life-study-of-revelation","Revelation"]],
+  bibleUrls(bookIdx, ch) {
+    const bi = Number(bookIdx), c = Number(ch);
+    if (!bi || bi < 1 || bi > 66 || !c || c < 1) return null;
+    const rcv = this.RCV_BOOKS[bi - 1];
+    const br = this.BR_BIBLE[bi - 1];
+    const enName = rcv.slice(3).replace(/^([123])/, '$1 ').replace('SongofSongs', 'Song of Songs');
+    return {
+      bookIdx: bi,
+      ch: c,
+      label: `${enName} ${c}`,
+      rcvText: `https://text.recoveryversion.bible/${rcv}_${c}.htm`,
+      brNote: `https://bibleread.online/note/${br}/${c}/`,
+      brText: `https://bibleread.online/bible/${br}/${c}/`
+    };
+  },
+  parseBible8(url) {
+    const m = String(url || '').match(/bible8\/(\d{1,4})\.html/);
+    if (!m) return null;
+    const n = parseInt(m[1], 10);
+    for (let i = 0; i < this.BIBLE8_RANGES.length; i++) {
+      const [s, e] = this.BIBLE8_RANGES[i];
+      if (n >= s && n <= e) return this.bibleUrls(i + 1, n - s + 1);
+    }
+    return null;
+  },
+  parseSmdj8(url) {
+    const m = String(url || '').match(/smdj8\/(\d{1,4})\.html/);
+    if (!m) return null;
+    const n = parseInt(m[1], 10);
+    for (let i = 0; i < this.SMDJ8_RANGES.length; i++) {
+      const [s, e, slug, label] = this.SMDJ8_RANGES[i];
+      if (n >= s && n <= e) {
+        const msg = n - s + 1;
+        return {
+          msg,
+          slug,
+          label: `Life-Study of ${label}, Msg. ${msg}`,
+          brUrl: `https://bibleread.online/life-study-of-the-bible/${slug}/${msg}/`,
+          mbSearch: `https://www.ministrybooks.org/search/?q=${encodeURIComponent('Life-study of ' + label.replace('1 & 2 ', '1 '))}`
+        };
+      }
+    }
+    return null;
+  },
+  openUrl(url, ev) {
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    const u = String(url || '').trim();
+    if (!/^https?:\/\//i.test(u)) return;
+    try {
+      if (window.AndroidApp && typeof window.AndroidApp.openExternalUrl === 'function') {
+        window.AndroidApp.openExternalUrl(u);
+        return;
+      }
+    } catch (e) {}
+    const w = window.open(u, '_blank', 'noopener,noreferrer');
+    if (!w) {
+      const a = document.createElement('a');
+      a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+  },
+  getForCurrent() {
+    const key = normalizeItemUrl(STATE.currentItemKey || '');
+    const art = STATE.currentArticle || {};
+    const items = [];
+    let title = '↗ EN 英文對照';
+    let note = '需連接網絡・點擊將於外部瀏覽器開啟（非離線內建內容）。';
+
+    if (V10.mode === 'article' && key.startsWith('bible8/')) {
+      const b = this.parseBible8(key);
+      if (b) {
+        title = `↗ EN・${b.label}`;
+        items.push({ title: `Recovery Version 經文（${b.label}）`, sub: 'text.recoveryversion.bible（官方純經文）', badge: '官方', url: b.rcvText });
+        items.push({ title: `Recovery Version 註解與串珠（${b.label}）`, sub: 'bibleread.online/note（第三方・免登入含註解）', badge: '註解', url: b.brNote });
+        items.push({ title: `Recovery Version 經文（${b.label}）`, sub: 'bibleread.online/bible（第三方・含對照）', badge: '經文', url: b.brText });
+      }
+    } else if (V10.mode === 'article' && key.startsWith('smdj8/')) {
+      const ls = this.parseSmdj8(key);
+      if (ls) {
+        title = `↗ EN・${ls.label}`;
+        items.push({ title: ls.label, sub: 'bibleread.online（第三方・免登入全文）', badge: '全文', url: ls.brUrl });
+        items.push({ title: 'LSM ministrybooks.org 搜尋', sub: '官方線上書庫搜尋對應卷冊', badge: '官方', url: ls.mbSearch });
+        note = '撒母耳記／列王紀／歷代志在英文站合併為 1 Samuel / 1 Kings / 1 Chronicles 編號，與中文篇數 1:1 對應。需連接網絡・於外部瀏覽器開啟。';
+      } else {
+        items.push({ title: 'Life-Study of the Bible（全部 66 卷）', sub: 'bibleread.online（第三方・免登入）', badge: '目錄', url: 'https://bibleread.online/life-study-of-the-bible/' });
+        items.push({ title: 'ministrybooks.org 搜尋 Life-Study', sub: '官方線上書庫', badge: '官方', url: 'https://www.ministrybooks.org/search/?q=Life-study' });
+      }
+    } else if (V10.mode === 'article' && key.startsWith('sg/')) {
+      const mDa = key.match(/^sg\/da\/da(\d+)\.htm$/i);
+      const mEn = key.match(/^sg\/en\/hymns\/(\d+)\.htm$/i);
+      const mOtherEn = /^sg\/(ns|nt|lb|ec)\//i.test(key);
+      if (mDa) {
+        const num = parseInt(mDa[1], 10);
+        title = `↗ EN・大本詩歌 #${num}`;
+        items.push({ title: `Hymnal.net 中文大本 #${num}（附英文對應）`, sub: `hymnal.net/en/hymn/ch/${num}`, badge: '詩歌', url: `https://www.hymnal.net/en/hymn/ch/${num}` });
+        items.push({ title: 'Hymnal.net 首頁（搜尋詩歌）', sub: 'hymnal.net（可查英文版、琴譜與音檔）', badge: '搜尋', url: 'https://www.hymnal.net/' });
+      } else if (mEn) {
+        const num = parseInt(mEn[1], 10);
+        title = `↗ EN・Hymns #${num}`;
+        items.push({ title: `Hymnal.net Hymns #${num}`, sub: `hymnal.net/en/hymn/h/${num}（琴譜・和弦・音檔）`, badge: '詩歌', url: `https://www.hymnal.net/en/hymn/h/${num}` });
+        note = '此首英文歌詞已內建於本 App（可離線閱讀）；外連可開啟琴譜、和弦及音檔。';
+      } else {
+        title = '↗ EN・詩歌外部查詢';
+        items.push({ title: 'Hymnal.net 首頁（搜尋中英文詩歌）', sub: 'hymnal.net（涵蓋大本／補充本／新歌等）', badge: '詩歌', url: 'https://www.hymnal.net/' });
+        if (mOtherEn) note = '此首英文歌詞已內建於本 App（可離線閱讀）；外連可開啟 Hymnal.net 查詢琴譜與音檔。';
+      }
+    } else if (V10.mode === 'article' && key.startsWith('Nee/')) {
+      title = '↗ EN・倪柝聲文集（CWWN）';
+      items.push({ title: 'ministrybooks.org 搜尋 Watchman Nee', sub: '官方線上書庫（全套倪集免費線上閱讀）', badge: '官方', url: 'https://www.ministrybooks.org/search/?q=Watchman+Nee' });
+      items.push({ title: 'ministrybooks.org 全部書目 A–Z', sub: '按英文書名瀏覽倪柝聲著作', badge: '目錄', url: 'https://www.ministrybooks.org/books/?t=ALL' });
+      items.push({ title: 'bibleread.online 倪柝聲／李常受書庫', sub: '第三方・免登入收錄部分倪集與經典單行本', badge: '書庫', url: 'https://bibleread.online/all-books-by-Watchman-Nee-and-Witness-Lee/' });
+    } else if (V10.mode === 'article' && key.startsWith('Lee8/')) {
+      title = '↗ EN・李常受文集（CWWL）';
+      items.push({ title: 'ministrybooks.org 搜尋 CWWL', sub: '官方線上書庫（全文需訂閱 ministrybooks.org）', badge: '官方', url: 'https://www.ministrybooks.org/search/?q=CWWL' });
+      items.push({ title: 'ministrybooks.org 全部書目 A–Z', sub: '按英文書名查詢', badge: '目錄', url: 'https://www.ministrybooks.org/books/?t=ALL' });
+    } else {
+      const meta = (V10.mode === '7cth' && V10.confMeta) ? V10.confMeta : {};
+      const enTitle = String(meta.title_en || '').trim();
+      const rawTitle = enTitle || (getField(art, 'title') || '').replace(/[^A-Za-z0-9\s\-]/g, ' ').trim();
+      const q = rawTitle && /[A-Za-z]{3,}/.test(rawTitle) ? rawTitle.slice(0, 60) : 'Morning Revival';
+      title = V10.mode === '7cth' ? '↗ EN・特會／晨興英文查詢' : '↗ EN・英文職事書報查詢';
+      items.push({ title: `ministrybooks.org 搜尋「${q}」`, sub: '官方線上書庫（Watchman Nee / Witness Lee）', badge: '官方', url: `https://www.ministrybooks.org/search/?q=${encodeURIComponent(q)}` });
+      items.push({ title: 'Recovery Version 英文聖經（官方）', sub: 'text.recoveryversion.bible（全 66 卷純經文）', badge: '聖經', url: 'https://text.recoveryversion.bible/' });
+      items.push({ title: 'bibleread.online 英文生命讀經／聖經註解', sub: '第三方・免登入閱讀', badge: '註解', url: 'https://bibleread.online/life-study-of-the-bible/' });
+      if (V10.mode === '7cth') note = '2018–2020 及 2025–2026 部分晨興／綱目已內建英文；其余年份可透過官方網站查詢。需連接網絡・於外部瀏覽器開啟。';
+    }
+    return { title, items, note };
+  }
+};
+
+function openEnLinksSheet(ev) {
+  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+  const sheet = document.getElementById('enLinksSheet');
+  const bd = document.getElementById('enLinksSheetBackdrop');
+  const tEl = document.getElementById('enLinksSheetTitle');
+  const bEl = document.getElementById('enLinksSheetBody');
+  if (!sheet || !bd) return;
+  const info = EnLinks.getForCurrent();
+  tEl.textContent = info.title || '↗ EN 英文對照';
+  bEl.innerHTML = info.items.map(it => `
+    <a class="en-ext-item" href="${escHtml(it.url)}" target="_blank" rel="noopener noreferrer" onclick="EnLinks.openUrl('${escHtml(it.url).replace(/'/g, '&#39;')}', event)">
+      <div class="en-ext-main">
+        <div class="en-ext-title">${escHtml(it.title)}</div>
+        <div class="en-ext-sub">${escHtml(it.sub)}</div>
+      </div>
+      <span class="en-ext-badge">${escHtml(it.badge)} ↗</span>
+    </a>
+  `).join('') + (info.note ? `<div class="en-ext-note">${escHtml(info.note)}</div>` : '');
+  bd.classList.add('open');
+  sheet.classList.add('open');
+}
+
+function closeEnLinksSheet() {
+  const s = document.getElementById('enLinksSheet');
+  const b = document.getElementById('enLinksSheetBackdrop');
+  if (s) s.classList.remove('open');
+  if (b) b.classList.remove('open');
+}
 
 // ==================== SmartRefs: Context-Aware Bible & Verified 文集 Citations ====================
 window._BIBLE_CH_META = [[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26],[22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38],[17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34],[54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13],[46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12],[18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33],[36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25],[22,23,18,22],[28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,42,15,23,29,22,44,25,12,25,11,31,13],[27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25],[53,46,28,34,18,38,51,66,28,29,42,33,34,30,34,34,24,46,21,43,29,53],[18,25,27,44,27,33,20,29,37,36,21,21,25,29,37,20,41,37,37,20,25,20,37,20,30],[54,55,24,43,26,81,40,40,44,14,47,40,14,17,29,43,27,17,19,8,30,19,32,31,31,32,34,21,30],[17,18,17,22,14,42,22,18,30,19,23,15,22,15,19,14,19,34,11,37,20,12,21,26,28,22,8,26,36,27,21,32,24,33,27,23],[11,70,13,24,17,22,28,36,15,44],[11,20,32,23,19,19,73,18,38,39,36,47,31],[22,23,15,17,14,14,10,17,32,3],[22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,24,34,17],[6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6],[33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31],[18,26,22,16,20,12,29,17,18,20,10,14],[17,17,11,16,16,13,13,14],[31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24],[19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34],[22,22,66,22,22],[28,10,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35],[21,49,30,37,31,28,28,27,27,21,45,13],[11,23,5,19,15,11,16,14,17,15,12,14,16,9],[20,32,21],[15,16,15,13,27,14,17,14,15],[21],[17,10,10,11],[16,13,12,13,15,16,20],[15,13,19],[17,20,19],[18,15,20],[15,23],[21,13,10,14,11,15,14,23,17,12,17,14,9,21],[14,17,18,6],[25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20],[45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20],[80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53],[51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25],[26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31],[32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27],[31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24],[24,17,18,18,21,18,16,24,15,18,33,21,14],[24,21,29,31,26,18],[23,22,21,32,33,24],[30,30,21,23],[29,23,25,18],[10,20,13,18,28],[12,17,18],[20,15,16,16,25,20],[18,26,17,22],[16,15,15],[25],[14,18,19,16,14,20,28,13,28,39,40,29,25],[27,26,18,17,20],[25,25,22,19,14],[21,22,18],[10,29,24,21,21],[13],[13],[25],[20,29,22,11,14,17,17,13,21,11,19,18,18,20,8,21,18,24,21,15,27,21]];
@@ -9079,7 +9334,8 @@ const V10 = {
         isHymn ? `<button class="v10-comp-btn" onclick="V10.openDrawer('msgs')">🔢 跳號</button>` : `<button class="v10-comp-btn" onclick="V10.openDrawer('msgs')">📑 目錄</button>`,
         `<button class="v10-comp-btn ${isBm ? 'active' : ''}" onclick="toggleBookmarkCurrent()">${isBm ? '🔖 已書籤' : '🔖 書籤'}</button>`,
         !isToc ? `<button class="v10-comp-btn ${isPin ? 'active' : ''}" id="btnPinToWidget" onclick="togglePinCurrentReading()">${isPin ? '📌 已釘選' : '📌 釘選'}</button>` : '',
-        `<button class="v10-comp-btn" onclick="V10.notesTab='cur';V10.openDrawer('notes')">🖍️ ${hlCnt}</button>`
+        `<button class="v10-comp-btn" onclick="V10.notesTab='cur';V10.openDrawer('notes')">🖍️ ${hlCnt}</button>`,
+        `<button class="v10-comp-btn" id="btnEnExt" onclick="openEnLinksSheet()" title="開啟英文對照外部連結">↗ EN</button>`
       ].join('');
     }
   },
@@ -9110,9 +9366,9 @@ const V10 = {
     const fabLang = document.getElementById('v10FabLang');
     if (fabLang) {
       const shortLang = { zh: '繁', bi: '中英', en: 'EN' };
-      fabLang.textContent = shortLang[STATE.langMode || 'bi'] || '中英';
-      fabLang.style.opacity = hasEn ? '1' : '0.45';
-      fabLang.title = hasEn ? '切換 繁體 / 中英對照 / English' : '此篇暫無英文對照';
+      fabLang.textContent = hasEn ? (shortLang[STATE.langMode || 'bi'] || '中英') : 'EN↗';
+      fabLang.style.opacity = hasEn ? '1' : '0.88';
+      fabLang.title = hasEn ? '切換 繁體 / 中英對照 / English' : '開啟英文對照外部連結';
     }
 
     if (isToc) {
@@ -9691,9 +9947,9 @@ const V10 = {
     const hasEn = this.renderBlocks.some(x => x.en && String(x.en).trim()) && this.docId !== 'lsm_en';
     const fabLang = document.getElementById('v10FabLang');
     const shortLang = { zh: '繁', bi: '中英', en: 'EN' };
-    fabLang.textContent = shortLang[STATE.langMode || 'bi'] || '中英';
-    fabLang.style.opacity = hasEn ? '1' : '0.45';
-    fabLang.title = hasEn ? '切換 繁體 / 中英對照 / English' : '此篇暫無英文對照';
+    fabLang.textContent = hasEn ? (shortLang[STATE.langMode || 'bi'] || '中英') : 'EN↗';
+    fabLang.style.opacity = hasEn ? '1' : '0.88';
+    fabLang.title = hasEn ? '切換 繁體 / 中英對照 / English' : '開啟英文對照外部連結';
     syncUnifiedSettingsUI();
     if (!skipSave) this._save();
   },
@@ -9788,13 +10044,13 @@ const V10 = {
   },
 
   cycleLang() {
-    const order = ['zh', 'bi', 'en'];
-    const nxt = order[(order.indexOf(STATE.langMode || 'bi') + 1) % order.length];
-    setUnifiedLang(nxt);
     const hasEn = this.mode === 'article'
       ? ((STATE.currentArticle && STATE.currentArticle.blocks) || []).some(x => x && x.en && String(x.en).trim())
       : (this.renderBlocks.some(x => x.en && String(x.en).trim()) && this.docId !== 'lsm_en');
-    if (nxt !== 'zh' && !hasEn) setTimeout(() => showToast('此篇暫無英文對照，先顯示中文'), 700);
+    if (!hasEn) { openEnLinksSheet(); return; }
+    const order = ['zh', 'bi', 'en'];
+    const nxt = order[(order.indexOf(STATE.langMode || 'bi') + 1) % order.length];
+    setUnifiedLang(nxt);
   },
 
   goPage(delta) {
