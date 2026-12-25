@@ -1,26 +1,26 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-25T16:13:58Z",
+  "updated_at": "2026-12-25T17:39:38Z",
   "apk": {
-    "version_code": 25,
-    "version_name": "4.0.0",
+    "version_code": 26,
+    "version_name": "4.1.0",
     "url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "fallback_url": "https://drive.google.com/file/d/1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc/view?usp=drivesdk",
-    "size_bytes": 442955312,
-    "sha256": "cb9f9f887ef03ff82adc403356a5a8b737e35e7dca9e7b751e90957e74db6cf7",
-    "notes": "v4.0.0 研讀工作臺大升級：內建離線經文↔職事解經知識圖譜（17,771 篇職事信息雙向串聯）、講稿籃、大點原職事出處、聖經章首生命讀經卡與平板分欄研讀（升級 100% 保留劃線、筆記與進度）"
+    "size_bytes": 452290096,
+    "sha256": "49026252f1cd8a4e7231658e26299ab9288b863be1b4477ba1294fbfc9210343",
+    "notes": "v4.1.0 綜合綱目多源溯源＋直達段落大升級：離線內建全 30 年特會綱目綜合多源段落圖譜與經文解經精準段落定位，並精簡講稿籃、設置面板與「在讀」按書合併（升級 100% 保留劃線、筆記與進度）"
   },
   "web": {
-    "version": "4.0.0",
-    "build": 4000,
+    "version": "4.1.0",
+    "build": 4100,
     "min_apk_code": 23,
     "html_url": "https://calebcc96.github.io/ministry-reader-pro/index.html",
-    "html_sha256": "11a887b92d5e9d8222b800674b684784bc7a034e19d69dd87a5caec123c27a25",
-    "html_size": 835915,
+    "html_sha256": "6fc19e0d80f8b3c31684c4a4d201dd7a0b3af6327256609e7c6ebad36805f2e3",
+    "html_size": 866635,
     "catalog_url": "https://calebcc96.github.io/ministry-reader-pro/static/catalog.json.gz",
-    "catalog_sha256": "6ed5e740473b594e1dafc363f109caed8540076615fde5e220a95dac30682229",
+    "catalog_sha256": "e48d9e2db2814bb9fbdd265ef62dcdd649121fa704cab7d59cb4b931d33be83d",
     "catalog_size": 2010446,
-    "notes": "v4.0.0 研讀工作臺大升級：講稿籃（多籃／一鍵匯入大點／WhatsApp 與列印匯出）、經文↔職事雙向解經圖譜、大點原職事出處、聖經章首生命讀經卡、← 返回上一篇、搜尋直達經文、明體／楷體／黑體切換與本週追求儀表卡"
+    "notes": "v4.1.0 綜合綱目多源溯源＋直達段落大升級：點擊任何特會綱目或晨興要點「🔍 溯源」即可拆解跨書報綜合出處與恢復本註解，點擊出處直接捲動並金框標亮原段；同時精簡講稿籃、設置面板、移除「本週」預設並將「在讀」改為按書合併上限 5 本"
   },
   "patches": []
 }

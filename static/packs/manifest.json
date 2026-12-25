@@ -1,8 +1,8 @@
 {
-  "version": 1798215109,
+  "version": 1798220377,
   "total_articles": 40717,
   "total_tocs": 4892,
-  "total_size_mb": 290.98,
+  "total_size_mb": 293.73,
   "packs": [
     {
       "id": "bible_refs",
@@ -33,15 +33,28 @@
     {
       "id": "ministry_xref",
       "title": "經文↔職事雙向解經知識圖譜（離線）",
-      "desc": "連結全書庫 17,771 篇職事信息與 1,189 章經文，支援經文解經出處、對應生命讀經與大點原職事出處",
+      "desc": "連結全書庫 17,725 篇職事信息與 1,189 章經文，支援經文解經出處、對應生命讀經與段落直達",
       "file": "pack_ministry_xref.json.gz",
       "url": "api/pack/ministry_xref",
-      "article_count": 1169,
+      "article_count": 1167,
       "toc_count": 0,
-      "size_bytes": 908750,
-      "size_mb": 0.87,
-      "raw_mb": 3.34,
+      "size_bytes": 1033716,
+      "size_mb": 0.99,
+      "raw_mb": 3.71,
       "meta_key": "ministry_xref_v1"
+    },
+    {
+      "id": "outline_sources",
+      "title": "特會綱目・多源原句溯源圖譜（離線）",
+      "desc": "精準拆解 1,945 篇特會綱目綜合大點與細點，直達職事原書段落與恢復本註解",
+      "file": "pack_outline_sources.json.gz",
+      "url": "api/pack/outline_sources",
+      "article_count": 1945,
+      "toc_count": 0,
+      "size_bytes": 2755481,
+      "size_mb": 2.63,
+      "raw_mb": 8.83,
+      "meta_key": "outline_sources_v1"
     },
     {
       "id": "nee",

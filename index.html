@@ -1980,17 +1980,90 @@
       border-radius: 6px; padding: 2px 6px; font-size: 11px; cursor: pointer; font-weight: 700;
     }
 
-    /* Weekly Pursuit Dashboard Card in 總覽 */
-    .weekly-pursuit-card {
-      border: 1px solid var(--panel-border); border-radius: 12px;
-      background: var(--panel-bg); padding: 10px 11px; margin-bottom: 8px;
+    /* v4.1.0 Direct Paragraph Jump & Golden Highlight Focus */
+    @keyframes jumpFocusPulse {
+      0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.42); }
+      60% { box-shadow: 0 0 0 8px rgba(217, 119, 6, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
     }
-    .wp-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
-    .wp-badge {
-      padding: 2px 7px; border-radius: 999px; font-size: 0.8em; font-weight: 700;
-      background: var(--panel-pill-active); color: var(--panel-pill-active-fg);
+    .jump-focus-para {
+      position: relative;
+      border-left: 4px solid #D97706 !important;
+      background: rgba(251, 191, 36, 0.14) !important;
+      border-radius: 0 10px 10px 0 !important;
+      padding: 10px 12px 10px 14px !important;
+      margin: 8px 0 !important;
+      animation: jumpFocusPulse 1.4s ease-out 2;
     }
-    .wp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-top: 7px; }
+    body.paper-dark .jump-focus-para {
+      background: rgba(245, 158, 11, 0.16) !important;
+      border-left-color: #F59E0B !important;
+    }
+    .jump-focus-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 6px; padding: 3px 9px; border-radius: 999px;
+      background: rgba(217, 119, 6, 0.16); color: #92400E;
+      font-family: var(--font-sans); font-size: 12px; font-weight: 700; text-indent: 0 !important;
+    }
+    body.paper-dark .jump-focus-pill { background: rgba(245, 158, 11, 0.24); color: #FCD34D; }
+    .jump-focus-pill button {
+      border: none; background: transparent; color: inherit; cursor: pointer;
+      font-weight: 700; font-size: 12px; padding: 0 4px;
+    }
+    mark.jump-focus-term {
+      background: rgba(251, 191, 36, 0.48); color: inherit;
+      padding: 0 2px; border-radius: 3px; font-weight: 700;
+    }
+    body.paper-dark mark.jump-focus-term { background: rgba(245, 158, 11, 0.42); color: #FEF3C7; }
+
+    /* v4.1.0 Synthesized Outline Multi-Source Badges & Term Chips */
+    .ol-deep-btn {
+      display: inline-flex; align-items: center; gap: 3px;
+      margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+      border: 1px solid var(--panel-border); background: var(--panel-bg);
+      color: var(--panel-accent); font-family: var(--font-sans);
+      font-size: 11.5px; font-weight: 700; cursor: pointer;
+      vertical-align: middle; text-indent: 0 !important; line-height: 1.5;
+    }
+    .ol-deep-btn:hover { background: var(--panel-pill-active); color: var(--panel-pill-active-fg); border-color: transparent; }
+    .osrc-tag {
+      display: inline-block; padding: 1px 6px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 700; margin-right: 4px; vertical-align: middle;
+    }
+    .osrc-tag-0 { background: #FEF3C7; color: #92400E; }
+    .osrc-tag-1 { background: #DCFCE7; color: #166534; }
+    .osrc-tag-2 { background: #DBEAFE; color: #1E40AF; }
+    .osrc-tag-3 { background: #EDE9FE; color: #5B21B6; }
+    body.paper-dark .osrc-tag-0 { background: #451A03; color: #FCD34D; }
+    body.paper-dark .osrc-tag-1 { background: #052E16; color: #86EFAC; }
+    body.paper-dark .osrc-tag-2 { background: #1E3A8A; color: #93C5FD; }
+    body.paper-dark .osrc-tag-3 { background: #2E1065; color: #DDD6FE; }
+    .osrc-terms { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .osrc-term-chip {
+      display: inline-block; padding: 1px 6px; border-radius: 6px;
+      background: var(--panel-solid); border: 1px solid var(--panel-border);
+      font-size: 11.5px; color: var(--panel-fg); line-height: 1.45;
+    }
+    .vs-note-item { margin-top: 5px; padding: 4px 6px; border-radius: 6px; }
+
+    /* v4.1.0 Collapsible Advanced Settings Accordion & Basket More-Tray */
+    .us-adv-details {
+      margin-top: 4px; border: 1px solid var(--panel-border);
+      border-radius: 11px; background: var(--panel-bg); padding: 2px 10px;
+    }
+    .us-adv-details > summary {
+      cursor: pointer; list-style: none; padding: 8px 2px;
+      font-size: 13px; font-weight: 700; color: var(--panel-muted);
+      display: flex; align-items: center; justify-content: space-between; user-select: none;
+    }
+    .us-adv-details > summary::-webkit-details-marker { display: none; }
+    .us-adv-details > summary::after { content: '▾'; font-size: 13px; transition: transform 0.16s ease; }
+    .us-adv-details[open] > summary::after { transform: rotate(180deg); }
+    .us-adv-body { padding: 4px 0 8px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--panel-border); }
+    .bk-more-tray {
+      display: flex; flex-wrap: wrap; gap: 5px; padding: 7px 8px; margin-bottom: 8px;
+      border-radius: 10px; border: 1px solid var(--panel-border); background: var(--panel-bg);
+    }
 
     /* Font Family Selector (明體 / 楷體 / 黑體) */
     body.font-kai { --font-serif: "BiauKai", "DFKai-SB", "Kaiti TC", "STKaiti", "KaiTi", "TW-Kai", "Noto Serif TC", Georgia, serif; }
@@ -2011,7 +2084,7 @@
         padding: 18px 24px; color: #111; background: #fff;
         font-family: "Noto Serif TC", "Songti TC", Georgia, serif; line-height: 1.8;
       }
-      .ol-src-btn, .bv-tools, .bible-study-card { display: none !important; }
+      .ol-src-btn, .ol-deep-btn, .bv-tools, .bible-study-card, .jump-focus-pill { display: none !important; }
     }
     #canduSheetBackdrop { position: fixed; inset: 0; z-index: 325; background: rgba(0,0,0,0.42); display: none; }
     #canduSheetBackdrop.open { display: block; }
@@ -2848,35 +2921,6 @@
   </div>
   <div class="us-body">
     <div class="us-row">
-      <span class="us-lbl">語言</span>
-      <div class="us-seg cols-3" id="usLangGroup">
-        <button data-lang="zh" onclick="setUnifiedLang('zh')">繁體</button>
-        <button data-lang="bi" onclick="setUnifiedLang('bi')">中英對照</button>
-        <button data-lang="en" onclick="setUnifiedLang('en')">English</button>
-      </div>
-    </div>
-    <div class="us-row">
-      <span class="us-lbl">字體</span>
-      <div class="us-seg cols-3" id="usScriptGroup">
-        <button data-script="twgbr" onclick="setScriptMode('twgbr')">書房繁</button>
-        <button data-script="standard" onclick="setScriptMode('standard')">標準繁</button>
-        <button data-script="simp" onclick="setScriptMode('simp')">簡體</button>
-      </div>
-    </div>
-    <div class="us-row">
-      <span class="us-lbl">字型</span>
-      <div class="us-seg cols-3" id="usFontFamilyGroup">
-        <button data-ff="serif" onclick="setFontFamily('serif')">明體</button>
-        <button data-ff="kai" onclick="setFontFamily('kai')">楷體</button>
-        <button data-ff="sans" onclick="setFontFamily('sans')">黑體</button>
-      </div>
-    </div>
-    <div class="us-row">
-      <span class="us-lbl">亮度</span>
-      <input type="range" min="35" max="100" value="100" class="us-slider" id="usBrightnessSlider" oninput="setUnifiedBrightness(this.value)" />
-      <button class="v10-btn" id="usEyeCareBtn" onclick="toggleUnifiedEyeCare()">👁️ 護眼</button>
-    </div>
-    <div class="us-row">
       <span class="us-lbl">字號</span>
       <button class="v10-btn" style="flex:1;justify-content:center;" onclick="changeFontSize(-1)">A-</button>
       <span id="usFontSizeVal" style="width:36px;text-align:center;font-weight:700;font-family:monospace;">19</span>
@@ -2902,25 +2946,59 @@
       </div>
     </div>
     <div class="us-row">
-      <span class="us-lbl">間距</span>
-      <div class="us-seg cols-3" id="usSpacingGroup">
-        <button data-sp="tight"  onclick="setUnifiedSpacing('tight')">小</button>
-        <button data-sp="normal" onclick="setUnifiedSpacing('normal')">適中</button>
-        <button data-sp="wide"   onclick="setUnifiedSpacing('wide')">大</button>
+      <span class="us-lbl">字體</span>
+      <div class="us-seg cols-3" id="usScriptGroup">
+        <button data-script="twgbr" onclick="setScriptMode('twgbr')">書房繁</button>
+        <button data-script="standard" onclick="setScriptMode('standard')">標準繁</button>
+        <button data-script="simp" onclick="setScriptMode('simp')">簡體</button>
       </div>
     </div>
     <div class="us-row">
-      <span class="us-lbl">續讀</span>
-      <button class="v10-btn" id="usAutoResumeBtn" style="flex:1;justify-content:center;" onclick="toggleAutoResume(!STATE.autoResume);syncUnifiedSettingsUI();">開啟即自動續讀：關</button>
+      <span class="us-lbl">字型</span>
+      <div class="us-seg cols-3" id="usFontFamilyGroup">
+        <button data-ff="serif" onclick="setFontFamily('serif')">明體</button>
+        <button data-ff="kai" onclick="setFontFamily('kai')">楷體</button>
+        <button data-ff="sans" onclick="setFontFamily('sans')">黑體</button>
+      </div>
     </div>
-    <div class="us-row">
-      <span class="us-lbl">備份</span>
-      <button class="v10-btn" style="flex:1;justify-content:center;" onclick="UserBackup.exportJson()">💾 匯出筆記備份</button>
-      <button class="v10-btn" style="flex:1;justify-content:center;" onclick="UserBackup.triggerImport()">📂 還原／合併</button>
-    </div>
+    <details class="us-adv-details" id="usAdvDetails">
+      <summary>進階設定與筆記備份（亮度、行距、語言、備份）</summary>
+      <div class="us-adv-body">
+        <div class="us-row">
+          <span class="us-lbl">亮度</span>
+          <input type="range" min="35" max="100" value="100" class="us-slider" id="usBrightnessSlider" oninput="setUnifiedBrightness(this.value)" />
+          <button class="v10-btn" id="usEyeCareBtn" onclick="toggleUnifiedEyeCare()">👁️ 護眼</button>
+        </div>
+        <div class="us-row">
+          <span class="us-lbl">間距</span>
+          <div class="us-seg cols-3" id="usSpacingGroup">
+            <button data-sp="tight"  onclick="setUnifiedSpacing('tight')">小</button>
+            <button data-sp="normal" onclick="setUnifiedSpacing('normal')">適中</button>
+            <button data-sp="wide"   onclick="setUnifiedSpacing('wide')">大</button>
+          </div>
+        </div>
+        <div class="us-row">
+          <span class="us-lbl">語言</span>
+          <div class="us-seg cols-3" id="usLangGroup">
+            <button data-lang="zh" onclick="setUnifiedLang('zh')">繁體</button>
+            <button data-lang="bi" onclick="setUnifiedLang('bi')">中英對照</button>
+            <button data-lang="en" onclick="setUnifiedLang('en')">English</button>
+          </div>
+        </div>
+        <div class="us-row">
+          <span class="us-lbl">續讀</span>
+          <button class="v10-btn" id="usAutoResumeBtn" style="flex:1;justify-content:center;" onclick="toggleAutoResume(!STATE.autoResume);syncUnifiedSettingsUI();">開啟即自動續讀：關</button>
+        </div>
+        <div class="us-row">
+          <span class="us-lbl">備份</span>
+          <button class="v10-btn" style="flex:1;justify-content:center;" onclick="UserBackup.exportJson()">💾 匯出筆記備份</button>
+          <button class="v10-btn" style="flex:1;justify-content:center;" onclick="UserBackup.triggerImport()">📂 還原／合併</button>
+        </div>
+      </div>
+    </details>
     <div class="us-row" id="usAndroidUpdateRow" style="display:none;">
       <span class="us-lbl">更新</span>
-      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.0.0・自動更新</span>
+      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.1.0・自動更新</span>
       <button class="v10-btn" id="usAndroidCheckBtn" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
     </div>
   </div>
@@ -3180,13 +3258,38 @@ function decodeBase64ToUint8(b64) {
 }
 
 // ---------------- Persistence (localStorage + Server SQLite + Multi-Reading) ----------------
+const MAX_UNPINNED_READINGS = 5;
+
+function getProgressGroupKey(item) {
+  if (!item || !item.item_key) return '';
+  const k = normalizeItemUrl(item.item_key);
+  if (k.startsWith('bible8/')) return 'grp:bible';
+  const mV10 = k.match(/^7cth\/v10\/([^:]+)::/);
+  if (mV10) return 'grp:conf:' + mV10[1];
+  const m7 = k.match(/^7cth\/(?:mr|outline|transcript|zswz)\/(\d{4}-\d+)/);
+  if (m7) return 'grp:conf:' + m7[1];
+  const bt = String(item.book_title || '').split('・')[0].replace(/[\s\u3000《》]/g, '').trim();
+  if (bt && bt.length >= 2) return 'grp:book:' + bt.slice(0, 28);
+  return k;
+}
+
 function sortProgressList(arr) {
-  return (arr || []).slice().sort((a, b) => {
+  const sorted = (arr || []).slice().sort((a, b) => {
     const pa = a.pinned ? 1 : 0;
     const pb = b.pinned ? 1 : 0;
     if (pb !== pa) return pb - pa;
     return (b.updated_at || 0) - (a.updated_at || 0);
-  }).slice(0, 24);
+  });
+  const pinned = [];
+  const unpinned = [];
+  for (const it of sorted) {
+    if (it.pinned) {
+      if (pinned.length < 12) pinned.push(it);
+    } else if (unpinned.length < MAX_UNPINNED_READINGS) {
+      unpinned.push(it);
+    }
+  }
+  return pinned.concat(unpinned);
 }
 
 function mergeProgressLists(listA, listB) {
@@ -3196,13 +3299,15 @@ function mergeProgressLists(listA, listB) {
       if (!raw || !raw.item_key) continue;
       const k = normalizeItemUrl(raw.item_key);
       if (!k) continue;
+      if (!raw.pinned && (k.startsWith('sg/') || k.startsWith('7cth/hymn/') || /index\d*\.html$/i.test(k))) continue;
       const item = { ...raw, item_key: k, pinned: raw.pinned ? 1 : 0 };
-      const ex = map[k];
+      const gk = getProgressGroupKey(item);
+      const ex = map[gk];
       if (!ex) {
-        map[k] = item;
+        map[gk] = item;
       } else {
         const takeNewer = (item.updated_at || 0) >= (ex.updated_at || 0);
-        map[k] = takeNewer
+        map[gk] = takeNewer
           ? { ...item, pinned: (item.pinned || ex.pinned) ? 1 : 0 }
           : { ...ex, pinned: (item.pinned || ex.pinned) ? 1 : 0 };
       }
@@ -3429,12 +3534,13 @@ function isMeaningfulReadForProgressList(snap, dwellMs = 0) {
   if (!snap || !snap.item_key) return false;
   if (snap.book_title === '離線閱讀提示' || snap.chapter_title === '此篇尚未下載至手機本機離線庫') return false;
   const k = normalizeItemUrl(snap.item_key);
+  if (snap.pinned) return true;
+  if (k.startsWith('sg/') || k.startsWith('7cth/hymn/') || snap.collection === 'hymns' || /index\d*\.html$/i.test(k)) return false;
   const existing = (STATE.progressList || []).find(x => normalizeItemUrl(x.item_key) === k);
   if (existing) return true; // already tracked in 在讀 -> keep exact position fresh
-  if (snap.pinned) return true;
   if ((snap.page_index || 0) >= 1) return true;
-  if ((snap.scroll_top || 0) >= 80 || (snap.scroll_percent || 0) >= 3) return true;
-  if (dwellMs >= 12000) return true;
+  if ((snap.scroll_percent || 0) >= 15) return true;
+  if (dwellMs >= 25000) return true;
   return false;
 }
 
@@ -3448,13 +3554,13 @@ function _armReadingDwellTimer(itemKey, getSnapFn) {
       const snap = getSnapFn();
       if (snap && normalizeItemUrl(snap.item_key) === normalizeItemUrl(itemKey)) {
         LastSpots.set(snap);
-        syncLocalProgress(snap, true, 12000);
+        syncLocalProgress(snap, true, 25000);
         if (!window.IS_ANDROID_APK) {
           fetch(API_PREFIX + 'api/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(snap) }).catch(() => {});
         }
       }
     } catch (e) {}
-  }, 12000);
+  }, 25000);
 }
 
 function syncLocalProgress(prog, skipWidgetRefresh = false, dwellMs = -1) {
@@ -7655,7 +7761,7 @@ async function downloadOfflinePack(packId, silent = false) {
   }
 }
 
-const ESSENTIAL_PACK_IDS = ['bible_refs', '7cth_index', 'ministry_xref', 'bible', '7cth_1', '7cth_2', '7cth_3', 'others_1', 'others_2'];
+const ESSENTIAL_PACK_IDS = ['bible_refs', '7cth_index', 'ministry_xref', 'outline_sources', 'bible', '7cth_1', '7cth_2', '7cth_3', 'others_1', 'others_2'];
 
 async function _downloadPackBatch(targetPacks, label) {
   if (PACK_DOWNLOAD_ACTIVE || !MOBILE_PACKS_MANIFEST || !targetPacks.length) return;
@@ -8417,7 +8523,11 @@ const XrefEngine = {
       const list = [];
       for (const pair of pairs) {
         const a = arts[pair[0]];
-        if (a) list.push({ url: a[0], title: a[1], col: a[2], hits: pair[1] || 1 });
+        if (a) {
+          const it = { url: a[0], title: a[1], col: a[2], hits: pair[1] || 1 };
+          if (pair.length >= 3 && typeof pair[2] === 'number' && pair[2] >= 0) it.p = pair[2];
+          list.push(it);
+        }
       }
       if (list.length) vx[vs] = list;
     }
@@ -8482,13 +8592,16 @@ const XrefEngine = {
       const cobj = chMap[`${b}:${c}`];
       const pairs = cobj && cobj.vx && cobj.vx[String(v)];
       if (!pairs) continue;
-      for (const [aid, hits] of pairs) {
+      for (const pair of pairs) {
+        const aid = pair[0], hits = pair[1] || 1;
+        const pidx = (pair.length >= 3 && typeof pair[2] === 'number' && pair[2] >= 0) ? pair[2] : -1;
         const a = arts[aid];
         if (!a || (excl && normalizeItemUrl(a[0]) === excl)) continue;
         let rec = scores.get(aid);
-        if (!rec) { rec = { aid, url: a[0], title: a[1], col: a[2], shared: [], hits: 0 }; scores.set(aid, rec); }
+        if (!rec) { rec = { aid, url: a[0], title: a[1], col: a[2], shared: [], hits: 0, p: pidx }; scores.set(aid, rec); }
+        else if (rec.p < 0 && pidx >= 0) rec.p = pidx;
         rec.shared.push(vk);
-        rec.hits += (hits || 1);
+        rec.hits += hits;
       }
     }
     const prio = (cc) => cc === 0 ? 3 : (cc === 1 || cc === 2) ? 2 : 0;
@@ -8504,10 +8617,99 @@ const XrefEngine = {
     let confCnt = 0;
     for (const r of ranked) {
       if (r.col === 3) { if (confCnt >= 2) continue; confCnt++; }
-      sources.push({ url: r.url, title: r.title, col: r.col, shared_count: r.shared.length, shared_verses: r.shared.slice(0, 8), hits: r.hits });
+      const it = { url: r.url, title: r.title, col: r.col, shared_count: r.shared.length, shared_verses: r.shared.slice(0, 8), hits: r.hits };
+      if (r.p >= 0) it.p = r.p;
+      sources.push(it);
       if (sources.length >= 12) break;
     }
     return { verses_queried: verses.length, sources };
+  },
+
+  osrcCache: {},
+  _osrcBundlePromise: null,
+
+  async ensureOutlineSourcesBundle() {
+    if (window._OFFLINE_OSRC) return window._OFFLINE_OSRC;
+    if (this._osrcBundlePromise) return this._osrcBundlePromise;
+    this._osrcBundlePromise = (async () => {
+      try {
+        if (typeof OfflineIDB !== 'undefined') {
+          const cached = await OfflineIDB.getMeta('outline_sources_v1');
+          if (cached && cached.o) {
+            window._OFFLINE_OSRC = cached;
+            return cached;
+          }
+        }
+      } catch (e) {}
+      const urls = [];
+      if (IS_STATIC_PWA && location.protocol !== 'file:') {
+        urls.push('static/outline_sources.json.gz');
+      }
+      urls.push('https://calebcc96.github.io/ministry-reader-pro/static/outline_sources.json.gz');
+      for (const u of urls) {
+        try {
+          const r = await fetch(u, { cache: 'default' });
+          if (r.ok) {
+            const buf = new Uint8Array(await r.arrayBuffer());
+            const txt = await decompressGzipBytes(buf);
+            const parsed = JSON.parse(txt);
+            const val = parsed && parsed.meta_value ? parsed.meta_value : parsed;
+            if (val && val.o) {
+              window._OFFLINE_OSRC = val;
+              if (typeof OfflineIDB !== 'undefined') OfflineIDB.putMeta('outline_sources_v1', val).catch(() => {});
+              return val;
+            }
+          }
+        } catch (e) {}
+      }
+      return null;
+    })();
+    const res = await this._osrcBundlePromise;
+    if (!res) this._osrcBundlePromise = null;
+    return res;
+  },
+
+  async getOutlineDeepSources(outlineUrl) {
+    const uClean = normalizeItemUrl(outlineUrl || '');
+    if (!uClean) return { url: '', points: {} };
+    if (this.osrcCache[uClean]) return this.osrcCache[uClean];
+    if (!IS_STATIC_PWA) {
+      try {
+        const r = await fetch(`${API_PREFIX}api/outline/deep-sources?url=${encodeURIComponent(uClean)}`);
+        if (_isJsonResp(r)) {
+          const d = await r.json();
+          if (d && d.points && Object.keys(d.points).length > 0) {
+            this.osrcCache[uClean] = d;
+            return d;
+          }
+        }
+      } catch (e) {}
+    }
+    const bundle = await this.ensureOutlineSourcesBundle();
+    if (bundle && bundle.o && bundle.o[uClean]) {
+      const arts = bundle.arts || [];
+      const ptsOut = {};
+      for (const [bi, entries] of Object.entries(bundle.o[uClean])) {
+        const list = [];
+        for (const ent of (entries || [])) {
+          if (!Array.isArray(ent) || ent.length < 4) continue;
+          const refId = ent[0], pidx = Number(ent[1] || 0), tag = Number(ent[2] || 0);
+          const terms = String(ent[3] || '').split('|').filter(Boolean);
+          const verses = String(ent[4] || '').split(',').filter(Boolean);
+          if (typeof refId === 'string' && refId.startsWith('fn:')) {
+            list.push({ type: 'fn', fn_key: refId, p: pidx, tag, terms, verses });
+          } else if (typeof refId === 'number' && arts[refId]) {
+            const a = arts[refId];
+            list.push({ type: 'art', url: a[0], title: a[1], col: a[2], p: pidx, tag, terms, verses });
+          }
+        }
+        if (list.length) ptsOut[bi] = list;
+      }
+      const res = { url: uClean, points: ptsOut };
+      this.osrcCache[uClean] = res;
+      return res;
+    }
+    return { url: uClean, points: {} };
   },
 
   async getBibleIntro(b) {
@@ -8836,6 +9038,14 @@ const StudyWorkbench = {
   verseState: null,
   sourcesState: null,
   introState: null,
+  basketMoreOpen: false,
+
+  OSRC_TAG_LABELS: {
+    0: '🎯 原句高度對應',
+    1: '🧩 綜合拼圖出處',
+    2: '📖 恢復本經文註解',
+    3: '🌟 晨興選讀印證'
+  },
 
   isOpen() {
     const s = document.getElementById('verseSheet');
@@ -8894,13 +9104,37 @@ const StudyWorkbench = {
     SpeakingBasket.updateBadges();
   },
 
-  jumpToArticle(url, colCode) {
+  jumpToArticle(url, colCode, paraIdx = -1, terms = null, label = '') {
     if (!url) return;
+    const normUrl = normalizeItemUrl(url);
+    const pNum = (typeof paraIdx === 'number' && !isNaN(paraIdx) && paraIdx >= 0) ? Math.floor(paraIdx) : -1;
+    const termList = Array.isArray(terms) ? terms.filter(Boolean) : (typeof terms === 'string' && terms ? terms.split('|').filter(Boolean) : []);
+    if (pNum >= 0 || termList.length) {
+      STATE._pendingJumpFocus = { url: normUrl, paraIdx: pNum, terms: termList, label: label || '', ts: Date.now() };
+    } else {
+      STATE._pendingJumpFocus = null;
+    }
     NavTrail.pushCurrent();
     const colMap = { 0: 'lifestudy', 1: 'lee', 2: 'nee', 3: '7cth' };
     const col = colMap[colCode] || '';
     if (window.innerWidth < 960) this.close();
+    // If already viewing the exact same article, scroll & highlight immediately!
+    if (STATE.currentArticle && normalizeItemUrl(STATE.currentArticle.url || STATE.currentItemKey || '') === normUrl) {
+      applyPendingJumpFocus(normUrl);
+      return;
+    }
     openSearchHit(url, col);
+  },
+
+  openFootnoteSource(fnKey, terms = null, ev = null) {
+    if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+    const parts = String(fnKey || '').split(':');
+    if (parts.length < 5) return;
+    const b = parseInt(parts[1], 10), ch = parseInt(parts[2], 10), v = parseInt(parts[3], 10), n = parseInt(parts[4], 10);
+    if (!b || !ch || !v) return;
+    const abbr = XrefEngine.BIBLE_ABBR[b] || '';
+    const termList = Array.isArray(terms) ? terms.filter(Boolean) : (typeof terms === 'string' && terms ? terms.split('|').filter(Boolean) : []);
+    this.openVerse(`${b}:${ch}:${v}:${ch}:${v}`, `${abbr}${ch}:${v}`, null, { focusNote: n, focusTerms: termList });
   },
 
   async openVerse(key, label, ev, opts = null) {
@@ -8913,7 +9147,6 @@ const StudyWorkbench = {
     const kp = String(key || '').split(':').map(Number);
     const bNum = kp[0] || 0, c1 = kp[1] || 0, v1 = kp[2] || 1, v2 = kp[4] || v1;
 
-    // Fetch Recovery Version verse + footnotes AND chapter Knowledge Graph in parallel!
     const fetchVerse = async () => {
       if (BIBLE_CACHE[key]) return BIBLE_CACHE[key];
       if (!IS_STATIC_PWA) {
@@ -8981,6 +9214,28 @@ const StudyWorkbench = {
     if (this.activeTab === 'verse') this.render();
   },
 
+  async openDeepPointSources(pointText, deepHits, fallbackKeys, excludeUrl, ev) {
+    if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+    const hits = Array.isArray(deepHits) ? deepHits : [];
+    const keys = Array.isArray(fallbackKeys) ? fallbackKeys.filter(Boolean) : [];
+    this.activeTab = 'sources';
+    this.sourcesState = {
+      heading: String(pointText || '').trim(),
+      deepHits: hits,
+      keys,
+      loading: keys.length > 0 && hits.length < 2,
+      data: null
+    };
+    this.open('sources');
+    if (keys.length > 0) {
+      const data = await XrefEngine.getOutlineSources(keys, excludeUrl || '');
+      if (!this.sourcesState || this.sourcesState.heading !== String(pointText || '').trim()) return;
+      this.sourcesState.data = data;
+      this.sourcesState.loading = false;
+      if (this.activeTab === 'sources') this.render();
+    }
+  },
+
   async openOutlineSources(blockIdx, ev) {
     if (ev) { ev.stopPropagation(); ev.preventDefault(); }
     let blocks = [];
@@ -9015,12 +9270,25 @@ const StudyWorkbench = {
       }
       collectFrom(nb);
     }
+
+    // Check if pre-computed deep multi-source hits exist for this exact block!
+    const cachedDeep = (window._CURRENT_DEEP_POINT_MAP && window._CURRENT_DEEP_POINT_MAP[String(blockIdx)]) || null;
+    if (cachedDeep && cachedDeep.length) {
+      return this.openDeepPointSources(startTxt, cachedDeep, keys, excludeUrl, null);
+    }
+
     this.activeTab = 'sources';
-    this.sourcesState = { heading: startTxt, keys, loading: true, data: null };
+    this.sourcesState = { heading: startTxt, deepHits: [], keys, loading: true, data: null };
     this.open('sources');
-    const data = await XrefEngine.getOutlineSources(keys, excludeUrl);
+    const [deepData, verseData] = await Promise.all([
+      excludeUrl ? XrefEngine.getOutlineDeepSources(excludeUrl) : Promise.resolve({ points: {} }),
+      keys.length ? XrefEngine.getOutlineSources(keys, excludeUrl) : Promise.resolve({ verses_queried: 0, sources: [] })
+    ]);
     if (!this.sourcesState || this.sourcesState.heading !== startTxt) return;
-    this.sourcesState.data = data;
+    const origIdx = (typeof startBlk.origIdx === 'number') ? startBlk.origIdx : blockIdx;
+    const pts = (deepData && deepData.points) || {};
+    this.sourcesState.deepHits = pts[String(origIdx)] || pts[String(blockIdx)] || [];
+    this.sourcesState.data = verseData;
     this.sourcesState.loading = false;
     if (this.activeTab === 'sources') this.render();
   },
@@ -9141,11 +9409,12 @@ const StudyWorkbench = {
     }
 
     const bookShort = String(data.title || '').replace(/ 第\d+[章篇]/, '');
+    const bookAbbr = XrefEngine.BIBLE_ABBR[bNum] || bookShort;
     titleEl.textContent = `📖 ${bookShort} ${data.ref}`;
     const multiCh = !!data.multi_ch;
     const notes = data.rows.filter(r => r.notes && r.notes.length);
 
-    // Aggregate ministry exegesis across the displayed verses (deduplicated by url)
+    // Aggregate ministry exegesis across displayed verses (keeping exact para_idx & verse ref!)
     const xrefItems = [];
     const seenU = new Set();
     let totalCiteCount = 0;
@@ -9153,7 +9422,10 @@ const StudyWorkbench = {
       for (const row of data.rows) {
         totalCiteCount = Math.max(totalCiteCount, Number((st.xref.vc || {})[String(row.v)] || 0));
         for (const it of (st.xref.vx[String(row.v)] || [])) {
-          if (!seenU.has(it.url)) { seenU.add(it.url); xrefItems.push(it); }
+          if (!seenU.has(it.url)) {
+            seenU.add(it.url);
+            xrefItems.push({ ...it, _vLabel: `${bookAbbr}${row.c || chNum}:${row.v}` });
+          }
         }
       }
     }
@@ -9171,6 +9443,7 @@ const StudyWorkbench = {
 
     const versesHtml = `<div>${data.rows.map(r => `<div style="margin-bottom:7px;"><strong style="color:var(--panel-accent);margin-right:5px;">${multiCh ? r.c + ':' : ''}${r.v}</strong>${fmtVerseFootnotes(r.text)}</div>`).join('')}</div>`;
 
+    const focusNoteNum = (st.opts && Number(st.opts.focusNote)) || 0;
     const notesHtml = notes.length ? `
       <div class="vs-notes">
         <div style="font-weight:700;color:var(--panel-accent);margin-bottom:6px;font-family:var(--font-sans);">📝 恢復本註解</div>
@@ -9182,7 +9455,13 @@ const StudyWorkbench = {
               <button type="button" class="bv-bask-btn" onclick="StudyWorkbench.addFootnoteToBasket(${r.v}, 0)" title="將註解放入講稿籃">🧺</button>
             </span>
           </div>
-          ${r.notes.map(n => escHtml(n).replace(/\s*[注註](\d+)：\s*/g, '<div style="margin-top:4px;"><span style="color:var(--panel-accent);font-weight:700;">註$1</span>　')).join('')}
+          ${r.notes.map((n, ni) => {
+            const mNum = String(n).match(/^\s*[注註](\d+)：/);
+            const fnNo = mNum ? parseInt(mNum[1], 10) : (ni + 1);
+            const isFocused = focusNoteNum > 0 && fnNo === focusNoteNum;
+            const formatted = escHtml(n).replace(/\s*[注註](\d+)：\s*/g, '<span style="color:var(--panel-accent);font-weight:700;">註$1</span>　');
+            return `<div class="vs-note-item ${isFocused ? 'jump-focus-para' : ''}" data-fn-num="${fnNo}">${formatted}</div>`;
+          }).join('')}
         </div>`).join('')}
       </div>` : '';
 
@@ -9199,75 +9478,161 @@ const StudyWorkbench = {
           ${colCounts[3] ? `<button type="button" class="vs-flt-pill ${flt === '3' ? 'active' : ''}" onclick="StudyWorkbench.verseState.filterCol='3';StudyWorkbench.render();">特會 (${colCounts[3]})</button>` : ''}
         </div>
         <div>
-          ${filteredXref.map(it => `<div class="vs-xref-card" onclick="StudyWorkbench.jumpToArticle('${escHtml(it.url)}', ${it.col})">
-            <div style="min-width:0;flex:1;">
-              <div style="font-size:13px;font-weight:700;line-height:1.45;"><span class="vs-col-tag vs-col-${it.col}">${XrefEngine.COL_SHORT[it.col] || '書報'}</span>${escHtml(it.title)}</div>
-              ${it.hits > 1 ? `<div style="font-size:11px;color:var(--panel-muted);margin-top:2px;">篇內多次引用（${it.hits} 處）</div>` : ''}
-            </div>
-            <span style="color:var(--panel-accent);font-size:12px;font-weight:700;flex-shrink:0;padding-top:2px;">閱讀 →</span>
-          </div>`).join('')}
+          ${filteredXref.map(it => {
+            const pIdx = (typeof it.p === 'number' && it.p >= 0) ? it.p : -1;
+            const vLbl = it._vLabel || '';
+            const safeLbl = escHtml(vLbl).replace(/'/g, "\\'");
+            return `<div class="vs-xref-card" onclick="StudyWorkbench.jumpToArticle('${escHtml(it.url)}', ${it.col}, ${pIdx}, null, '${safeLbl}')">
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:13px;font-weight:700;line-height:1.45;"><span class="vs-col-tag vs-col-${it.col}">${XrefEngine.COL_SHORT[it.col] || '書報'}</span>${escHtml(it.title)}</div>
+                <div style="font-size:11px;color:var(--panel-muted);margin-top:2px;">${pIdx >= 0 ? `📍 直達第 ${pIdx + 1} 段` : ''}${it.hits > 1 ? `${pIdx >= 0 ? '・' : ''}篇內引用 ${it.hits} 處` : ''}</div>
+              </div>
+              <span style="color:var(--panel-accent);font-size:12px;font-weight:700;flex-shrink:0;padding-top:2px;">${pIdx >= 0 ? '直達 →' : '閱讀 →'}</span>
+            </div>`;
+          }).join('')}
         </div>
       </div>` : '';
 
     bodyEl.innerHTML = `${actionRow}${versesHtml}${notesHtml}${xrefHtml}`;
+
+    // If opened directly from a deep outline footnote hit, highlight matched terms & scroll to that exact footnote!
+    if (focusNoteNum > 0) {
+      const fnEl = bodyEl.querySelector(`.vs-note-item[data-fn-num="${focusNoteNum}"]`);
+      if (fnEl) {
+        const fTerms = (st.opts && st.opts.focusTerms) || [];
+        if (fTerms.length) highlightTermsInElement(fnEl, fTerms);
+        setTimeout(() => { fnEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+      }
+    }
   },
 
   _renderSourcesTab(titleEl, bodyEl) {
     const st = this.sourcesState;
-    titleEl.textContent = '📚 大點原職事出處';
+    titleEl.textContent = '📚 綜合原職事出處';
     if (!st) {
-      bodyEl.innerHTML = '<div style="padding:20px 6px;text-align:center;color:var(--panel-muted);font-size:13.5px;font-family:var(--font-sans);line-height:1.7;">閱讀七次特會綱目時，點選大點旁的 <strong>「📚 原職事出處」</strong> 按鈕，系統會 100% 離線比對共同引用經文，即時找出對應的<strong>生命讀經、李常受文集與倪柝聲文集</strong>原文出處！</div>';
+      bodyEl.innerHTML = '<div style="padding:20px 6px;text-align:center;color:var(--panel-muted);font-size:13.5px;font-family:var(--font-sans);line-height:1.7;">閱讀特會綱目或晨興聖言時，點選要點旁的 <strong>「🔍 溯源」</strong>，系統會 100% 離線拆解該點所綜合的<strong>多處職事原書段落與恢復本註解</strong>，點選即可直接捲動並標亮原段！</div>';
       return;
     }
-    if (st.loading) {
-      bodyEl.innerHTML = '<div style="padding:14px 0;color:var(--panel-muted);font-size:13px;font-family:var(--font-sans);">正在離線比對全書庫 17,771 篇職事信息出處…</div>';
-      return;
-    }
-    const sources = (st.data && st.data.sources) || [];
-    const header = `<div style="padding:8px 10px;border-radius:10px;background:var(--panel-bg);border:1px solid var(--panel-border);margin-bottom:10px;font-family:var(--font-sans);">
-      <div style="font-size:11.5px;font-weight:700;color:var(--panel-accent);margin-bottom:3px;">目前比對大點（含 ${st.data ? st.data.verses_queried : 0} 節經文）</div>
-      <div style="font-size:13px;line-height:1.5;font-family:var(--font-serif);">${escHtml(st.heading)}</div>
+
+    const deepHits = Array.isArray(st.deepHits) ? st.deepHits : [];
+    const verseSources = (st.data && st.data.sources) || [];
+    const header = `<div style="padding:9px 11px;border-radius:10px;background:var(--panel-bg);border:1px solid var(--panel-border);margin-bottom:10px;font-family:var(--font-sans);">
+      <div style="font-size:11.5px;font-weight:700;color:var(--panel-accent);margin-bottom:3px;">🔍 溯源拆解要點${deepHits.length ? `（已定位 ${deepHits.length} 處跨書報／註解原段）` : ''}</div>
+      <div style="font-size:13px;line-height:1.55;font-family:var(--font-serif);">${escHtml(st.heading)}</div>
     </div>`;
-    if (!sources.length) {
-      bodyEl.innerHTML = header + '<div style="padding:14px;text-align:center;color:var(--panel-muted);font-size:13px;font-family:var(--font-sans);">尚未找到共享此組經文的原職事篇目（若為 iPhone 離線版，請先下載「必裝基本包」）。</div>';
+
+    if (st.loading && !deepHits.length) {
+      bodyEl.innerHTML = header + '<div style="padding:14px 0;color:var(--panel-muted);font-size:13px;font-family:var(--font-sans);">正在離線比對全書庫職事段落與恢復本註解…</div>';
       return;
     }
-    bodyEl.innerHTML = header + sources.map((it, i) => `
-      <div class="vs-xref-card" onclick="StudyWorkbench.jumpToArticle('${escHtml(it.url)}', ${it.col})">
+
+    const deepHtml = deepHits.length ? deepHits.map((it) => {
+      const tagCls = `osrc-tag-${Math.min(3, Math.max(0, Number(it.tag || 0)))}`;
+      const tagTxt = this.OSRC_TAG_LABELS[it.tag] || '🎯 原句高度對應';
+      const terms = Array.isArray(it.terms) ? it.terms : [];
+      const termsAttr = escHtml(terms.join('|')).replace(/'/g, "\\'");
+      const termsHtml = terms.length
+        ? `<div class="osrc-terms">${terms.map(tm => `<span class="osrc-term-chip">「${escHtml(tm)}」</span>`).join('')}</div>`
+        : '';
+      const vsHtml = (it.verses && it.verses.length)
+        ? `<div style="font-size:11px;color:var(--panel-muted);margin-top:4px;">共同經節：${it.verses.map(v => escHtml(v)).join('、')}</div>`
+        : '';
+
+      if (it.type === 'fn' && it.fn_key) {
+        const fp = String(it.fn_key).split(':');
+        const fb = parseInt(fp[1] || '0', 10), fc = fp[2] || '', fv = fp[3] || '', fn = fp[4] || '1';
+        const fnTitle = `恢復本註解・${XrefEngine.BIBLE_FULL[fb] || ''} ${fc}:${fv} 註${fn}`;
+        const safeT = escHtml(fnTitle).replace(/'/g, "\\'");
+        return `<div class="vs-xref-card" onclick="StudyWorkbench.openFootnoteSource('${escHtml(it.fn_key)}', '${termsAttr}', event)">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:13px;font-weight:700;line-height:1.45;">
+              <span class="osrc-tag ${tagCls}">${tagTxt}</span>${escHtml(fnTitle)}
+            </div>
+            ${termsHtml}${vsHtml}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0;">
+            <span style="color:var(--panel-accent);font-size:12px;font-weight:700;">📖 直達註${escHtml(fn)} →</span>
+            <button type="button" class="bv-bask-btn" onclick="event.stopPropagation();SpeakingBasket.addItem({type:'source',ref:'恢復本註解出處',text:'${safeT}${terms.length ? '：' + escHtml(terms.join('／')).replace(/'/g, "\\'") : ''}'});" title="加入講稿籃">🧺</button>
+          </div>
+        </div>`;
+      }
+
+      const pIdx = (typeof it.p === 'number' && it.p >= 0) ? it.p : 0;
+      const safeTitle = escHtml(it.title || '').replace(/'/g, "\\'");
+      const safeLbl = escHtml(terms[0] || '').replace(/'/g, "\\'");
+      return `<div class="vs-xref-card" onclick="StudyWorkbench.jumpToArticle('${escHtml(it.url)}', ${it.col}, ${pIdx}, '${termsAttr}', '${safeLbl}')">
         <div style="min-width:0;flex:1;">
           <div style="font-size:13px;font-weight:700;line-height:1.45;">
-            ${i === 0 ? '<span class="vs-col-tag vs-col-3">⭐ 最相關</span>' : ''}
+            <span class="osrc-tag ${tagCls}">${tagTxt}</span>
             <span class="vs-col-tag vs-col-${it.col}">${XrefEngine.COL_SHORT[it.col] || '書報'}</span>
             ${escHtml(it.title)}
           </div>
-          <div style="font-size:11.5px;color:var(--panel-muted);margin-top:4px;line-height:1.4;">
-            共同引用 <strong>${it.shared_count}</strong> 節經文：${(it.shared_verses || []).map(v => XrefEngine.fmtVerseCode(v)).join('、')}
-          </div>
+          ${termsHtml}${vsHtml}
         </div>
         <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0;">
-          <span style="color:var(--panel-accent);font-size:12px;font-weight:700;">開啟 →</span>
-          <button type="button" class="bv-bask-btn" onclick="event.stopPropagation();SpeakingBasket.addItem({type:'source',ref:'原職事出處',text:'${escHtml(it.title).replace(/'/g, "\\'")}',sourceUrl:'${escHtml(it.url)}',sourceTitle:'${escHtml(it.title).replace(/'/g, "\\'")}'});" title="加入講稿籃">🧺</button>
+          <span style="color:var(--panel-accent);font-size:12px;font-weight:700;">📍 第${pIdx + 1}段 →</span>
+          <button type="button" class="bv-bask-btn" onclick="event.stopPropagation();SpeakingBasket.addItem({type:'source',ref:'原職事出處',text:'${safeTitle}（第${pIdx + 1}段）',sourceUrl:'${escHtml(it.url)}',sourceTitle:'${safeTitle}'});" title="加入講稿籃">🧺</button>
         </div>
-      </div>`).join('');
+      </div>`;
+    }).join('') : '';
+
+    // Secondary verse-co-occurrence section (deduplicated against deepHits!)
+    const seenDeep = new Set(deepHits.filter(x => x.url).map(x => normalizeItemUrl(x.url)));
+    const extraVerse = verseSources.filter(x => !seenDeep.has(normalizeItemUrl(x.url))).slice(0, deepHits.length ? 5 : 10);
+    const verseHtml = extraVerse.length ? `
+      <div style="margin-top:${deepHits.length ? '12px' : '0'};${deepHits.length ? 'padding-top:10px;border-top:1px dashed var(--panel-border);' : ''}">
+        <div style="font-size:12px;font-weight:700;color:var(--panel-muted);margin-bottom:6px;font-family:var(--font-sans);">🔗 共同引經延伸出處（${st.data ? st.data.verses_queried : 0} 節經文比對）</div>
+        ${extraVerse.map((it) => {
+          const pIdx = (typeof it.p === 'number' && it.p >= 0) ? it.p : -1;
+          const firstV = (it.shared_verses && it.shared_verses[0]) ? XrefEngine.fmtVerseCode(it.shared_verses[0]) : '';
+          const safeLbl = escHtml(firstV).replace(/'/g, "\\'");
+          const safeTitle = escHtml(it.title).replace(/'/g, "\\'");
+          return `<div class="vs-xref-card" onclick="StudyWorkbench.jumpToArticle('${escHtml(it.url)}', ${it.col}, ${pIdx}, null, '${safeLbl}')">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:13px;font-weight:700;line-height:1.45;">
+                <span class="vs-col-tag vs-col-${it.col}">${XrefEngine.COL_SHORT[it.col] || '書報'}</span>
+                ${escHtml(it.title)}
+              </div>
+              <div style="font-size:11.5px;color:var(--panel-muted);margin-top:3px;line-height:1.4;">
+                共同引用 <strong>${it.shared_count}</strong> 節：${(it.shared_verses || []).map(v => XrefEngine.fmtVerseCode(v)).join('、')}
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0;">
+              <span style="color:var(--panel-accent);font-size:12px;font-weight:700;">${pIdx >= 0 ? `📍 第${pIdx + 1}段 →` : '開啟 →'}</span>
+              <button type="button" class="bv-bask-btn" onclick="event.stopPropagation();SpeakingBasket.addItem({type:'source',ref:'原職事出處',text:'${safeTitle}',sourceUrl:'${escHtml(it.url)}',sourceTitle:'${safeTitle}'});" title="加入講稿籃">🧺</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>` : '';
+
+    if (!deepHtml && !verseHtml) {
+      bodyEl.innerHTML = header + '<div style="padding:14px;text-align:center;color:var(--panel-muted);font-size:13px;font-family:var(--font-sans);">尚未找到此點的高信心對應原書段落（若為 iPhone 離線版，請確認已下載「特會綱目・多源原句溯源圖譜」）。</div>';
+      return;
+    }
+    bodyEl.innerHTML = header + deepHtml + verseHtml;
   },
 
   _renderBasketTab(titleEl, bodyEl) {
     const st = SpeakingBasket.load();
     const b = SpeakingBasket.activeBasket();
     titleEl.textContent = `🧺 講稿籃・${b.name}`;
+    const isOutlineDoc = (typeof V10 !== 'undefined' && V10.mode === '7cth' && V10.docId === 'outline') ||
+      !!(STATE.currentArticle && String(STATE.currentArticle.url || '').startsWith('7cth/') && (STATE.currentArticle.blocks || []).some(x => x && x.type === 'outline'));
     const basketPills = `<div class="vs-filter-row" style="margin-top:0;">
       ${st.baskets.map(x => `<button type="button" class="vs-flt-pill ${x.id === b.id ? 'active' : ''}" onclick="SpeakingBasket.switchBasket('${escHtml(x.id)}')">${escHtml(x.name)} (${(x.items || []).length})</button>`).join('')}
       <button type="button" class="vs-flt-pill" onclick="SpeakingBasket.createBasket()">＋ 新籃</button>
     </div>`;
-    const toolsRow = `<div class="vs-action-row" style="margin-bottom:8px;">
-      <button type="button" class="vs-mini-btn primary" onclick="SpeakingBasket.copyPlainText()">📋 複製純文字</button>
-      <button type="button" class="vs-mini-btn" onclick="SpeakingBasket.copyMarkdown()">📝 Markdown</button>
-      <button type="button" class="vs-mini-btn" onclick="SpeakingBasket.printPdf()">🖨️ 列印/PDF</button>
+    const toolsRow = `<div class="vs-action-row" style="margin-bottom:${this.basketMoreOpen ? '5px' : '8px'};">
+      <button type="button" class="vs-mini-btn primary" onclick="SpeakingBasket.copyPlainText()">📋 複製講稿</button>
+      ${isOutlineDoc ? `<button type="button" class="vs-mini-btn" onclick="SpeakingBasket.importCurrentOutline()">📥 匯入本篇大點</button>` : ''}
+      <button type="button" class="vs-mini-btn" onclick="StudyWorkbench.basketMoreOpen=!StudyWorkbench.basketMoreOpen;StudyWorkbench.render();">${this.basketMoreOpen ? '收合 ▴' : '⋯ 更多'}</button>
+    </div>`;
+    const moreTray = this.basketMoreOpen ? `<div class="bk-more-tray">
       <button type="button" class="vs-mini-btn" onclick="SpeakingBasket.addDivider()">＋ 小標題</button>
-      <button type="button" class="vs-mini-btn" onclick="SpeakingBasket.importCurrentOutline()">📥 匯入本篇大點</button>
+      <button type="button" class="vs-mini-btn" onclick="SpeakingBasket.printPdf()">🖨️ 列印/PDF</button>
       <button type="button" class="vs-mini-btn" onclick="SpeakingBasket.renameBasket()">✏️ 改名</button>
       <button type="button" class="vs-mini-btn" style="color:#DC2626;" onclick="SpeakingBasket.deleteOrClearBasket()">🗑️ ${st.baskets.length > 1 ? '刪籃' : '清空'}</button>
-    </div>`;
+    </div>` : '';
     const typeLbl = { verse: '📖 經文', note: '📝 註解', outline: '📋 綱目', quote: '💬 節錄', source: '📚 出處', divider: '📌 小標題' };
     const itemsHtml = (b.items && b.items.length)
       ? b.items.map((it, idx) => `<div class="bk-item ${it.type === 'divider' ? 'divider' : ''}">
@@ -9287,11 +9652,279 @@ const StudyWorkbench = {
           您可以在閱讀時：<br>
           1. 點擊經文彈窗內的 <strong>「🧺 +講稿籃」</strong> 收集經文或註解<br>
           2. 反白選取書報金句並點選浮動工具列的 <strong>「🧺 講稿」</strong><br>
-          3. 在特會綱目按 <strong>「📥 匯入本篇大點」</strong> 一鍵匯入主日申言骨架
+          3. 在特會綱目按 <strong>「📥 匯入本篇大點」</strong> 一鍵整理主日申言骨架
         </div>`;
-    bodyEl.innerHTML = basketPills + toolsRow + itemsHtml;
+    bodyEl.innerHTML = basketPills + toolsRow + moreTray + itemsHtml;
   }
 };
+
+// ==================== Direct Paragraph Jump & Golden Highlight Helpers ====================
+function clearJumpFocus(ev) {
+  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+  document.querySelectorAll('.jump-focus-pill').forEach(el => el.remove());
+  document.querySelectorAll('.jump-focus-para').forEach(el => el.classList.remove('jump-focus-para'));
+  document.querySelectorAll('mark.jump-focus-term').forEach(mk => {
+    const parent = mk.parentNode;
+    if (parent) {
+      parent.replaceChild(document.createTextNode(mk.textContent || ''), mk);
+      parent.normalize();
+    }
+  });
+}
+
+function highlightTermsInElement(rootEl, terms) {
+  if (!rootEl || !Array.isArray(terms) || !terms.length) return;
+  const cleanTerms = terms
+    .map(t => String(t || '').trim())
+    .filter(t => t.length >= 2)
+    .sort((a, b) => b.length - a.length)
+    .slice(0, 6);
+  if (!cleanTerms.length) return;
+  const buildLoosePattern = (term) => {
+    let pat = '';
+    for (let i = 0; i < term.length; i++) {
+      const ch = term[i];
+      if (!/[\u4e00-\u9fffA-Za-z0-9]/.test(ch)) {
+        if (!pat.endsWith('[^\\u4e00-\\u9fff]{0,4}')) pat += '[^\\u4e00-\\u9fff]{0,4}';
+      } else if (ch === '裏' || ch === '裡' || ch === '里') pat += '[裏裡里]';
+      else if (ch === '豫' || ch === '預') pat += '[豫預]';
+      else if (ch === '註' || ch === '注') pat += '[註注]';
+      else if (ch === '臺' || ch === '台') pat += '[臺台]';
+      else if (ch === '祂' || ch === '他') pat += '[祂他]';
+      else if (ch === '藉' || ch === '借') pat += '[藉借]';
+      else if (ch === '爲' || ch === '為') pat += '[爲為]';
+      else if (ch === '領' && term[i + 1] === '受') { pat += '(?:領受|接受)'; i++; }
+      else if (ch === '構' && term[i + 1] === '成') { pat += '(?:構成|組織)'; i++; }
+      else if (ch === '管' && (term[i + 1] === '教' || term[i + 1] === '治')) { pat += '管[教治]'; i++; }
+      else pat += ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+    return pat.replace(/^(\[[^\]]+\]\{0,4\})+/, '').replace(/(\[[^\]]+\]\{0,4\})+$/, '');
+  };
+  const pats = cleanTerms.map(buildLoosePattern).filter(p => p.length >= 2);
+  if (!pats.length) return;
+  let rx = null;
+  try { rx = new RegExp('(' + pats.join('|') + ')', 'g'); } catch (e) { return; }
+
+  // Multi-node flat-string highlighter (works seamlessly across <span class="zh-nobrk"> & inline tags!)
+  const targetContainer = rootEl.querySelector('.block-content') || rootEl;
+  const walker = document.createTreeWalker(targetContainer, NodeFilter.SHOW_TEXT, null);
+  const segs = [];
+  let flat = '';
+  let node;
+  while ((node = walker.nextNode())) {
+    const val = node.nodeValue;
+    if (!val) continue;
+    const pn = node.parentNode;
+    if (!pn || pn.tagName === 'BUTTON' || pn.tagName === 'SCRIPT' || pn.closest && pn.closest('.jump-focus-pill, .jump-focus-term, button')) continue;
+    segs.push({ node, start: flat.length, end: flat.length + val.length });
+    flat += val;
+  }
+  if (!flat) return;
+
+  const ranges = [];
+  let m;
+  rx.lastIndex = 0;
+  while ((m = rx.exec(flat)) !== null) {
+    if (!m[0]) { rx.lastIndex++; continue; }
+    ranges.push([m.index, m.index + m[0].length]);
+    if (ranges.length >= 16) break;
+  }
+  if (!ranges.length) return;
+
+  // Map flat [s, e) ranges back onto individual text nodes and replace in reverse order
+  const nodeOps = new Map();
+  for (const [rs, re] of ranges) {
+    for (const seg of segs) {
+      if (seg.end <= rs || seg.start >= re) continue;
+      const ls = Math.max(0, rs - seg.start);
+      const le = Math.min(seg.end - seg.start, re - seg.start);
+      if (le > ls) {
+        if (!nodeOps.has(seg.node)) nodeOps.set(seg.node, []);
+        nodeOps.get(seg.node).push([ls, le]);
+      }
+    }
+  }
+  for (const [tn, spans] of nodeOps.entries()) {
+    const val = tn.nodeValue || '';
+    spans.sort((a, b) => a[0] - b[0]);
+    const frag = document.createDocumentFragment();
+    let cur = 0;
+    for (const [ls, le] of spans) {
+      if (ls < cur) continue;
+      if (ls > cur) frag.appendChild(document.createTextNode(val.slice(cur, ls)));
+      const mk = document.createElement('mark');
+      mk.className = 'jump-focus-term';
+      mk.textContent = val.slice(ls, le);
+      frag.appendChild(mk);
+      cur = le;
+    }
+    if (cur < val.length) frag.appendChild(document.createTextNode(val.slice(cur)));
+    if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+  }
+}
+
+function applyPendingJumpFocus(currentUrl) {
+  const jf = STATE._pendingJumpFocus;
+  if (!jf) return false;
+  if (Date.now() - (jf.ts || 0) > 25000) { STATE._pendingJumpFocus = null; return false; }
+  const curNorm = normalizeItemUrl(currentUrl || '');
+  if (jf.url && curNorm && jf.url !== curNorm) return false;
+  STATE._pendingJumpFocus = null;
+
+  const root = document.getElementById('readerBody') || document.getElementById('v10Content');
+  if (!root) return false;
+  clearJumpFocus();
+
+  let targetEl = null;
+  let actualIdx = jf.paraIdx;
+  if (jf.paraIdx >= 0) {
+    targetEl = root.querySelector(`.reader-block[data-pidx="${jf.paraIdx}"]`) ||
+               root.querySelector(`[data-bidx="${jf.paraIdx}"]`);
+  }
+  // Smart content verification / fallback if index shifted or unavailable
+  if ((!targetEl || (jf.terms && jf.terms.length && !jf.terms.some(t => (targetEl.textContent || '').replace(/[^\u4e00-\u9fff]/g, '').includes(t.replace(/[^\u4e00-\u9fff]/g, '').slice(0, 4))))) && jf.terms && jf.terms.length) {
+    const cands = Array.from(root.querySelectorAll('.reader-block[data-pidx], [data-bidx]'));
+    let bestScore = 0, bestEl = null;
+    for (const el of cands) {
+      const txt = (el.textContent || '').replace(/[^\u4e00-\u9fff]/g, '');
+      let sc = 0;
+      for (const tm of jf.terms) {
+        const ct = tm.replace(/[^\u4e00-\u9fff]/g, '');
+        if (ct.length >= 2 && txt.includes(ct)) sc += ct.length * 2;
+        else if (ct.length >= 4 && txt.includes(ct.slice(0, 4))) sc += 4;
+      }
+      if (sc > bestScore) { bestScore = sc; bestEl = el; }
+    }
+    if (bestEl && (!targetEl || bestScore >= 6)) {
+      targetEl = bestEl;
+      const ai = parseInt(bestEl.getAttribute('data-pidx') || bestEl.getAttribute('data-bidx') || String(jf.paraIdx), 10);
+      if (!isNaN(ai)) actualIdx = ai;
+    }
+  }
+  if (!targetEl) return false;
+
+  targetEl.classList.add('jump-focus-para');
+  if (jf.terms && jf.terms.length) highlightTermsInElement(targetEl, jf.terms);
+
+  const pill = document.createElement('div');
+  pill.className = 'jump-focus-pill';
+  const lblTxt = `📍 溯源定位${actualIdx >= 0 ? `・第 ${actualIdx + 1} 段` : ''}${jf.label ? `（${jf.label}）` : ''}`;
+  pill.innerHTML = `<span>${escHtml(lblTxt)}</span><button type="button" onclick="clearJumpFocus(event)" title="清除標亮">✕</button>`;
+  // Insert inside .block-content (not as a flex sibling of .block-content!) so paragraph text keeps 100% full width
+  const pillHost = targetEl.querySelector('.block-content') || targetEl;
+  pillHost.insertBefore(pill, pillHost.firstChild);
+
+  const vp = document.getElementById('v10Viewport');
+  const contentEl = document.getElementById('v10Content');
+  const doScrollIntoView = () => {
+    if (!document.body.contains(targetEl)) return;
+    if (typeof V10 !== 'undefined' && V10.isOpen && V10.isPagedMode() && vp && contentEl && V10.pagedStride > 0) {
+      const vpRect = vp.getBoundingClientRect();
+      const r = targetEl.getBoundingClientRect();
+      const colIdx = Math.max(0, Math.min(V10.pagedTotal - 1, Math.floor((r.left - vpRect.left - 20 + V10.pagedIdx * V10.pagedStride) / V10.pagedStride)));
+      V10.pagedIdx = colIdx;
+      contentEl.style.transform = `translateX(${-V10.pagedIdx * V10.pagedStride}px)`;
+      V10.updatePagedFooter();
+    } else if (vp && vp.contains(targetEl)) {
+      const vpRect = vp.getBoundingClientRect();
+      const elRect = targetEl.getBoundingClientRect();
+      const desiredOffset = Math.max(64, Math.round(vpRect.height * 0.18));
+      const targetTop = vp.scrollTop + (elRect.top - vpRect.top) - desiredOffset;
+      vp.scrollTop = Math.max(0, targetTop);
+    } else {
+      targetEl.scrollIntoView({ behavior: 'auto', block: 'center' });
+    }
+  };
+  requestAnimationFrame(doScrollIntoView);
+  setTimeout(doScrollIntoView, 140);
+  return true;
+}
+
+// ==================== Inject Per-Point 🔍 溯源 N Pills on Conference Outlines & Morning Revival ====================
+function _outlineCjkKey(txt) {
+  let s = String(txt || '').trim();
+  s = s.replace(/^[壹貳參肆伍陸柒捌玖拾一二三四五六七八九十\dａ-ｚa-z㈠-㈩（）\(\)\.、\s　]+/, '');
+  return s.replace(/[^\u4e00-\u9fff]/g, '').slice(0, 14);
+}
+
+async function enhanceOutlineDeepBadges(mode, ctxUrl, blocks) {
+  window._CURRENT_DEEP_POINT_MAP = {};
+  if (!ctxUrl || !Array.isArray(blocks) || !blocks.length) return;
+  const deep = await XrefEngine.getOutlineDeepSources(ctxUrl);
+  const pts = (deep && deep.points) || {};
+  const ptEntries = Object.entries(pts);
+  if (!ptEntries.length) return;
+
+  // Build CJK-prefix lookup map from canonical weekData.outline blocks (unlocks Morning Revival 週一-週六 badges!)
+  const prefixMap = {};
+  if (mode === 'v10_mr' && typeof V10 !== 'undefined' && V10.weekData) {
+    const oDoc = V10.weekData.outline || (V10.weekData.docs && V10.weekData.docs.outline);
+    const oBlks = Array.isArray(oDoc) ? oDoc : ((oDoc && oDoc.blocks) || []);
+    for (const [biS, hits] of ptEntries) {
+      const ob = oBlks[Number(biS)];
+      const k = ob ? _outlineCjkKey(ob.twgbr || ob.std || ob.text || '') : '';
+      if (k && k.length >= 6) {
+        prefixMap[k] = hits;
+        prefixMap[k.slice(0, 8)] = hits;
+      }
+    }
+  }
+
+  const root = mode === 'article' ? document.getElementById('readerBody') : document.getElementById('v10Content');
+  if (!root) return;
+
+  // Guard against stale async callback after user navigated away
+  if (mode === 'article' && (!STATE.currentArticle || normalizeItemUrl(STATE.currentArticle.url || '') !== normalizeItemUrl(ctxUrl))) return;
+  if ((mode === 'v10_outline' || mode === 'v10_mr') && (typeof V10 === 'undefined' || V10.mode !== '7cth' || `7cth/outline/${V10.confId}-${V10.msgNum}` !== ctxUrl)) return;
+
+  let injected = 0;
+  blocks.forEach((b, idx) => {
+    if (!b || typeof b !== 'object') return;
+    let hits = null;
+    if (mode === 'article') {
+      hits = pts[String(idx)] || null;
+    } else if (mode === 'v10_outline') {
+      const oi = (typeof b.origIdx === 'number') ? b.origIdx : idx;
+      hits = pts[String(oi)] || pts[String(idx)] || null;
+    } else if (mode === 'v10_mr') {
+      const k = _outlineCjkKey(b.twgbr || b.std || b.text || '');
+      if (k && k.length >= 6) hits = prefixMap[k] || prefixMap[k.slice(0, 8)] || null;
+    }
+    if (!hits || !hits.length) return;
+
+    window._CURRENT_DEEP_POINT_MAP[String(idx)] = hits;
+    const hostEl = mode === 'article'
+      ? root.querySelector(`.reader-block[data-pidx="${idx}"]`)
+      : root.querySelector(`[data-bidx="${idx}"]`);
+    if (!hostEl || hostEl.querySelector('.ol-deep-btn')) return;
+
+    // Remove older verse-only button if we have richer multi-source hits on this exact point
+    const oldBtn = hostEl.querySelector('.ol-src-btn');
+    if (oldBtn) oldBtn.remove();
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ol-deep-btn';
+    btn.title = '離線拆解此點所綜合之跨書報原段與恢復本註解（點擊出處直達原段）';
+    btn.textContent = `🔍 溯源 ${hits.length}`;
+    btn.onclick = (ev) => {
+      const txt = (pickText(b) || b.text || '').trim();
+      const keys = [];
+      if (Array.isArray(b.r)) b.r.forEach(r => { if (r && r[2]) keys.push(r[2]); });
+      if (Array.isArray(b._xr)) b._xr.forEach(r => { if (r && (r[2] === 'v' || r[2] === 'ch') && r[3]) keys.push(r[3]); });
+      StudyWorkbench.openDeepPointSources(txt, hits, keys, ctxUrl, ev);
+    };
+    const appendTarget = hostEl.querySelector('.block-content') || hostEl;
+    appendTarget.appendChild(btn);
+    injected++;
+  });
+
+  // If in paged mode, refresh column layout cleanly only when new badges changed flow height
+  if (injected > 0 && typeof V10 !== 'undefined' && V10.isOpen && V10.isPagedMode()) {
+    const pct = V10.pagedTotal > 1 ? Math.round((V10.pagedIdx / (V10.pagedTotal - 1)) * 100) : 0;
+    V10.applyPagedLayout(false, pct, false);
+  }
+}
 
 async function openVerseSheet(key, label, ev, opts = null) {
   return StudyWorkbench.openVerse(key, label, ev, opts);
@@ -9440,34 +10073,7 @@ function parseDirectBibleQuery(q) {
   return { bid, ch, v1, v2, key, label, shortLabel: `${bookAbbr}${ch}${v1 ? ':' + v1 : ''}` };
 }
 
-// ==================== 本週追求 Quick Dashboard Card (in ☰ 總覽 → 書庫) ====================
-function buildWeeklyPursuitCardHtml() {
-  const now = new Date();
-  const wd = now.getDay(); // 0=Sun, 1=Mon..6=Sat
-  const wdNames = ['主日', '週一', '週二', '週三', '週四', '週五', '週六'];
-  const dateStr = `${now.getMonth() + 1}月${now.getDate()}日・${wdNames[wd]}`;
-  const todayDoc = (wd >= 1 && wd <= 6) ? String(wd) : 'outline';
-  const todayBtnLbl = (wd >= 1 && wd <= 6) ? `🌅 今日晨興（${wdNames[wd]}）` : '🌅 主日申言綱目';
-  const curConf = (typeof V10 !== 'undefined' && V10.confMeta && V10.confMeta.title)
-    ? String(V10.confMeta.title).split('・')[0]
-    : '最新特會晨興聖言';
-  const curCid = (typeof V10 !== 'undefined' && V10.confId) ? V10.confId : '2026-1';
-  const curMsg = (typeof V10 !== 'undefined' && V10.msgNum) ? V10.msgNum : 1;
-  const bkCnt = SpeakingBasket.totalCount();
-  return `<div class="weekly-pursuit-card">
-    <div class="wp-top">
-      <strong style="font-size:0.96em;color:var(--panel-accent);">📅 本週追求</strong>
-      <span class="wp-badge">${escHtml(dateStr)}</span>
-    </div>
-    <div style="font-size:0.86em;color:var(--panel-muted);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(curConf)}・第 ${curMsg} 篇</div>
-    <div class="wp-grid">
-      <button type="button" class="v10-btn active" style="justify-content:center;font-size:0.88em;" onclick="V10.closeDrawer();V10.loadWeek('${escHtml(curCid)}',${curMsg},'${todayDoc}','next');">${todayBtnLbl}</button>
-      <button type="button" class="v10-btn" style="justify-content:center;font-size:0.88em;" onclick="V10.closeDrawer();V10.loadWeek('${escHtml(curCid)}',${curMsg},'outline','next');">📋 本週綱目</button>
-      <button type="button" class="v10-btn" style="justify-content:center;font-size:0.88em;" onclick="V10.closeDrawer();V10.loadWeek('${escHtml(curCid)}',${curMsg},'transcript','next');">🎙️ 本週聽抄</button>
-      <button type="button" class="v10-btn" style="justify-content:center;font-size:0.88em;" onclick="V10.closeDrawer();SpeakingBasket.open();">🧺 講稿籃${bkCnt ? ` (${bkCnt})` : ''}</button>
-    </div>
-  </div>`;
-}
+// (Removed 本週追求 preset card per user preference: churches progress at their own weekly pace)
 
 
 
@@ -11248,11 +11854,12 @@ const V10 = {
     }
     ensureGlobalSelectionListeners();
 
+    const hasPendingJump = !!(STATE._pendingJumpFocus && (!STATE._pendingJumpFocus.url || STATE._pendingJumpFocus.url === normalizeItemUrl(data.url || STATE.currentItemKey || '')));
     if (this.isPagedMode()) {
       const toLast = !!this._pendingPagedLast;
       this._pendingPagedLast = false;
       let targetPct = 0;
-      if (!toLast && resumeOpts && typeof resumeOpts === 'object') {
+      if (!hasPendingJump && !toLast && resumeOpts && typeof resumeOpts === 'object') {
         if (typeof resumeOpts.restorePageIndex === 'number' && resumeOpts.restorePageIndex >= 0 && resumeOpts.restorePageTotal > 1) {
           targetPct = Math.round((resumeOpts.restorePageIndex / (resumeOpts.restorePageTotal - 1)) * 100);
         } else if (typeof resumeOpts.restoreScrollPercent === 'number' && resumeOpts.restoreScrollPercent > 0) {
@@ -11261,7 +11868,7 @@ const V10 = {
       }
       this.applyPagedLayout(toLast, targetPct);
       if (toLast) setTimeout(() => saveCurrentReadingProgressNow(), 40);
-      if (resumeOpts && resumeOpts.restoreParagraphIndex > 0 && !toLast && !targetPct) {
+      if (!hasPendingJump && resumeOpts && resumeOpts.restoreParagraphIndex > 0 && !toLast && !targetPct) {
         const el = document.querySelector(`#readerBody .reader-block[data-pidx="${resumeOpts.restoreParagraphIndex}"]`);
         if (el) {
           const vpRect = vp.getBoundingClientRect();
@@ -11275,17 +11882,25 @@ const V10 = {
     } else {
       this.resetPagedStyles();
       this._pendingPagedLast = false;
-      if (resumeOpts && resumeOpts.restoreScrollTop > 0) {
-        setTimeout(() => { vp.scrollTop = resumeOpts.restoreScrollTop; }, 40);
-      } else if (resumeOpts && resumeOpts.restoreParagraphIndex > 0) {
-        setTimeout(() => scrollToParagraph(resumeOpts.restoreParagraphIndex), 60);
-      } else if (resumeOpts !== false) {
-        vp.scrollTop = 0;
+      if (!hasPendingJump) {
+        if (resumeOpts && resumeOpts.restoreScrollTop > 0) {
+          setTimeout(() => { vp.scrollTop = resumeOpts.restoreScrollTop; }, 40);
+        } else if (resumeOpts && resumeOpts.restoreParagraphIndex > 0) {
+          setTimeout(() => scrollToParagraph(resumeOpts.restoreParagraphIndex), 60);
+        } else if (resumeOpts !== false) {
+          vp.scrollTop = 0;
+        }
       }
       this.updatePagedFooter();
     }
     if (String(data.url || '').startsWith('bible8/') && typeof enhanceBibleChapterView === 'function') {
       enhanceBibleChapterView(data);
+    }
+    if (String(data.url || '').startsWith('7cth/') && typeof enhanceOutlineDeepBadges === 'function') {
+      enhanceOutlineDeepBadges('article', data.url, data.blocks || []);
+    }
+    if (typeof applyPendingJumpFocus === 'function') {
+      applyPendingJumpFocus(data.url || STATE.currentItemKey || '');
     }
     syncUnifiedSettingsUI();
   },
@@ -11299,18 +11914,20 @@ const V10 = {
 
   _toV10Blocks(art) {
     const out = [];
-    for (const b of ((art && art.blocks) || [])) {
+    const rawBlocks = (art && art.blocks) || [];
+    for (let rawIdx = 0; rawIdx < rawBlocks.length; rawIdx++) {
+      const b = rawBlocks[rawIdx];
       if (!b || typeof b !== 'object') continue;
       const bt = b.type || 'paragraph';
       if (bt === 'verse_toggle') {
-        const it = { type: 'verse_toggle', verses: b.verses || [] };
+        const it = { type: 'verse_toggle', verses: b.verses || [], origIdx: rawIdx };
         if (b.vr) it.vr = b.vr;
         out.push(it); continue;
       }
       const txt = b.twgbr || b.std || b.text || '';
       const en = b.en || '';
       if (!String(txt).trim() && !String(en).trim()) continue;
-      const it = { type: bt, text: txt };
+      const it = { type: bt, text: txt, origIdx: rawIdx };
       if (en) it.en = en;
       if (b.r) it.r = b.r;
       if (b.simp) it.simp = b.simp;
@@ -11846,6 +12463,18 @@ const V10 = {
     fabLang.style.opacity = hasEn ? '1' : '0.88';
     fabLang.title = hasEn ? '切換 繁體 / 中英對照 / English' : '開啟英文對照外部連結';
     syncUnifiedSettingsUI();
+    if (this.mode === '7cth' && this.confId && this.msgNum) {
+      const outlineUrl = `7cth/outline/${this.confId}-${this.msgNum}`;
+      if (typeof enhanceOutlineDeepBadges === 'function' && (this.docId === 'outline' || /^[1-6]$/.test(String(this.docId || '')))) {
+        enhanceOutlineDeepBadges(this.docId === 'outline' ? 'v10_outline' : 'v10_mr', outlineUrl, this.renderBlocks || []);
+      }
+      if (typeof applyPendingJumpFocus === 'function' && STATE._pendingJumpFocus) {
+        const curDocUrl = this.docId === 'outline' ? outlineUrl
+          : this.docId === 'transcript' ? `7cth/transcript/${this.confId}-${this.msgNum}`
+          : /^[1-6]$/.test(String(this.docId || '')) ? `7cth/mr/${this.confId}-${this.msgNum}-${this.docId}` : '';
+        if (curDocUrl) applyPendingJumpFocus(curDocUrl);
+      }
+    }
     if (!skipSave) this._save();
   },
 
@@ -12187,8 +12816,7 @@ const V10 = {
       ['7cth', '晨興特會'], ['nee', '倪柝聲'], ['lee', '李常受'], ['lifestudy', '生命讀經'],
       ['bible', '聖經'], ['hymns', '詩歌'], ['books', '單行本'], ['others', '職事書報'], ['resources', '資源']
     ];
-    const wpHtml = typeof buildWeeklyPursuitCardHtml === 'function' ? buildWeeklyPursuitCardHtml() : '';
-    const topHtml = wpHtml + resumeHtml + `<div class="v10-cat-pills">${cats.map(([k, lbl]) =>
+    const topHtml = resumeHtml + `<div class="v10-cat-pills">${cats.map(([k, lbl]) =>
       `<button class="v10-yr-btn ${lc === k ? 'active' : ''}" onclick="V10.libCat='${k}';V10.renderDrawer('lib');">${lbl}</button>`
     ).join('')}</div>`;
 
@@ -12390,13 +13018,13 @@ const V10 = {
     if (!progs.length) {
       body.innerHTML = `<div style="padding:26px 14px;text-align:center;color:var(--panel-muted);font-size:1em;line-height:1.7;">
         <div style="font-size:28px;margin-bottom:6px;">📖</div>
-        目前尚未有在讀紀錄。<br>翻閱超過第 1 頁、捲動閱讀或停留超過 12 秒，系統會自動收錄至此（避免路過頁面洗版）！
+        目前尚未有在讀紀錄。<br>真正開始閱讀（翻頁、捲動達 15% 或停留 25 秒）即會收錄；同一本書會自動合併為最新進度，未釘選最多保留最近 5 本（按「📌 釘選」可永久置頂）。
         <div style="margin-top:14px;"><button class="v10-btn active" onclick="V10.renderDrawer('lib')">📚 前往書庫選書</button></div>
       </div>`;
       return;
     }
     const head = `<div class="v10-sub-head" style="padding-bottom:6px;border-bottom:1px solid var(--panel-border);">
-      <span>共 ${progs.length} 篇在讀</span>
+      <span>共 ${progs.length} 本在讀（同書自動合併・未釘選上限 5 本）</span>
       <button class="v10-btn" style="padding:4px 9px;font-size:0.86em;color:#DC2626;" onclick="clearAllReadingProgress()">🗑️ 清空全部</button>
     </div>`;
     const cards = progs.map(p => {

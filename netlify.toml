@@ -40,6 +40,12 @@
     Content-Type = "application/octet-stream"
     Cache-Control = "public, max-age=86400"
 
+[[headers]]
+  for = "/static/outline_sources.json.gz"
+  [headers.values]
+    Content-Type = "application/octet-stream"
+    Cache-Control = "public, max-age=86400"
+
 [[redirects]]
   from = "/api/*"
   to = "/__not_found__"

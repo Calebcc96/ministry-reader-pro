@@ -16,3 +16,6 @@
 /static/ministry_xref.json.gz
   Content-Type: application/octet-stream
   Cache-Control: public, max-age=86400
+/static/outline_sources.json.gz
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=86400
