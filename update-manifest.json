@@ -1,26 +1,26 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-25T11:08:24Z",
+  "updated_at": "2026-12-25T16:13:58Z",
   "apk": {
-    "version_code": 24,
-    "version_name": "3.6.1",
+    "version_code": 25,
+    "version_name": "4.0.0",
     "url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "fallback_url": "https://drive.google.com/file/d/1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc/view?usp=drivesdk",
-    "size_bytes": 441394736,
-    "sha256": "43e23d76b24db54675fff1320fbab462ba4dc92bd99c632a9082500309e905c7",
-    "notes": "v3.6.1：支援 Android 15 全面屏安全邊距（WindowInsets）、晨興書籤／釘選／EN 對照、平板滿寬捲軸與 iPhone 離線介面升級（升級 100% 保留劃線筆記）"
+    "size_bytes": 442955312,
+    "sha256": "cb9f9f887ef03ff82adc403356a5a8b737e35e7dca9e7b751e90957e74db6cf7",
+    "notes": "v4.0.0 研讀工作臺大升級：內建離線經文↔職事解經知識圖譜（17,771 篇職事信息雙向串聯）、講稿籃、大點原職事出處、聖經章首生命讀經卡與平板分欄研讀（升級 100% 保留劃線、筆記與進度）"
   },
   "web": {
-    "version": "3.6.1",
-    "build": 3610,
+    "version": "4.0.0",
+    "build": 4000,
     "min_apk_code": 23,
     "html_url": "https://calebcc96.github.io/ministry-reader-pro/index.html",
-    "html_sha256": "ea62071d1b40bcbf276427b1adfe5fca550e0acc08036a2593ce3c10a28c5d32",
-    "html_size": 760607,
+    "html_sha256": "11a887b92d5e9d8222b800674b684784bc7a034e19d69dd87a5caec123c27a25",
+    "html_size": 835915,
     "catalog_url": "https://calebcc96.github.io/ministry-reader-pro/static/catalog.json.gz",
-    "catalog_sha256": "cdefd3130db9c0341bbf7dc3d512aad097768b918db899fbd20af223056ce960",
+    "catalog_sha256": "6ed5e740473b594e1dafc363f109caed8540076615fde5e220a95dac30682229",
     "catalog_size": 2010446,
-    "notes": "v3.6.1：iPhone 離線下載介面簡化、晨興新增書籤／釘選／EN 外連、平板滿寬捲軸與雙語標題去重"
+    "notes": "v4.0.0 研讀工作臺大升級：講稿籃（多籃／一鍵匯入大點／WhatsApp 與列印匯出）、經文↔職事雙向解經圖譜、大點原職事出處、聖經章首生命讀經卡、← 返回上一篇、搜尋直達經文、明體／楷體／黑體切換與本週追求儀表卡"
   },
   "patches": []
 }

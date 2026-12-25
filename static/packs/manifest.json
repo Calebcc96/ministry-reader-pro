@@ -1,8 +1,8 @@
 {
-  "version": 1798190987,
+  "version": 1798215109,
   "total_articles": 40717,
   "total_tocs": 4892,
-  "total_size_mb": 290.12,
+  "total_size_mb": 290.98,
   "packs": [
     {
       "id": "bible_refs",
@@ -29,6 +29,19 @@
       "size_mb": 0.11,
       "raw_mb": 0.72,
       "meta_key": "7cth_index_v1"
+    },
+    {
+      "id": "ministry_xref",
+      "title": "經文↔職事雙向解經知識圖譜（離線）",
+      "desc": "連結全書庫 17,771 篇職事信息與 1,189 章經文，支援經文解經出處、對應生命讀經與大點原職事出處",
+      "file": "pack_ministry_xref.json.gz",
+      "url": "api/pack/ministry_xref",
+      "article_count": 1169,
+      "toc_count": 0,
+      "size_bytes": 908750,
+      "size_mb": 0.87,
+      "raw_mb": 3.34,
+      "meta_key": "ministry_xref_v1"
     },
     {
       "id": "nee",
@@ -146,7 +159,7 @@
       "url": "api/pack/lee8_1",
       "article_count": 1603,
       "toc_count": 91,
-      "size_bytes": 16520019,
+      "size_bytes": 16520017,
       "size_mb": 15.75,
       "raw_mb": 70.94
     },
@@ -158,7 +171,7 @@
       "url": "api/pack/lee8_2",
       "article_count": 1602,
       "toc_count": 0,
-      "size_bytes": 18302942,
+      "size_bytes": 18302932,
       "size_mb": 17.46,
       "raw_mb": 76.71
     },
@@ -170,7 +183,7 @@
       "url": "api/pack/lee8_3",
       "article_count": 1602,
       "toc_count": 0,
-      "size_bytes": 16750656,
+      "size_bytes": 16750649,
       "size_mb": 15.97,
       "raw_mb": 73.6
     },

@@ -1,0 +1,18 @@
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/update-manifest.json
+  Cache-Control: no-cache
+/static/packs/*.json.gz
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=31536000, immutable
+/static/patches/*.json.gz
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=31536000, immutable
+/static/catalog.json.gz
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=86400
+/static/ministry_xref.json.gz
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=86400
