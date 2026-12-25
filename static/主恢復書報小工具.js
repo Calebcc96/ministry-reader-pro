@@ -353,7 +353,7 @@ function buildInteractiveHtml(st, toastMsg) {
   <div id="parasWrap"></div>
 </div>
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
-  <button class="btn-acc" onclick="openFullReader()" style="background:#0F766E;border-color:#0F766E;">📚 開啟完整書庫閱讀器（30,876 篇＋離線包匯入）</button>
+  <button class="btn-acc" onclick="openFullReader()" style="background:#0F766E;border-color:#0F766E;">📚 開啟完整書庫閱讀器（40,717 篇＋離線包匯入）</button>
   <button onclick="pickFullReader()">📂 重選 iOS 版 .html</button>
   <button onclick="importFromClipboard()">📋 從剪貼簿匯入最新書單</button>
   <button class="btn-acc" onclick="copyHighlightsOut()">📤 複製劃線筆記給主閱讀器</button>
@@ -649,7 +649,7 @@ async function main() {
         } catch (err) {
           const a = new Alert();
           a.title = "開啟完整閱讀器提示";
-          a.message = "請確定電話暫時有上網以首次自動下載完整書庫，或者喺「檔案」揀選「主恢復書報繁體離線閱讀器-iOS-iPhone版.html」。";
+          a.message = "請確認手機暫時連接網路以首次自動下載完整書庫，或於「檔案」中選取「主恢復書報繁體離線閱讀器-iOS-iPhone版.html」。";
           a.addAction("好");
           a.present();
         }
@@ -661,7 +661,7 @@ async function main() {
       const a = new Alert();
       a.title = ok ? "✅ 已同步至 iPhone 桌面 Widget" : "同步提示";
       a.message = ok
-        ? "已經將您正喺度睇緊嘅書報與段落更新到 iPhone 桌面小工具！"
+        ? "已將您目前閱讀中的書報與段落更新至 iPhone 桌面小工具！"
         : "剪貼簿尚無同步資料。";
       a.addAction("好");
       a.present();
@@ -669,7 +669,7 @@ async function main() {
     }
     if (url === "ministry://import_clipboard") {
       const ok = tryImportClipboard(state, true);
-      wv.loadHTML(buildInteractiveHtml(state, ok ? "✅ 已從剪貼簿匯入最新在讀書單！" : "剪貼簿尚無可匯入嘅書單同步資料"), "https://ministry-reader.local");
+      wv.loadHTML(buildInteractiveHtml(state, ok ? "✅ 已從剪貼簿匯入最新在讀書單！" : "剪貼簿尚無可匯入的書單同步資料"), "https://ministry-reader.local");
       return false;
     }
     if (url.startsWith("ministry://copy_text?text=")) {
@@ -678,7 +678,7 @@ async function main() {
         if (typeof Pasteboard.copy === "function") Pasteboard.copy(txt);
         const a = new Alert();
         a.title = "已複製劃線資料";
-        a.message = "可返去主閱讀器「筆記／離線」貼上同步！";
+        a.message = "請返回主閱讀器「筆記／離線」貼上同步！";
         a.addAction("好");
         a.present();
       } catch (e) {}

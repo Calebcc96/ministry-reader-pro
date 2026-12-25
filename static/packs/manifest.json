@@ -1,8 +1,8 @@
 {
-  "version": 1797913324,
+  "version": 1798190987,
   "total_articles": 40717,
   "total_tocs": 4892,
-  "total_size_mb": 290.03,
+  "total_size_mb": 290.12,
   "packs": [
     {
       "id": "bible_refs",
@@ -12,7 +12,7 @@
       "url": "api/pack/bible_refs",
       "article_count": 1189,
       "toc_count": 0,
-      "size_bytes": 2606560,
+      "size_bytes": 2606532,
       "size_mb": 2.49,
       "raw_mb": 6.84,
       "meta_key": "bible_refs_v1"
@@ -20,12 +20,12 @@
     {
       "id": "7cth_index",
       "title": "七次特會總覽索引（1997–2026）",
-      "desc": "全部 246 次特會與週次清單，支援離線開啟 V10 晨興閱讀器",
+      "desc": "全部 246 次特會與週次清單，支援離線瀏覽特會與晨興",
       "file": "pack_7cth_index.json.gz",
       "url": "api/pack/7cth_index",
       "article_count": 246,
       "toc_count": 0,
-      "size_bytes": 116307,
+      "size_bytes": 116311,
       "size_mb": 0.11,
       "raw_mb": 0.72,
       "meta_key": "7cth_index_v1"
@@ -38,7 +38,7 @@
       "url": "api/pack/nee",
       "article_count": 1330,
       "toc_count": 0,
-      "size_bytes": 15980220,
+      "size_bytes": 15985010,
       "size_mb": 15.24,
       "raw_mb": 69.26
     },
@@ -50,8 +50,8 @@
       "url": "api/pack/bible",
       "article_count": 1189,
       "toc_count": 67,
-      "size_bytes": 5209905,
-      "size_mb": 4.97,
+      "size_bytes": 5242413,
+      "size_mb": 5.0,
       "raw_mb": 23.32
     },
     {
@@ -62,7 +62,7 @@
       "url": "api/pack/lifestudy",
       "article_count": 1986,
       "toc_count": 346,
-      "size_bytes": 25126947,
+      "size_bytes": 25128918,
       "size_mb": 23.96,
       "raw_mb": 116.23
     },
@@ -74,7 +74,7 @@
       "url": "api/pack/notion",
       "article_count": 6075,
       "toc_count": 1084,
-      "size_bytes": 18991419,
+      "size_bytes": 18993599,
       "size_mb": 18.11,
       "raw_mb": 89.41
     },
@@ -86,9 +86,9 @@
       "url": "api/pack/7cth_1",
       "article_count": 3370,
       "toc_count": 2350,
-      "size_bytes": 16227344,
+      "size_bytes": 16227069,
       "size_mb": 15.48,
-      "raw_mb": 77.19
+      "raw_mb": 77.18
     },
     {
       "id": "7cth_2",
@@ -98,7 +98,7 @@
       "url": "api/pack/7cth_2",
       "article_count": 3369,
       "toc_count": 0,
-      "size_bytes": 12507571,
+      "size_bytes": 12508969,
       "size_mb": 11.93,
       "raw_mb": 78.42
     },
@@ -110,8 +110,8 @@
       "url": "api/pack/7cth_3",
       "article_count": 3369,
       "toc_count": 0,
-      "size_bytes": 23838121,
-      "size_mb": 22.73,
+      "size_bytes": 23842294,
+      "size_mb": 22.74,
       "raw_mb": 106.67
     },
     {
@@ -122,7 +122,7 @@
       "url": "api/pack/others_1",
       "article_count": 4125,
       "toc_count": 48,
-      "size_bytes": 29083886,
+      "size_bytes": 29088918,
       "size_mb": 27.74,
       "raw_mb": 129.29
     },
@@ -134,43 +134,43 @@
       "url": "api/pack/others_2",
       "article_count": 4124,
       "toc_count": 0,
-      "size_bytes": 3279126,
+      "size_bytes": 3279260,
       "size_mb": 3.13,
       "raw_mb": 20.8
     },
     {
       "id": "lee8_1",
-      "title": "李常受文集 Lee8（1/3）",
-      "desc": "Lee8 全文第 1 部分（1,603 篇）",
+      "title": "李常受文集（1/3）",
+      "desc": "李常受文集全文第 1 部分（1,603 篇）",
       "file": "pack_lee8_1.json.gz",
       "url": "api/pack/lee8_1",
       "article_count": 1603,
       "toc_count": 91,
-      "size_bytes": 16513511,
+      "size_bytes": 16520019,
       "size_mb": 15.75,
       "raw_mb": 70.94
     },
     {
       "id": "lee8_2",
-      "title": "李常受文集 Lee8（2/3）",
-      "desc": "Lee8 全文第 2 部分（1,602 篇）",
+      "title": "李常受文集（2/3）",
+      "desc": "李常受文集全文第 2 部分（1,602 篇）",
       "file": "pack_lee8_2.json.gz",
       "url": "api/pack/lee8_2",
       "article_count": 1602,
       "toc_count": 0,
-      "size_bytes": 18296727,
-      "size_mb": 17.45,
+      "size_bytes": 18302942,
+      "size_mb": 17.46,
       "raw_mb": 76.71
     },
     {
       "id": "lee8_3",
-      "title": "李常受文集 Lee8（3/3）",
-      "desc": "Lee8 全文第 3 部分（1,602 篇）",
+      "title": "李常受文集（3/3）",
+      "desc": "李常受文集全文第 3 部分（1,602 篇）",
       "file": "pack_lee8_3.json.gz",
       "url": "api/pack/lee8_3",
       "article_count": 1602,
       "toc_count": 0,
-      "size_bytes": 16746797,
+      "size_bytes": 16750656,
       "size_mb": 15.97,
       "raw_mb": 73.6
     },
@@ -182,7 +182,7 @@
       "url": "api/pack/books_1",
       "article_count": 1744,
       "toc_count": 906,
-      "size_bytes": 20298974,
+      "size_bytes": 20303122,
       "size_mb": 19.36,
       "raw_mb": 86.99
     },
@@ -194,8 +194,8 @@
       "url": "api/pack/books_2",
       "article_count": 1743,
       "toc_count": 0,
-      "size_bytes": 25379383,
-      "size_mb": 24.2,
+      "size_bytes": 25384284,
+      "size_mb": 24.21,
       "raw_mb": 109.75
     },
     {
@@ -206,8 +206,8 @@
       "url": "api/pack/books_3",
       "article_count": 1743,
       "toc_count": 0,
-      "size_bytes": 26709233,
-      "size_mb": 25.47,
+      "size_bytes": 26719483,
+      "size_mb": 25.48,
       "raw_mb": 113.29
     },
     {
@@ -218,8 +218,8 @@
       "url": "api/pack/books_4",
       "article_count": 1743,
       "toc_count": 0,
-      "size_bytes": 27201315,
-      "size_mb": 25.94,
+      "size_bytes": 27208892,
+      "size_mb": 25.95,
       "raw_mb": 117.0
     }
   ]

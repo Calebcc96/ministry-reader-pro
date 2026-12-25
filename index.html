@@ -1402,10 +1402,22 @@
       --panel-accent: #1d5c33; --slider-track: #b6cfb0; --slider-thumb: #1d5c33;
     }
     body.paper-dark {
+      color-scheme: dark;
       --p-muted: #98938b; --p-border: #2c2c30; --p-chip-bg: rgba(232, 180, 110, 0.16); --p-chip-fg: #e8b878; --p-quote-bg: #202024;
       --panel-bg: rgba(28, 28, 32, 0.98); --panel-solid: #1c1c20; --panel-fg: #f0f0f2; --panel-muted: #a1a1aa;
       --panel-border: #323238; --panel-pill: #2c2c32; --panel-pill-active: #e8b878; --panel-pill-active-fg: #161618;
       --panel-accent: #fbbf24; --slider-track: #3a3a42; --slider-thumb: #ffffff;
+    }
+    body.paper-dark .toast {
+      background: #2c2c34;
+      color: #f5f5f7;
+      border: 1px solid #44444f;
+    }
+    body.paper-dark .v10-comp-btn.active,
+    body.paper-dark .v10-day-btn.active,
+    body.paper-dark .v10-btn.active {
+      background: #e8b878;
+      color: #161618 !important;
     }
 
     #brightnessOverlay {
@@ -2034,7 +2046,7 @@
     }
     #v10Viewport.paged-mode {
       overflow: hidden !important;
-      padding: 14px 20px 18px !important;
+      padding: 14px 20px 26px !important;
       touch-action: pan-y;
       overscroll-behavior: none;
     }
@@ -2409,8 +2421,8 @@
           <div style="flex:1;min-width:230px;">
             <div style="font-weight:700;font-size:14.5px;color:var(--blue);" id="iosModeTipTitle">🍎 iPhone / iPad（iOS）100% 離線閱讀＋主畫面圖示</div>
             <div style="font-size:12.5px;color:var(--ink);margin-top:4px;line-height:1.65;" id="iosModeTipBody">
-              • <strong>推薦（PWA 永久免更新）</strong>：用 <strong>Safari</strong> 開啟本站 → 點底部「分享 ⬆️」→「<strong>加入主畫面</strong>」→ 點下方「<strong>⭐ 必裝基本包</strong>」或「<strong>⬇️ 全部下載</strong>」，以後開飛航模式都睇得，更新仲會自動保留所有劃線與筆記！<br/>
-              • <strong>備用（檔案匯入）</strong>：如使用單檔 <code>.html</code> 版，點右側「從檔案匯入 .json.gz」載入離線書庫包；更新新版前請先喺「筆記 → 匯出備份」。
+              • <strong>推薦（PWA 永久免更新）</strong>：用 <strong>Safari</strong> 開啟本站 → 點底部「分享 ⬆️」→「<strong>加入主畫面</strong>」→ 點下方「<strong>⭐ 必裝基本包</strong>」或「<strong>⬇️ 全部下載</strong>」，日後開啟飛航模式即可離線閱讀，更新亦自動保留所有劃線與筆記！<br/>
+              • <strong>備用（檔案匯入）</strong>：如使用單檔 <code>.html</code> 版，點右側「從檔案匯入 .json.gz」載入離線書庫包；更新新版前請先於「筆記 → 匯出備份」。
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;">
@@ -2434,7 +2446,7 @@
         </div>
         <div class="card" style="background:var(--bg-muted);margin-bottom:0;">
           <div style="font-weight:700;font-size:14px;color:var(--ink);">💻 Windows PC / Mac 電腦離線完整版</div>
-          <div style="font-size:12px;color:var(--ink-soft);margin:4px 0 8px;">解壓到桌面雙擊即可啟動，同時可透過家裡 Wi-Fi 讓 iPhone 連入同步全書庫。</div>
+          <div style="font-size:12px;color:var(--ink-soft);margin:4px 0 8px;">解壓到桌面雙擊即可啟動，同時可透過家中 Wi-Fi 讓 iPhone 連入同步全書庫。</div>
           <button class="btn-outline" onclick="closeMobileOfflineModal();openMacModal();">⬇️ 檢視／下載電腦版 (.zip)</button>
         </div>
       </div>
@@ -3120,6 +3132,7 @@ function lookupSavedResumeOpts(rawKey) {
 
 function isMeaningfulReadForProgressList(snap, dwellMs = 0) {
   if (!snap || !snap.item_key) return false;
+  if (snap.book_title === '離線閱讀提示' || snap.chapter_title === '此篇尚未下載至手機本機離線庫') return false;
   const k = normalizeItemUrl(snap.item_key);
   const existing = (STATE.progressList || []).find(x => normalizeItemUrl(x.item_key) === k);
   if (existing) return true; // already tracked in 在讀 -> keep exact position fresh
@@ -4485,7 +4498,7 @@ function renderHome(el) {
       <div>
         <div style="font-weight:700;font-size:15px;">💾 離線資料庫狀態（供 iPhone / Android / PC / Mac 離線運行）</div>
         <div style="font-size:13px;color:var(--ink-soft);margin-top:3px;">
-          已快取 <strong>${off.articles_cached ?? '30,876'}</strong> 篇全文、<strong>${off.tocs_cached ?? '4,855'}</strong> 份目錄樹。
+          已快取 <strong>${off.articles_cached ?? '40,717'}</strong> 篇全文、<strong>${off.tocs_cached ?? '4,855'}</strong> 份目錄樹。
         </div>
       </div>
       <button class="btn-outline" onclick="openMobileOfflineModal()">開啟 iOS / Android / PC 離線安裝中心</button>
@@ -4605,7 +4618,7 @@ function renderCwwl(el) {
       <div class="section-head">
         <div>
           <h1 class="section-title">📘 《李常受文集》Lee8 全集書庫（91 冊完整全文）</h1>
-          <p class="section-desc">直接收錄 logos-rhema.com/Lee8/ 全部 91 冊共 4,807 篇完整全文，免對照直接點選即讀。</p>
+          <p class="section-desc">直接收錄《李常受文集》全部 91 冊共 4,807 篇完整全文，免對照直接點選即讀。</p>
         </div>
       </div>
       ${subSwitcher}
@@ -4673,7 +4686,7 @@ function renderCwwl(el) {
     <div class="section-head">
       <div>
         <h1 class="section-title">📘 《李常受文集》（1932–1997 全 138 冊）</h1>
-        <p class="section-desc">同時交叉匹配臺灣福音書房單行本（ezoe.work）與 Lee8 文集全集，將全文連結覆蓋率大幅提升至 72.8%（${cwwl.matched_chapters || 6928} 篇可直讀）。</p>
+        <p class="section-desc">同時整合臺灣福音書房單行本與《李常受文集》全集，收錄 ${cwwl.matched_chapters || 6928} 篇可直讀全文。</p>
       </div>
       <label style="font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
         <input type="checkbox" ${STATE.cwwlOnlyReadable ? 'checked' : ''} onchange="STATE.cwwlOnlyReadable=this.checked;renderActiveTab();" />
@@ -4718,8 +4731,8 @@ function renderCwwl(el) {
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
                 <div>
                   <strong style="font-size:16px;font-family:var(--font-serif);">${escHtml(bkTitle)}</strong>
-                  ${bk.ezoe_url ? `<span class="badge badge-green" style="margin-left:6px;">ezoe單行本</span>` : ''}
-                  ${bk.lee8_url ? `<span class="badge badge-blue" style="margin-left:4px;">Lee8全集</span>` : ''}
+                  ${bk.ezoe_url ? `<span class="badge badge-green" style="margin-left:6px;">單行本</span>` : ''}
+                  ${bk.lee8_url ? `<span class="badge badge-blue" style="margin-left:4px;">文集全集</span>` : ''}
                   ${!bk.ezoe_url && !bk.lee8_url ? `<span class="badge badge-muted" style="margin-left:6px;">暫無對應電子檔</span>` : ''}
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -4733,9 +4746,9 @@ function renderCwwl(el) {
                   const targetUrl = ch.ezoe_url || ch.lee8_url || ch.ezoe_book_url;
                   if (targetUrl) {
                     const sourceBadge = ch.ezoe_url
-                      ? '<span class="badge badge-green">ezoe全文 →</span>'
+                      ? '<span class="badge badge-green">單行本全文 →</span>'
                       : ch.lee8_url
-                        ? '<span class="badge badge-blue">Lee8全文 →</span>'
+                        ? '<span class="badge badge-blue">文集全文 →</span>'
                         : '<span class="badge badge-gold">所屬單行本目錄 →</span>';
                     return `
                       <div class="chapter-row clickable" onclick="openCwwlBookChapter(${bIdx}, '${escHtml(targetUrl)}', '${ch.lee8_url ? 'lee8' : 'lee'}')">
@@ -5295,7 +5308,7 @@ function renderOthers(el) {
     <div class="section-head">
       <div>
         <h1 class="section-title">📚 職事文摘・四項建設・內在生活・真理問答・經典經文</h1>
-        <p class="section-desc">完整網羅 ezoe.work 各大真理造就專集與有聲目錄。</p>
+        <p class="section-desc">完整收錄各大真理造就專集與有聲目錄。</p>
       </div>
     </div>
     ${subTabs}
@@ -5603,11 +5616,12 @@ async function openReaderItem(rawUrl, collection = '', chapList = null, resumeOp
   if (!data) {
     data = {
       kind: 'article',
+      _isOfflinePlaceholder: true,
       url: cleanUrl,
       book_title: '離線閱讀提示',
       title: '此篇尚未下載至手機本機離線庫',
       blocks: [
-        { type: 'p', twgbr: `篇目「${cleanUrl}」目前尚未存入此裝置的離線儲存空間。請於有網路時點擊上方「📲 離線與裝置」下載對應書庫包，即可在飛航模式或無網路環境下隨時完整閱讀！` }
+        { type: 'p', twgbr: `篇目「${cleanUrl}」目前尚未存入此裝置的離線儲存空間。請於有網路時點左上角「☰ 總覽」→ 底部「📲 離線」下載對應書庫包，即可在飛航模式或無網路環境下隨時完整閱讀！` }
       ]
     };
   }
@@ -5625,8 +5639,8 @@ async function openReaderItem(rawUrl, collection = '', chapList = null, resumeOp
   STATE.currentArticle = data;
   renderReader(data, effectiveResume);
 
-  // Do NOT pollute 在讀 on initial open! Arm 12-second dwell timer instead.
-  if (data.kind !== 'toc') {
+  // Do NOT pollute 在讀 on initial open or on offline placeholder pages!
+  if (data.kind !== 'toc' && !data._isOfflinePlaceholder) {
     _armReadingDwellTimer(cleanUrl, () => computeCurrentProgressSnapshot());
   }
   const _ps = STATE._pendingPrevProgSnap;
@@ -6593,7 +6607,7 @@ async function toggleBookmark(itemKey, col, title, subtitle, currentlySaved) {
 
 // ---------------- Auto Progress Tracking ----------------
 function computeCurrentProgressSnapshot() {
-  if (!STATE.inReader || !STATE.currentItemKey || !STATE.currentArticle || STATE.currentArticle.kind === 'toc') return null;
+  if (!STATE.inReader || !STATE.currentItemKey || !STATE.currentArticle || STATE.currentArticle.kind === 'toc' || STATE.currentArticle._isOfflinePlaceholder) return null;
   const art = STATE.currentArticle;
   const vp = document.body.classList.contains('unified-shell') ? document.getElementById('v10Viewport') : null;
   const isPaged = (typeof V10 !== 'undefined' && V10.mode === 'article' && V10.isPagedMode());
@@ -6741,7 +6755,7 @@ function runGlobalSearch(overrideQ = null) {
           if (hits.length >= MAX) break;
           const u = ch.ezoe_url || ch.lee8_url || ch.ezoe_book_url || bkU;
           if (u && hitText(ch.name, ch.name_simp)) {
-            hits.push({ tag: ch.lee8_url ? 'Lee8全集' : '李常受文集', title: getField(ch, 'name'), sub: getField(bk, 'book_title'), url: u, col: ch.lee8_url ? 'lee8' : 'lee' });
+            hits.push({ tag: '李常受文集', title: getField(ch, 'name'), sub: getField(bk, 'book_title'), url: u, col: ch.lee8_url ? 'lee8' : 'lee' });
           }
         }
       }
@@ -6752,7 +6766,7 @@ function runGlobalSearch(overrideQ = null) {
       for (const ch of sec.chapters || []) {
         if (hits.length >= MAX) break;
         if (hitText(ch.title, ch.title_simp)) {
-          hits.push({ tag: 'Lee8全集', title: getField(ch, 'title'), sub: getField(lv, 'title'), url: ch.url, col: 'lee8' });
+          hits.push({ tag: '李常受文集', title: getField(ch, 'title'), sub: getField(lv, 'title'), url: ch.url, col: 'lee8' });
         }
       }
     }
@@ -7027,7 +7041,17 @@ async function triggerPwaInstall() {
 
 function registerOfflineServiceWorker() {
   if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloadedForSw = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloadedForSw) {
+        reloadedForSw = true;
+        window.location.reload();
+      }
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+      try { reg.update(); } catch (_) {}
+    }).catch(() => {});
   }
 }
 
@@ -7090,13 +7114,13 @@ async function openMobileOfflineModal() {
   if (tipTitle && tipBody) {
     if (isFileMode) {
       tipTitle.textContent = '🍎 你正使用 iPhone 單檔 HTML 版（本機檔案模式）';
-      tipBody.innerHTML = '• 請先點右側 <strong>「📂 從檔案匯入 .json.gz」</strong> 載入離線書庫包。<br/>• <strong>更新提醒</strong>：更新新版 HTML 前，先按右側 <strong>「💾 備份劃線／筆記（iCloud）」</strong> 存低 JSON，開新版後再按 <strong>「📥 還原／合併備份」</strong> 就萬無一失！';
+      tipBody.innerHTML = '• 請先點右側 <strong>「📂 從檔案匯入 .json.gz」</strong> 載入離線書庫包。<br/>• <strong>更新提醒</strong>：更新新版 HTML 前，先按右側 <strong>「💾 備份劃線／筆記（iCloud）」</strong> 儲存 JSON 備份檔，開啟新版後再按 <strong>「📥 還原／合併備份」</strong> 即可完整還原！';
     } else if (isStandalone) {
       tipTitle.textContent = '✅ 已安裝至主畫面（PWA 永久離線模式）';
       tipBody.innerHTML = '• 下方點 <strong>「⭐ 必裝基本包」</strong> 或 <strong>「⬇️ 全部 18 包」</strong> 即可飛航模式永久閱讀。<br/>• 以後有新版會<strong>自動更新</strong>，所有劃線、筆記、書籤與進度全部自動保留！';
     } else {
       tipTitle.textContent = '🍎 iPhone / iPad（iOS）最佳安裝步驟（2 步）';
-      tipBody.innerHTML = '• <strong>第 1 步</strong>：點 Safari 底部「分享 ⬆️」→「<strong>加入主畫面</strong>」變成獨立 App 圖示。<br/>• <strong>第 2 步</strong>：從主畫面打開後，點下方 <strong>「⭐ 必裝基本包」</strong> 或 <strong>「⬇️ 全部 18 包」</strong>，之後開飛航模式都睇得、更新自動保留筆記！';
+      tipBody.innerHTML = '• <strong>第 1 步</strong>：點 Safari 底部「分享 ⬆️」→「<strong>加入主畫面</strong>」變成獨立 App 圖示。<br/>• <strong>第 2 步</strong>：從主畫面打開後，點下方 <strong>「⭐ 必裝基本包」</strong> 或 <strong>「⬇️ 全部 18 包」</strong>，之後開啟飛航模式即可離線閱讀，更新自動保留筆記！';
     }
   }
   await updateMobileOfflineBadge();
@@ -7700,7 +7724,7 @@ async function openVerseSheet(key, label, ev, opts = null) {
     ${notes.length ? `
       <div class="vs-notes">
         <div style="font-weight:700;color:var(--panel-accent);margin-bottom:6px;">📝 恢復本註解</div>
-        ${notes.map(r => `<div style="margin-bottom:8px;"><div style="font-weight:700;">〔第${r.v}節〕</div>${r.notes.map(n => escHtml(n).replace(/\s*注(\d+)：\s*/g, '<div style="margin-top:4px;"><span style="color:var(--panel-accent);font-weight:700;">注$1</span>　')).join('')}${notes.some(() => false) ? '' : ''}</div>`).join('')}
+        ${notes.map(r => `<div style="margin-bottom:8px;"><div style="font-weight:700;">〔第${r.v}節〕</div>${r.notes.map(n => escHtml(n).replace(/\s*[注註](\d+)：\s*/g, '<div style="margin-top:4px;"><span style="color:var(--panel-accent);font-weight:700;">註$1</span>　')).join('')}</div>`).join('')}
       </div>
     ` : ''}
   `;
@@ -7802,7 +7826,7 @@ const EnLinks = {
     const art = STATE.currentArticle || {};
     const items = [];
     let title = '↗ EN 英文對照';
-    let note = '需連接網絡・點擊將於外部瀏覽器開啟（非離線內建內容）。';
+    let note = '需連接網路・點擊將於外部瀏覽器開啟（非離線內建內容）。';
 
     if (V10.mode === 'article' && key.startsWith('bible8/')) {
       const b = this.parseBible8(key);
@@ -7818,7 +7842,7 @@ const EnLinks = {
         title = `↗ EN・${ls.label}`;
         items.push({ title: ls.label, sub: 'bibleread.online（第三方・免登入全文）', badge: '全文', url: ls.brUrl });
         items.push({ title: 'LSM ministrybooks.org 搜尋', sub: '官方線上書庫搜尋對應卷冊', badge: '官方', url: ls.mbSearch });
-        note = '撒母耳記／列王紀／歷代志在英文站合併為 1 Samuel / 1 Kings / 1 Chronicles 編號，與中文篇數 1:1 對應。需連接網絡・於外部瀏覽器開啟。';
+        note = '撒母耳記／列王紀／歷代志在英文站合併為 1 Samuel / 1 Kings / 1 Chronicles 編號，與中文篇數 1:1 對應。需連接網路・於外部瀏覽器開啟。';
       } else {
         items.push({ title: 'Life-Study of the Bible（全部 66 卷）', sub: 'bibleread.online（第三方・免登入）', badge: '目錄', url: 'https://bibleread.online/life-study-of-the-bible/' });
         items.push({ title: 'ministrybooks.org 搜尋 Life-Study', sub: '官方線上書庫', badge: '官方', url: 'https://www.ministrybooks.org/search/?q=Life-study' });
@@ -7860,7 +7884,7 @@ const EnLinks = {
       items.push({ title: `ministrybooks.org 搜尋「${q}」`, sub: '官方線上書庫（Watchman Nee / Witness Lee）', badge: '官方', url: `https://www.ministrybooks.org/search/?q=${encodeURIComponent(q)}` });
       items.push({ title: 'Recovery Version 英文聖經（官方）', sub: 'text.recoveryversion.bible（全 66 卷純經文）', badge: '聖經', url: 'https://text.recoveryversion.bible/' });
       items.push({ title: 'bibleread.online 英文生命讀經／聖經註解', sub: '第三方・免登入閱讀', badge: '註解', url: 'https://bibleread.online/life-study-of-the-bible/' });
-      if (V10.mode === '7cth') note = '2018–2020 及 2025–2026 部分晨興／綱目已內建英文；其余年份可透過官方網站查詢。需連接網絡・於外部瀏覽器開啟。';
+      if (V10.mode === '7cth') note = '2018–2020 及 2025–2026 部分晨興／綱目已內建英文；其餘年份可透過官方網站查詢。需連接網路・於外部瀏覽器開啟。';
     }
     return { title, items, note };
   }
@@ -8396,9 +8420,11 @@ function _polishZhTextHtml(escaped) {
 function _polishEnHtml(raw) {
   if (!raw) return '';
   const h = escHtml(raw);
-  // Single-pass token glue (no nested spans!): keeps short parentheticals like "(including satisfaction)"
-  // and trailing/leading punctuation tightly attached to their words.
-  return h.replace(/([(\[{“‘][A-Za-z0-9]+)|([A-Za-z0-9]+[)\]}”’.,;:!?]+)/g, '<span class="nw">$&</span>');
+  // Preserve HTML entities (&#39;, &quot;, &amp;, &lt;, &gt;) untouched so apostrophes/quotes never break!
+  return h.split(/(&(?:#\d+|#x[0-9a-fA-F]+|[A-Za-z]+);)/g).map((seg, i) => {
+    if (i % 2 === 1) return seg;
+    return seg.replace(/([(\[{“‘][A-Za-z0-9]+)|([A-Za-z0-9]+[)\]}”’.,;:!?]+)/g, '<span class="nw">$&</span>');
+  }).join('');
 }
 
 function _glueVersePillsHtml(html) {
@@ -9003,9 +9029,9 @@ const V10 = {
     const gap = 40;
     const cs = getComputedStyle(vp);
     const padX = (parseFloat(cs.paddingLeft) || 20) + (parseFloat(cs.paddingRight) || 20);
-    const padY = (parseFloat(cs.paddingTop) || 14) + (parseFloat(cs.paddingBottom) || 18);
+    const padY = (parseFloat(cs.paddingTop) || 14) + (parseFloat(cs.paddingBottom) || 26);
     const pageW = Math.max(200, vp.clientWidth - padX);
-    const pageH = Math.max(200, vp.clientHeight - padY);
+    const pageH = Math.max(200, vp.clientHeight - padY - 6);
     const stride = pageW + gap;
 
     c.style.width = pageW + 'px';
@@ -9169,7 +9195,10 @@ const V10 = {
         break;
       }
     }
-    const docLbl = { '1': '週一', '2': '週二', '3': '週三', '4': '週四', '5': '週五', '6': '週六', outline: '綱目', legacy: '綱目', transcript: '聽抄', hymn: '詩歌', banners: '標語', lsm_en: 'EN' }[this.docId] || this.docId;
+    const _ordItem = (this.getDocOrder() || []).find(d => d.id === this.docId);
+    const _cleanOrd = _ordItem && _ordItem.label ? String(_ordItem.label).replace(/^[^\u4e00-\u9fffA-Za-z0-9]+/, '').trim() : '';
+    const _zswzFallback = /^zswz_(\d+)$/.test(String(this.docId || '')) ? `文摘${parseInt(RegExp.$1, 10) + 1}` : this.docId;
+    const docLbl = _cleanOrd || { '1': '週一', '2': '週二', '3': '週三', '4': '週四', '5': '週五', '6': '週六', outline: '綱目', legacy: '綱目', transcript: '聽抄', hymn: '詩歌', banners: '標語', lsm_en: 'EN' }[this.docId] || _zswzFallback;
     return {
       item_key: `7cth/v10/${this.confId}::${this.msgNum}::${this.docId}`,
       collection: '7cth',
@@ -9609,7 +9638,7 @@ const V10 = {
           contentEl.innerHTML = `<div style="max-width:440px;margin:28px auto;padding:24px 20px;border-radius:16px;background:var(--p-quote-bg);border:1px solid var(--p-border);text-align:center;font-family:var(--font-sans);">
             <div style="font-size:32px;margin-bottom:8px;">📖</div>
             <div style="font-weight:700;font-size:17px;color:var(--ink);margin-bottom:8px;">歡迎使用《主恢復書報繁體閱讀器》</div>
-            <div style="font-size:13.5px;line-height:1.65;color:var(--p-muted);margin-bottom:18px;">首次開啟尚未下載離線書庫。請先點選下方按鈕下載（可揀「⭐ 必裝基本包」約 89 MB 或「全部 18 包」約 290 MB），之後開飛航模式都永久離線閱讀。</div>
+            <div style="font-size:13.5px;line-height:1.65;color:var(--p-muted);margin-bottom:18px;">首次開啟尚未下載離線書庫。請先點選下方按鈕下載（可選擇「⭐ 必裝基本包」約 89 MB 或「全部 18 包」約 290 MB），之後開啟飛航模式即可永久離線閱讀。</div>
             <button type="button" class="btn-primary" style="width:100%;padding:12px 16px;font-size:15px;font-weight:700;border-radius:12px;margin-bottom:10px;background:#0F766E;color:#fff;border:none;cursor:pointer;" onclick="openMobileOfflineModal()">⬇️ 立即下載離線書庫</button>
             <div style="display:flex;gap:8px;justify-content:center;">
               <button type="button" class="v10-btn" style="flex:1;justify-content:center;padding:9px 12px;" onclick="V10.openDrawer();V10.renderDrawer('lib');">☰ 瀏覽書庫</button>
@@ -10274,8 +10303,8 @@ const V10 = {
       `<button class="v10-yr-btn ${(this.searchScope || 'all') === k ? 'active' : ''}" onclick="V10.searchScope='${k}';V10.renderDrawer('search');">${lbl}</button>`
     ).join('')}</div>`;
     body.innerHTML = scopePills + `
-      <input id="v10SearchInput" type="search" placeholder="搜尋全書庫（倪／李／生命／特會／聖經／詩歌）…" value="${escHtml(this.lastQuery || '')}"
-        style="width:100%;padding:8px 12px;border-radius:10px;border:1px solid var(--panel-border);background:var(--panel-pill);color:var(--panel-fg);font-size:13px;outline:none;" />
+      <input id="v10SearchInput" type="search" placeholder="搜尋書名、篇名、經文或詩歌…" value="${escHtml(this.lastQuery || '')}"
+        style="width:100%;padding:8px 30px 8px 12px;border-radius:10px;border:1px solid var(--panel-border);background:var(--panel-pill);color:var(--panel-fg);font-size:13px;outline:none;box-sizing:border-box;" />
       <div id="v10SearchResults" style="display:flex;flex-direction:column;gap:6px;"></div>`;
     const inp = document.getElementById('v10SearchInput');
     inp.addEventListener('input', () => { clearTimeout(inp._t); inp._t = setTimeout(() => this.runSearch(inp.value), 260); });
@@ -10706,7 +10735,10 @@ const V10 = {
   },
   _syncHlToState(k, hl) {
     const itemKey = `7cth/v10/${k}`;
-    const docLbl = { '1': '週一', '2': '週二', '3': '週三', '4': '週四', '5': '週五', '6': '週六', outline: '綱目', legacy: '原綱目', transcript: '聽抄', hymn: '詩歌', banners: '標語', lsm_en: 'EN' }[this.docId] || this.docId;
+    const _hOrd = (this.getDocOrder() || []).find(d => d.id === this.docId);
+    const _hClean = _hOrd && _hOrd.label ? String(_hOrd.label).replace(/^[^\u4e00-\u9fffA-Za-z0-9]+/, '').trim() : '';
+    const _hZswz = /^zswz_(\d+)$/.test(String(this.docId || '')) ? `文摘${parseInt(RegExp.$1, 10) + 1}` : this.docId;
+    const docLbl = _hClean || { '1': '週一', '2': '週二', '3': '週三', '4': '週四', '5': '週五', '6': '週六', outline: '綱目', legacy: '原綱目', transcript: '聽抄', hymn: '詩歌', banners: '標語', lsm_en: 'EN' }[this.docId] || _hZswz;
     const entry = {
       id: hl.id,
       item_key: itemKey,
@@ -11370,11 +11402,73 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Enter' && HymnDial.num) { e.preventDefault(); HymnDial.openCurrent(scope); }
 });
 
+async function exportHighlightsMarkdown() {
+  const list = STATE.highlights || [];
+  if (!list.length) { showToast('尚未建立任何劃線筆記'); return; }
+  const colorMap = { amber: '🟨 黃', green: '🟩 綠', blue: '🟦 藍', rose: '🟥 紅' };
+  const groups = new Map();
+  for (const h of list) {
+    const key = (h.book_title || '未分類') + (h.chapter_title ? `・${h.chapter_title}` : '');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(h);
+  }
+  const now = new Date();
+  const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const lines = [`# 主恢復書報・劃線與屬靈筆記（${stamp}）`, '', `共 ${list.length} 筆劃線。`, ''];
+  for (const [title, items] of groups.entries()) {
+    lines.push(`## ${title}`, '');
+    for (const h of items) {
+      lines.push(`- ${colorMap[h.color] || '🟨'} 「${String(h.quote || '').replace(/\n+/g, ' ')}」`);
+      if (h.note) lines.push(`  - 📝 ${String(h.note).replace(/\n+/g, ' ')}`);
+    }
+    lines.push('');
+  }
+  const md = lines.join('\n');
+  const fname = `主恢復書報_劃線筆記_${stamp}.md`;
+  try {
+    if (window.AndroidApp && typeof window.AndroidApp.shareBackup === 'function') {
+      window.AndroidApp.shareBackup(fname, md);
+      showToast(`📝 已匯出 ${list.length} 筆劃線（Markdown）`);
+      return;
+    }
+  } catch (e) {}
+  try {
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    if (navigator.canShare && navigator.share) {
+      const f = new File([blob], fname, { type: 'text/markdown' });
+      if (navigator.canShare({ files: [f] })) {
+        await navigator.share({ files: [f], title: '主恢復書報劃線筆記' });
+        showToast(`📝 已匯出 ${list.length} 筆劃線（Markdown）`);
+        return;
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    showToast(`📝 已下載 ${fname}`);
+  } catch (e) {
+    try {
+      await navigator.clipboard.writeText(md);
+      showToast('📋 已複製全部劃線（Markdown）至剪貼簿');
+    } catch (_e2) {
+      showToast('匯出失敗：' + ((e && e.message) || '不支援'));
+    }
+  }
+}
+
 window.handleAndroidBack = function () {
+  const enS = document.getElementById('enLinksSheet');
+  if (enS && enS.classList.contains('open')) { closeEnLinksSheet(); return true; }
+  const cdS = document.getElementById('canduSheet');
+  if (cdS && cdS.classList.contains('open')) { closeCanduSheet(); return true; }
   const vs = document.getElementById('verseSheet');
   if (vs && vs.classList.contains('open')) { closeVerseSheet(); return true; }
   const us = document.getElementById('unifiedSettingsSheet');
   if (us && us.classList.contains('open')) { closeUnifiedSettings(); return true; }
+  const v10Hl = document.getElementById('v10HlBar');
+  if (v10Hl && v10Hl.classList.contains('open')) { V10.hideHlBar(); return true; }
   const hlQb = document.getElementById('hlQuickBar');
   if (hlQb && hlQb.classList.contains('open')) { closeHlQuickBar(true); return true; }
   const hlPop = document.getElementById('hlPopover');
@@ -11391,6 +11485,7 @@ window.handleAndroidBack = function () {
   if (md && md.classList.contains('open')) { MainDrawer.close(); return true; }
   const dr = document.getElementById('v10Drawer');
   if (dr && dr.classList.contains('open')) { V10.closeDrawer(); return true; }
+  if (document.body.classList.contains('gpb-immersive')) { V10.toggleImmersive(false); return true; }
   if (document.body.classList.contains('unified-shell')) return false;
   if (typeof V10 !== 'undefined' && V10.isOpen) { V10.close(); return true; }
   if (STATE.isFullscreen) { toggleReaderFullscreen(false); return true; }

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ministry-reader-v32';
+const CACHE_VERSION = 'ministry-reader-v34';
 const BASE = new URL('./', self.location.href).pathname;
 const SHELL_URLS = [
   './',
@@ -12,7 +12,11 @@ const SHELL_URLS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION)
-      .then((cache) => cache.addAll(SHELL_URLS).catch(() => {}))
+      .then((cache) => Promise.all(
+        SHELL_URLS.map((u) => fetch(new Request(u, { cache: 'reload' }))
+          .then((res) => (res && res.ok ? cache.put(u, res) : null))
+          .catch(() => null))
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -39,8 +43,9 @@ self.addEventListener('fetch', (event) => {
     rel === 'api/bible/ref' || rel.startsWith('api/7cth/');
 
   if (isShell || isCacheableApi) {
+    const netReq = isShell ? new Request(req.url, { cache: 'no-cache' }) : req;
     event.respondWith(
-      fetch(req)
+      fetch(netReq)
         .then((res) => {
           const ct = (res && res.headers.get('content-type')) || '';
           const validApi = !isCacheableApi || ct.includes('json');
