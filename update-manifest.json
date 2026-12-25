@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-25T10:18:43Z",
+  "updated_at": "2026-12-25T10:23:09Z",
   "apk": {
     "version_code": 23,
     "version_name": "3.6.0",
-    "url": "https://github.com/Calebcc96/ministry-reader-pro/releases/download/v3.6.0/MinistryReader-Offline.apk",
+    "url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "fallback_url": "https://drive.google.com/file/d/1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc/view?usp=drivesdk",
     "size_bytes": 441390640,
     "sha256": "a550fa603a2696118facbc2fde00bbe29e96ae0d7a6024b717e9c00f5b25a745",
