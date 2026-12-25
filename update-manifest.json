@@ -1,26 +1,26 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-25T10:23:09Z",
+  "updated_at": "2026-12-25T11:08:24Z",
   "apk": {
-    "version_code": 23,
-    "version_name": "3.6.0",
+    "version_code": 24,
+    "version_name": "3.6.1",
     "url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "fallback_url": "https://drive.google.com/file/d/1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc/view?usp=drivesdk",
-    "size_bytes": 441390640,
-    "sha256": "a550fa603a2696118facbc2fde00bbe29e96ae0d7a6024b717e9c00f5b25a745",
-    "notes": "v3.6.0：內建全自動靜默熱更新（介面＋增量書庫）與 App 內一鍵更新引擎，升級 100% 保留劃線筆記"
+    "size_bytes": 441394736,
+    "sha256": "43e23d76b24db54675fff1320fbab462ba4dc92bd99c632a9082500309e905c7",
+    "notes": "v3.6.1：支援 Android 15 全面屏安全邊距（WindowInsets）、晨興書籤／釘選／EN 對照、平板滿寬捲軸與 iPhone 離線介面升級（升級 100% 保留劃線筆記）"
   },
   "web": {
-    "version": "3.6.0",
-    "build": 3600,
+    "version": "3.6.1",
+    "build": 3610,
     "min_apk_code": 23,
     "html_url": "https://calebcc96.github.io/ministry-reader-pro/index.html",
-    "html_sha256": "48ecdce5bd1c00fd2e13488cd0189e87c5ded973615411df70746a4dae2bd1b7",
-    "html_size": 755812,
+    "html_sha256": "ea62071d1b40bcbf276427b1adfe5fca550e0acc08036a2593ce3c10a28c5d32",
+    "html_size": 760607,
     "catalog_url": "https://calebcc96.github.io/ministry-reader-pro/static/catalog.json.gz",
     "catalog_sha256": "cdefd3130db9c0341bbf7dc3d512aad097768b918db899fbd20af223056ce960",
     "catalog_size": 2010446,
-    "notes": "最新介面、排版與離線書目優化"
+    "notes": "v3.6.1：iPhone 離線下載介面簡化、晨興新增書籤／釘選／EN 外連、平板滿寬捲軸與雙語標題去重"
   },
   "patches": []
 }

@@ -1235,9 +1235,9 @@
 
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: calc(66px + env(safe-area-inset-bottom, 0px));
       right: 22px;
-      z-index: 300;
+      z-index: 360;
       background: var(--ink);
       color: var(--bg-elevated);
       padding: 10px 16px;
@@ -1367,7 +1367,7 @@
       .btn-mac, .btn-mobile-app { padding: 4px 9px; font-size: 11.5px; }
       .container { padding: 12px 12px calc(86px + env(safe-area-inset-bottom, 0px)); }
       .mobile-bottom-nav { display: flex; }
-      .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); right: 12px; left: 12px; text-align: center; }
+      .toast { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); right: 12px; left: 12px; text-align: center; }
     }
 
     /* ===== Unified 5-Theme Adaptive Tokens (100% Offline, No CDN) ===== */
@@ -1602,15 +1602,20 @@
     .v10-comp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
     .v10-comp-btn {
       padding: 4px 9px; border-radius: 7px; border: none; font-size: calc(12px * var(--ui-scale, 1)); font-weight: 600;
-      background: var(--panel-pill); color: var(--panel-fg); cursor: pointer; white-space: nowrap;
+      background: var(--panel-pill); color: var(--panel-fg); cursor: pointer; white-space: nowrap; opacity: 1;
     }
     .v10-comp-btn.active { background: var(--panel-pill-active); color: var(--panel-pill-active-fg); font-weight: 700; }
+    .dt-cnt {
+      display: inline-block; margin-left: 3px; padding: 0 4px; border-radius: 999px;
+      background: rgba(139, 38, 53, 0.14); color: var(--panel-accent); font-size: 0.85em; font-weight: 700; line-height: 1.3;
+    }
+    .v10-btn.active .dt-cnt { background: rgba(255, 255, 255, 0.24); color: inherit; }
     .v10-viewport {
       position: relative; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-      max-width: 720px; width: 100%; margin: 0 auto; padding: 16px 20px 80px;
+      width: 100%; margin: 0; padding: 16px 20px 80px;
     }
     .v10-content {
-      font-family: var(--font-serif); padding-bottom: 40px;
+      font-family: var(--font-serif); max-width: 720px; width: 100%; margin: 0 auto; padding-bottom: 40px;
       word-break: normal; overflow-wrap: break-word; line-break: strict;
       hanging-punctuation: allow-end; text-wrap: pretty;
     }
@@ -2076,6 +2081,8 @@
     }
     #v10Viewport.paged-mode {
       overflow: hidden !important;
+      max-width: 720px;
+      margin: 0 auto;
       padding: 14px 20px 26px !important;
       touch-action: pan-y;
       overscroll-behavior: none;
@@ -2420,15 +2427,15 @@
 <div class="modal-backdrop" id="mobileOfflineModal" onclick="if(event.target===this) closeMobileOfflineModal()">
   <div class="modal-box" style="max-width:720px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
-      <h2 style="margin:0;font-size:19px;font-family:var(--font-serif);">📲 離線閱讀與各裝置安裝中心（iPhone / Android / PC / Mac）</h2>
+      <h2 style="margin:0;font-size:18px;font-family:var(--font-serif);">📲 離線書庫下載中心</h2>
       <button class="btn-outline" style="white-space:nowrap;flex-shrink:0;" onclick="closeMobileOfflineModal()">關閉</button>
     </div>
 
-    <div class="card" style="background:var(--green-soft);border-color:var(--green);margin-bottom:12px;">
+    <div class="card" style="background:var(--green-soft);border-color:var(--green);margin-bottom:10px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div>
-          <div style="font-weight:700;font-size:14px;color:var(--green);" id="mobileNetStatus">🟢 連線狀態正常｜支援飛航模式 100% 離線閱讀</div>
-          <div style="font-size:12.5px;color:var(--ink-soft);margin-top:3px;" id="mobileIdbSummary">正在檢查手機本機離線儲存空間…</div>
+          <div style="font-weight:700;font-size:13.5px;color:var(--green);" id="mobileNetStatus">🟢 連線狀態正常｜支援飛航模式 100% 離線閱讀</div>
+          <div style="font-size:12px;color:var(--ink-soft);margin-top:3px;" id="mobileIdbSummary">正在檢查手機本機離線儲存空間…</div>
         </div>
         <button class="btn-primary" id="pwaInstallBtn" style="display:none;" onclick="triggerPwaInstall()">📲 安裝至主畫面</button>
       </div>
@@ -2444,57 +2451,31 @@
         • <strong>自動更新已啟用</strong>：連網時會自動靜默更新最新介面與新特會書庫，且 100% 保留劃線、筆記與在讀進度。
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--green);">
-        <span id="androidReadyVerInfo" style="font-size:12.5px;color:var(--ink-soft);">版本：v3.6.0（自動更新待命）</span>
+        <span id="androidReadyVerInfo" style="font-size:12.5px;color:var(--ink-soft);">版本：v3.6.1（自動更新待命）</span>
         <button class="btn-primary" id="btnCheckAndroidUpdCard" style="padding:6px 12px;font-size:12.5px;" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
       </div>
     </div>
 
     <div id="offlineWebOnlySections">
-      <!-- Smart iOS Mode Guidance (HTTPS PWA vs Local file:// HTML) -->
-      <div id="iosModeTipCard" class="card" style="background:var(--blue-soft);border-color:var(--blue);margin-bottom:12px;">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
-          <div style="flex:1;min-width:230px;">
-            <div style="font-weight:700;font-size:14.5px;color:var(--blue);" id="iosModeTipTitle">🍎 iPhone / iPad（iOS）100% 離線閱讀＋主畫面圖示</div>
-            <div style="font-size:12.5px;color:var(--ink);margin-top:4px;line-height:1.65;" id="iosModeTipBody">
-              • <strong>推薦（PWA 永久免更新）</strong>：用 <strong>Safari</strong> 開啟本站 → 點底部「分享 ⬆️」→「<strong>加入主畫面</strong>」→ 點下方「<strong>⭐ 必裝基本包</strong>」或「<strong>⬇️ 全部下載</strong>」，日後開啟飛航模式即可離線閱讀，更新亦自動保留所有劃線與筆記！<br/>
-              • <strong>備用（檔案匯入）</strong>：如使用單檔 <code>.html</code> 版，點右側「從檔案匯入 .json.gz」載入離線書庫包；更新新版前請先於「筆記 → 匯出備份」。
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px;">
-            <button class="btn-primary" onclick="document.getElementById('localPackFileInput').click()" style="background:var(--blue);white-space:nowrap;">📂 從「檔案」匯入 .json.gz</button>
-            <button class="btn-outline" onclick="UserBackup.exportJson()" style="white-space:nowrap;">💾 備份劃線／筆記（iCloud）</button>
-            <button class="btn-outline" onclick="UserBackup.triggerImport()" style="white-space:nowrap;">📥 還原／合併備份</button>
-            <button class="btn-outline" onclick="oneTapInstallIosScriptable(this)" style="white-space:nowrap;">🍎 裝入桌面 Widget</button>
-            <button class="btn-outline" id="btnDownloadIosHtml" onclick="downloadChunkedBundle('ios', this)" style="white-space:nowrap;">⬇️ 下載 iOS 單檔 (.html)</button>
-            <input type="file" id="localPackFileInput" multiple accept=".gz,.json,application/gzip,application/json" style="display:none;" onchange="importLocalPackFiles(this.files)" />
-          </div>
+      <!-- Concise iPhone / iPad 2-Step Tip -->
+      <div id="iosModeTipCard" class="card" style="background:var(--blue-soft);border-color:var(--blue);margin-bottom:10px;padding:10px 12px;">
+        <div style="font-weight:700;font-size:13.5px;color:var(--blue);" id="iosModeTipTitle">🍎 iPhone / iPad 兩步永久離線（更新自動保留筆記）</div>
+        <div style="font-size:12.5px;color:var(--ink);margin-top:4px;line-height:1.6;" id="iosModeTipBody">
+          1. 用 <strong>Safari</strong> 開啟 → 底部「分享 ⬆️」→「<strong>加入主畫面</strong>」<br/>
+          2. 點下方任一方案下載離線書庫，完成後開飛航模式即可永久閱讀！
         </div>
         <div id="localImportStatus" style="font-size:12px;color:var(--blue);margin-top:6px;display:none;"></div>
       </div>
 
-      <!-- Android + PC/Mac Cards -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:14px;">
-        <div class="card" style="background:var(--gold-soft);border-color:var(--gold);margin-bottom:0;">
-          <div style="font-weight:700;font-size:14px;color:var(--ink);">🤖 Android 原生離線 APK（含桌面小工具）</div>
-          <div style="font-size:12px;color:var(--ink-soft);margin:4px 0 8px;">內建全部 40,717 篇繁體書報（含 5,634 首詩歌）與原生桌面小工具，安裝後 0 流量永久離線。</div>
-          <button class="btn-primary" id="modalAndroidApkBtn" onclick="downloadChunkedBundle('apk', this)">⬇️ 下載 Android APK</button>
-        </div>
-        <div class="card" style="background:var(--bg-muted);margin-bottom:0;">
-          <div style="font-weight:700;font-size:14px;color:var(--ink);">💻 Windows PC / Mac 電腦離線完整版</div>
-          <div style="font-size:12px;color:var(--ink-soft);margin:4px 0 8px;">解壓到桌面雙擊即可啟動，同時可透過家中 Wi-Fi 讓 iPhone 連入同步全書庫。</div>
-          <button class="btn-outline" onclick="closeMobileOfflineModal();openMacModal();">⬇️ 檢視／下載電腦版 (.zip)</button>
-        </div>
-      </div>
-
-      <!-- Tiered Quick Install + Overall Progress Bar -->
+      <!-- Tiered Quick Install + Overall Progress Bar (FIRST above the fold!) -->
       <div class="card" style="margin-bottom:12px;padding:12px 14px;border-color:var(--p-border);">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <strong style="font-size:14.5px;">📦 手機本機離線書庫包（存入 iPhone 離線空間）</strong>
+          <strong style="font-size:14.5px;">📦 選擇下載方案（存入手機離線空間）</strong>
           <button class="btn-outline" style="padding:4px 10px;font-size:11.5px;color:#DC2626;" onclick="clearMobileOfflinePacks()">清除書庫快取</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn-primary" id="btnDownloadEssentialPacks" style="flex:1;min-width:170px;background:#0F766E;padding:8px 12px;font-size:12.5px;" onclick="downloadEssentialOfflinePacks()">⭐ 必裝基本包（約 89 MB）<div style="font-size:10.5px;font-weight:400;opacity:0.9;">聖經＋註解・全部特會晨興・詩歌</div></button>
-          <button class="btn-primary" id="btnDownloadAllPacks" style="flex:1;min-width:170px;padding:8px 12px;font-size:12.5px;" onclick="downloadAllOfflinePacks()">⬇️ 全部 18 包一次下載（約 290 MB）<div style="font-size:10.5px;font-weight:400;opacity:0.9;">含倪／李文集・生命讀經・單行本</div></button>
+          <button class="btn-primary" id="btnDownloadEssentialPacks" style="flex:1;min-width:170px;background:#0F766E;padding:10px 12px;font-size:13px;" onclick="downloadEssentialOfflinePacks()">⭐ 必裝基本包（約 89 MB）<div style="font-size:11px;font-weight:400;opacity:0.92;margin-top:2px;">聖經＋註解・全部特會晨興・詩歌</div></button>
+          <button class="btn-primary" id="btnDownloadAllPacks" style="flex:1;min-width:170px;padding:10px 12px;font-size:13px;" onclick="downloadAllOfflinePacks()">⬇️ 全部 18 包一次下載（約 290 MB）<div style="font-size:11px;font-weight:400;opacity:0.92;margin-top:2px;">含倪／李文集・生命讀經・單行本</div></button>
         </div>
         <div id="packBatchProgWrap" style="display:none;margin-top:10px;">
           <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);margin-bottom:4px;">
@@ -2510,6 +2491,31 @@
       <div id="mobilePacksList">
         <div class="empty-state" style="padding:18px;">正在載入離線書庫包清單…</div>
       </div>
+
+      <!-- Collapsible Advanced Tools & Other Platforms (keeps primary flow ultra-clean!) -->
+      <details style="margin-top:14px;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--bg-muted);">
+        <summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:var(--ink);user-select:none;">🔧 其他裝置安裝與手動檔案匯入（Android / PC / Mac / 備份）</summary>
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;">
+          <button class="btn-primary" onclick="document.getElementById('localPackFileInput').click()" style="background:var(--blue);font-size:12.5px;">📂 從「檔案」匯入 .json.gz</button>
+          <button class="btn-outline" onclick="UserBackup.exportJson()" style="font-size:12.5px;">💾 備份劃線／筆記（iCloud）</button>
+          <button class="btn-outline" onclick="UserBackup.triggerImport()" style="font-size:12.5px;">📥 還原／合併備份</button>
+          <button class="btn-outline" onclick="oneTapInstallIosScriptable(this)" style="font-size:12.5px;">🍎 裝入 iOS 桌面小工具</button>
+          <button class="btn-outline" id="btnDownloadIosHtml" onclick="downloadChunkedBundle('ios', this)" style="font-size:12.5px;">⬇️ 下載 iOS 單檔 (.html)</button>
+          <input type="file" id="localPackFileInput" multiple accept=".gz,.json,application/gzip,application/json" style="display:none;" onchange="importLocalPackFiles(this.files)" />
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px;">
+          <div class="card" style="background:var(--gold-soft);border-color:var(--gold);margin-bottom:0;">
+            <div style="font-weight:700;font-size:13.5px;color:var(--ink);">🤖 Android 原生離線 APK（含桌面小工具）</div>
+            <div style="font-size:12px;color:var(--ink-soft);margin:4px 0 8px;">內建全部 40,717 篇繁體書報（含 5,634 首詩歌）與自動更新，安裝後免下載即全離線。</div>
+            <button class="btn-primary" id="modalAndroidApkBtn" onclick="downloadChunkedBundle('apk', this)">⬇️ 下載 Android APK</button>
+          </div>
+          <div class="card" style="background:var(--bg-elevated);margin-bottom:0;">
+            <div style="font-weight:700;font-size:13.5px;color:var(--ink);">💻 Windows PC / Mac 電腦離線完整版</div>
+            <div style="font-size:12px;color:var(--ink-soft);margin:4px 0 8px;">解壓到桌面雙擊即可離線啟動，免網路順暢查經閱讀。</div>
+            <button class="btn-outline" onclick="closeMobileOfflineModal();openMacModal();">⬇️ 檢視／下載電腦版 (.zip)</button>
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 </div>
@@ -2701,7 +2707,7 @@
     </div>
     <div class="us-row" id="usAndroidUpdateRow" style="display:none;">
       <span class="us-lbl">更新</span>
-      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v3.6.0・自動更新</span>
+      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v3.6.1・自動更新</span>
       <button class="v10-btn" id="usAndroidCheckBtn" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
     </div>
   </div>
@@ -2802,6 +2808,14 @@
 
 <script>
 const API_PREFIX = window.location.protocol === 'file:' ? 'http://localhost:3000/' : '';
+const IS_STATIC_PWA = !window.IS_ANDROID_APK && /(?:github\.io|netlify\.app|pages\.dev)$/i.test(window.location.hostname || '');
+function _fmtAuthor(author, fallbackCat) {
+  const a = String(author || '').trim();
+  const map = { '李': '李常受', '倪': '倪柝聲', '倪、李': '倪柝聲、李常受', '李、倪': '李常受、倪柝聲' };
+  const full = map[a] || a;
+  if (full && fallbackCat && !full.includes(fallbackCat)) return `${full}・${fallbackCat}`;
+  return full || fallbackCat || '';
+}
 function _isJsonResp(r) {
   return !!(r && r.ok && ((r.headers.get('content-type') || '').toLowerCase().includes('json')));
 }
@@ -3695,32 +3709,40 @@ async function bootstrapApp() {
 
   const isLocalStandalone = !!(window.IS_IOS_STANDALONE || /^(file|about|applewebdata):/i.test(window.location.protocol));
   if (!isLocalStandalone) {
-    // ~21 MB warm-up cache: load in background so it never blocks first paint.
-    fetch(API_PREFIX + 'api/preload').then(r => _isJsonResp(r) ? r.json() : null).then(pre => {
-      if (!pre) return;
-      STATE.cache.articles = Object.assign({}, pre.articles || {}, STATE.cache.articles || {});
-      STATE.cache.tocs = Object.assign({}, pre.tocs || {}, STATE.cache.tocs || {});
-    }).catch(() => {});
+    // ~21 MB warm-up cache: load in background on backend server only.
+    if (!IS_STATIC_PWA) {
+      fetch(API_PREFIX + 'api/preload').then(r => _isJsonResp(r) ? r.json() : null).then(pre => {
+        if (!pre) return;
+        STATE.cache.articles = Object.assign({}, pre.articles || {}, STATE.cache.articles || {});
+        STATE.cache.tocs = Object.assign({}, pre.tocs || {}, STATE.cache.tocs || {});
+      }).catch(() => {});
+    }
     try {
-      const [catRes, progRes, hlRes, bmRes, statRes] = await Promise.allSettled([
-        fetch(API_PREFIX + 'api/catalog').then(r => _isJsonResp(r) ? r.json() : null).catch(() => null).then(async (d) => {
-          if (d) return d;
+      const fetchCatalogDirect = async () => {
+        if (!IS_STATIC_PWA) {
           try {
-            const rg = await fetch('static/catalog.json.gz');
-            if (rg.ok) {
-              const raw = new Uint8Array(await rg.arrayBuffer());
-              const txt = (raw.length >= 2 && raw[0] === 0x1f && raw[1] === 0x8b)
-                ? await decompressGzipBytes(raw)
-                : new TextDecoder('utf-8').decode(raw);
-              return JSON.parse(txt);
-            }
+            const r = await fetch(API_PREFIX + 'api/catalog');
+            if (_isJsonResp(r)) return await r.json();
           } catch (_e) {}
-          return null;
-        }),
-        fetch(API_PREFIX + 'api/progress').then(r => _isJsonResp(r) ? r.json() : null),
-        fetch(API_PREFIX + 'api/highlights').then(r => _isJsonResp(r) ? r.json() : null),
-        fetch(API_PREFIX + 'api/bookmarks').then(r => _isJsonResp(r) ? r.json() : null),
-        fetch(API_PREFIX + 'api/offline-status').then(r => _isJsonResp(r) ? r.json() : null),
+        }
+        try {
+          const rg = await fetch('static/catalog.json.gz');
+          if (rg.ok) {
+            const raw = new Uint8Array(await rg.arrayBuffer());
+            const txt = (raw.length >= 2 && raw[0] === 0x1f && raw[1] === 0x8b)
+              ? await decompressGzipBytes(raw)
+              : new TextDecoder('utf-8').decode(raw);
+            return JSON.parse(txt);
+          }
+        } catch (_e) {}
+        return null;
+      };
+      const [catRes, progRes, hlRes, bmRes, statRes] = await Promise.allSettled([
+        fetchCatalogDirect(),
+        IS_STATIC_PWA ? Promise.resolve(null) : fetch(API_PREFIX + 'api/progress').then(r => _isJsonResp(r) ? r.json() : null),
+        IS_STATIC_PWA ? Promise.resolve(null) : fetch(API_PREFIX + 'api/highlights').then(r => _isJsonResp(r) ? r.json() : null),
+        IS_STATIC_PWA ? Promise.resolve(null) : fetch(API_PREFIX + 'api/bookmarks').then(r => _isJsonResp(r) ? r.json() : null),
+        IS_STATIC_PWA ? Promise.resolve(null) : fetch(API_PREFIX + 'api/offline-status').then(r => _isJsonResp(r) ? r.json() : null),
       ]);
 
       if (catRes.status === 'fulfilled' && catRes.value) {
@@ -5310,7 +5332,7 @@ function renderOthers(el) {
           <div class="card clickable" onclick="openReaderItem('${escHtml(bk.url)}','books')">
             <div style="font-size:11.5px;color:var(--accent);font-weight:700;margin-bottom:3px;">編號 ${escHtml(bk.code || '')}</div>
             <div class="card-title" style="font-size:14.5px;">${escHtml(getField(bk, 'title'))}</div>
-            <div class="card-sub">${escHtml(bk.author || '')}</div>
+            <div class="card-sub">${escHtml(_fmtAuthor(bk.author, curCat.name))}</div>
           </div>
         `).join('') : ''}
       </div>
@@ -7185,13 +7207,15 @@ async function openMobileOfflineModal() {
   }
   await updateMobileOfflineBadge();
   if (!MOBILE_PACKS_MANIFEST) {
-    try {
-      const res = await fetch(API_PREFIX + 'api/packs');
-      if (_isJsonResp(res)) {
-        MOBILE_PACKS_MANIFEST = await res.json();
-        OfflineIDB.putMeta('packs_manifest', MOBILE_PACKS_MANIFEST).catch(() => {});
-      }
-    } catch (e) {}
+    if (!IS_STATIC_PWA) {
+      try {
+        const res = await fetch(API_PREFIX + 'api/packs');
+        if (_isJsonResp(res)) {
+          MOBILE_PACKS_MANIFEST = await res.json();
+          OfflineIDB.putMeta('packs_manifest', MOBILE_PACKS_MANIFEST).catch(() => {});
+        }
+      } catch (e) {}
+    }
     if (!MOBILE_PACKS_MANIFEST && window.location.protocol !== 'file:') {
       try {
         const res2 = await fetch('static/packs/manifest.json');
@@ -9545,7 +9569,7 @@ const V10 = {
             const dwellMs = (STATE._activeOpenKey === k && STATE._activeOpenAt) ? (Date.now() - STATE._activeOpenAt) : 0;
             if (isMeaningfulReadForProgressList(snap, dwellMs)) {
               syncLocalProgress(snap, true, dwellMs);
-              if (!window.IS_ANDROID_APK) {
+              if (!window.IS_ANDROID_APK && !IS_STATIC_PWA) {
                 fetch(API_PREFIX + 'api/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(snap) }).catch(() => {});
               }
             }
@@ -9561,13 +9585,15 @@ const V10 = {
 
   async ensureIndex() {
     if (STATE.liveConfs && STATE.liveConfs.years) return STATE.liveConfs;
-    try {
-      const r = await fetch(API_PREFIX + 'api/7cth/conferences');
-      if (_isJsonResp(r)) {
-        STATE.liveConfs = await r.json();
-        return STATE.liveConfs;
-      }
-    } catch (e) {}
+    if (!IS_STATIC_PWA) {
+      try {
+        const r = await fetch(API_PREFIX + 'api/7cth/conferences');
+        if (_isJsonResp(r)) {
+          STATE.liveConfs = await r.json();
+          return STATE.liveConfs;
+        }
+      } catch (e) {}
+    }
     try {
       const off = await OfflineIDB.getMeta('7cth_index_v1');
       if (off && off.conferences) {
@@ -9932,6 +9958,7 @@ const V10 = {
     if (!this.weekCache[key]) {
       contentEl.innerHTML = '<div style="padding:40px 0;text-align:center;color:var(--p-muted);font-size:14px;">正在載入本篇內容…</div>';
       try {
+        if (IS_STATIC_PWA) throw new Error('STATIC_PWA');
         const r = await fetch(`${API_PREFIX}api/7cth/week?conf=${encodeURIComponent(confId)}&msg=${msgNum}`);
         if (!_isJsonResp(r)) throw new Error('HTTP ' + r.status);
         this.weekCache[key] = await r.json();
@@ -9941,13 +9968,17 @@ const V10 = {
           if (built) this.weekCache[key] = built;
         } catch (_e2) {}
         if (!this.weekCache[key]) {
+          const fn = document.getElementById('v10FeastNav');
+          const cb = document.getElementById('v10CollapseBarBtn');
+          if (fn) fn.style.display = 'none';
+          if (cb) cb.style.display = 'none';
           contentEl.innerHTML = `<div style="max-width:440px;margin:28px auto;padding:24px 20px;border-radius:16px;background:var(--p-quote-bg);border:1px solid var(--p-border);text-align:center;font-family:var(--font-sans);">
             <div style="font-size:32px;margin-bottom:8px;">📖</div>
             <div style="font-weight:700;font-size:17px;color:var(--ink);margin-bottom:8px;">歡迎使用《主恢復書報繁體閱讀器》</div>
             <div style="font-size:13.5px;line-height:1.65;color:var(--p-muted);margin-bottom:18px;">首次開啟尚未下載離線書庫。請先點選下方按鈕下載（可選擇「⭐ 必裝基本包」約 89 MB 或「全部 18 包」約 290 MB），之後開啟飛航模式即可永久離線閱讀。</div>
             <button type="button" class="btn-primary" style="width:100%;padding:12px 16px;font-size:15px;font-weight:700;border-radius:12px;margin-bottom:10px;background:#0F766E;color:#fff;border:none;cursor:pointer;" onclick="openMobileOfflineModal()">⬇️ 立即下載離線書庫</button>
             <div style="display:flex;gap:8px;justify-content:center;">
-              <button type="button" class="v10-btn" style="flex:1;justify-content:center;padding:9px 12px;" onclick="V10.openDrawer();V10.renderDrawer('lib');">☰ 瀏覽書庫</button>
+              <button type="button" class="v10-btn" style="flex:1;justify-content:center;padding:9px 12px;" onclick="V10.openDrawer('lib')">☰ 瀏覽書庫</button>
               <button type="button" class="v10-btn" style="flex:1;justify-content:center;padding:9px 12px;" onclick="V10.open('${escHtml(confId)}',${msgNum})">⟳ 重新載入</button>
             </div>
           </div>`;
@@ -9955,6 +9986,10 @@ const V10 = {
         }
       }
     }
+    const fnShow = document.getElementById('v10FeastNav');
+    const cbShow = document.getElementById('v10CollapseBarBtn');
+    if (fnShow) fnShow.style.display = 'flex';
+    if (cbShow) cbShow.style.display = '';
     const payload = this.weekCache[key];
     this.confId = confId;
     this.msgNum = msgNum;
@@ -10221,9 +10256,20 @@ const V10 = {
 
     const langMode = STATE.langMode || 'bi';
     const origTxt = b.text || '';
-    const dispTxt = pickText(b) || origTxt;
-    const zhHtml = `<span class="zh-txt">${this.applyMarkup(dispTxt, idx, dispTxt.length === origTxt.length)}</span>`;
+    let dispTxt = pickText(b) || origTxt;
     const hasEn = Boolean(b.en && String(b.en).trim());
+    if (b.type === 'heading' && hasEn && /[\u4e00-\u9fff]/.test(dispTxt)) {
+      const mTrail = dispTxt.match(/^([\s\S]*[\u4e00-\u9fff）)」』】》？！。：])[\s　]+([A-Za-z][A-Za-z0-9 ,;:'"’“”\-—()]{12,})$/);
+      if (mTrail) {
+        const enLow = String(b.en).toLowerCase();
+        const trailWords = mTrail[2].toLowerCase().match(/[a-z]{3,}/g) || [];
+        const matched = trailWords.filter(w => enLow.includes(w)).length;
+        if (trailWords.length >= 2 && matched / trailWords.length >= 0.6) {
+          dispTxt = mTrail[1].trim();
+        }
+      }
+    }
+    const zhHtml = `<span class="zh-txt">${this.applyMarkup(dispTxt, idx, dispTxt.length === origTxt.length)}</span>`;
     const isHymn = this.docId === 'hymn';
     const isPureEnDoc = this.docId === 'lsm_en';
     const enHtml = (hasEn && !isPureEnDoc) ? `<div class="en-sub" lang="en"${isHymn ? ' style="white-space:pre-line;"' : ''}>${_polishEnHtml(b.en)}</div>` : '';
@@ -10248,6 +10294,32 @@ const V10 = {
     if (b.type === 'note') return `<div data-bidx="${idx}" class="block-subheading" style="font-weight:400;">${bodyHtml}</div>`;
     const indent = (isHymn || isPureEnDoc || (langMode === 'en' && hasEn)) ? 'white-space:pre-line;text-indent:0;' : 'text-indent:2em;';
     return `<div data-bidx="${idx}" style="${indent}${baseStyle}">${bodyHtml}</div>`;
+  },
+
+  toggleFeastBookmark() {
+    const k = this.hlKey();
+    if (!k) return;
+    const snap = this._buildProgSnap();
+    const title = (snap && snap.chapter_title) || `第 ${this.msgNum} 篇`;
+    const sub = (snap && snap.book_title) || (this.confMeta && this.confMeta.title) || this.confId;
+    const saved = (STATE.bookmarks || []).some(b => normalizeItemUrl(b.item_key) === k);
+    toggleBookmark(k, '7cth', title, sub, saved);
+    this.renderTopBar();
+  },
+
+  toggleFeastPin() {
+    const k = this.hlKey();
+    if (!k) return;
+    let found = (STATE.progressList || []).find(x => normalizeItemUrl(x.item_key) === k);
+    if (!found) {
+      const snap = this._buildProgSnap();
+      if (snap) {
+        syncLocalProgress(snap, true, 999999);
+        found = (STATE.progressList || []).find(x => normalizeItemUrl(x.item_key) === k);
+      }
+    }
+    if (found) togglePinReading(k);
+    this.renderTopBar();
   },
 
   renderTopBar() {
@@ -10275,9 +10347,19 @@ const V10 = {
       daysRow.innerHTML = `<div style="grid-column:span 6;font-size:11.5px;color:var(--panel-muted);text-align:center;padding:4px 0;">（本場無每日晨興分割，請由下方切換綱目／英文）</div>`;
     }
 
-    document.getElementById('v10CompRow').innerHTML = compDocs.map(d => `
+    const curKey = this.hlKey();
+    const isBm = (STATE.bookmarks || []).some(b => normalizeItemUrl(b.item_key) === curKey);
+    const curProg = (STATE.progressList || []).find(x => normalizeItemUrl(x.item_key) === curKey);
+    const isPin = !!(curProg && curProg.pinned);
+    const compHtml = compDocs.map(d => `
       <button class="v10-comp-btn ${this.docId === d.id ? 'active' : ''}" title="${escHtml(d.fullLabel || d.label)}" onclick="V10.openDoc('${d.id}')">${escHtml(d.label)}</button>
     `).join('');
+    const utilHtml = `
+      <button class="v10-comp-btn ${isBm ? 'active' : ''}" title="${isBm ? '移除書籤' : '加入書籤'}" onclick="V10.toggleFeastBookmark()">${isBm ? '🔖 已存' : '🔖'}</button>
+      <button class="v10-comp-btn ${isPin ? 'active' : ''}" title="${isPin ? '取消釘選桌面小工具' : '釘選至在讀與桌面小工具'}" onclick="V10.toggleFeastPin()">${isPin ? '📌 已釘' : '📌'}</button>
+      ${typeof openEnLinksSheet === 'function' ? `<button class="v10-comp-btn" title="開啟英文原文對照" onclick="openEnLinksSheet(event)">↗ EN</button>` : ''}
+    `;
+    document.getElementById('v10CompRow').innerHTML = compHtml + utilHtml;
   },
 
   renderPage(animDir = null, skipSave = false) {
@@ -10485,11 +10567,12 @@ const V10 = {
       if (msgLbl) msgLbl.textContent = '各篇';
     }
     const rCnt = (STATE.progressList || []).length;
-    if (readLbl) readLbl.textContent = rCnt > 0 ? `在讀${rCnt}` : '在讀';
+    if (readLbl) readLbl.innerHTML = rCnt > 0 ? `在讀<span class="dt-cnt">${rCnt}</span>` : '在讀';
     _syncScriptUI(STATE.scriptMode || 'twgbr');
     document.getElementById('v10DrawerBackdrop').classList.add('open');
     document.getElementById('v10Drawer').classList.add('open');
-    this.renderDrawer(tab || 'msgs');
+    const defaultTab = (this.mode !== 'article' && !this.weekData) ? 'lib' : 'msgs';
+    this.renderDrawer(tab || defaultTab);
   },
 
   closeDrawer() {
@@ -10508,7 +10591,7 @@ const V10 = {
     const tSearch = document.getElementById('v10TabSearch');
     const readLbl = document.getElementById('v10TabReadingLbl');
     const rCnt = (STATE.progressList || []).length;
-    if (readLbl) readLbl.textContent = rCnt > 0 ? `在讀${rCnt}` : '在讀';
+    if (readLbl) readLbl.innerHTML = rCnt > 0 ? `在讀<span class="dt-cnt">${rCnt}</span>` : '在讀';
     if (tLib) tLib.classList.toggle('active', tab === 'lib');
     if (tMsgs) tMsgs.classList.toggle('active', tab === 'msgs');
     if (tReading) tReading.classList.toggle('active', tab === 'reading');
@@ -10555,10 +10638,12 @@ const V10 = {
 
       if (!this.confCache[this.confId]) {
         body.innerHTML = '<div style="padding:16px;text-align:center;color:var(--panel-muted);font-size:1em;">正在載入各篇清單…</div>';
-        try {
-          const r = await fetch(`${API_PREFIX}api/7cth/conference?id=${encodeURIComponent(this.confId)}`);
-          if (_isJsonResp(r)) this.confCache[this.confId] = await r.json();
-        } catch (e) {}
+        if (!IS_STATIC_PWA) {
+          try {
+            const r = await fetch(`${API_PREFIX}api/7cth/conference?id=${encodeURIComponent(this.confId)}`);
+            if (_isJsonResp(r)) this.confCache[this.confId] = await r.json();
+          } catch (e) {}
+        }
         if (!this.confCache[this.confId]) {
           try {
             if (!window._OFFLINE_7CTH_DETAILS) {
@@ -10573,7 +10658,16 @@ const V10 = {
       }
       if (mySeq !== this._drawerSeq) return;
       const det = this.confCache[this.confId];
-      if (!det) { body.innerHTML = '<div style="padding:16px;color:var(--panel-muted);">暫無資料</div>'; return; }
+      if (!det) {
+        body.innerHTML = `<div style="padding:20px 14px;text-align:center;color:var(--panel-muted);line-height:1.65;">
+          尚未下載特會目錄資料。<br><br>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="v10-btn active" onclick="V10.closeDrawer();openMobileOfflineModal();">⬇️ 下載離線書庫</button>
+            <button class="v10-btn" onclick="V10.renderDrawer('lib')">📚 瀏覽書庫</button>
+          </div>
+        </div>`;
+        return;
+      }
       const bannerBtn = det.has_banner
         ? `<button class="v10-drawer-item ${this.docId === 'banners' ? 'active' : ''}" onclick="V10.openDoc('banners');V10.closeDrawer();"><div style="font-size:1em;font-weight:700;">🏁 特會標語（中英對照）</div></button>`
         : '';
@@ -10819,7 +10913,7 @@ const V10 = {
       const list = (curCat.books || []).map(bk => ({ url: normalizeItemUrl(bk.url), title: getField(bk, 'title') }));
       STATE._v10DrawerList = list;
       body.innerHTML = topHtml + cPills + (curCat.books || []).map(bk =>
-        `<button class="v10-drawer-item ${normalizeItemUrl(bk.url) === curKey ? 'active' : ''}" onclick="V10.closeDrawer();openReaderItem('${escHtml(bk.url)}','books',STATE._v10DrawerList);"><div style="font-size:1em;font-weight:700;">${escHtml(getField(bk, 'title'))}</div>${bk.author ? `<div style="font-size:0.86em;opacity:0.75;margin-top:2px;">${escHtml(bk.author)}</div>` : ''}</button>`
+        `<button class="v10-drawer-item ${normalizeItemUrl(bk.url) === curKey ? 'active' : ''}" onclick="V10.closeDrawer();openReaderItem('${escHtml(bk.url)}','books',STATE._v10DrawerList);"><div style="font-size:1em;font-weight:700;">${escHtml(getField(bk, 'title'))}</div>${bk.author ? `<div style="font-size:0.86em;opacity:0.75;margin-top:2px;">${escHtml(_fmtAuthor(bk.author, ''))}</div>` : ''}</button>`
       ).join('');
       return;
     }
@@ -10963,6 +11057,7 @@ const V10 = {
     box.innerHTML = '<div style="padding:10px;color:var(--panel-muted);font-size:0.96em;">搜尋中…</div>';
     const scope = this.searchScope || 'all';
     try {
+      if (IS_STATIC_PWA || window.IS_ANDROID_APK) throw new Error('LOCAL_SEARCH');
       const colParam = scope !== 'all' ? `&collection=${encodeURIComponent(scope)}` : '';
       const r = await fetch(`${API_PREFIX}api/search?q=${encodeURIComponent(q)}${colParam}&limit=40`);
       if (!_isJsonResp(r)) throw new Error('search failed');
@@ -11012,7 +11107,7 @@ const V10 = {
         (cat.lee8_volumes || []).forEach(v => (v.sections || []).forEach(sec => (sec.chapters || []).forEach(ch => push(ch.url, getField(ch, 'title'), getField(v, 'title'), 'lee8'))));
       }
       if (scope === 'all' || scope === 'books') {
-        ((cat.single_books && cat.single_books.categories) || []).forEach(c => (c.books || []).forEach(bk => push(bk.url, getField(bk, 'title'), bk.author || c.name, 'books')));
+        ((cat.single_books && cat.single_books.categories) || []).forEach(c => (c.books || []).forEach(bk => push(bk.url, getField(bk, 'title'), _fmtAuthor(bk.author, c.name), 'books')));
         ((cat.others && cat.others.collections) || []).forEach(c => (c.items || []).forEach(it => push(it.url, getField(it, 'title'), getField(c, 'title'), 'others')));
       }
       if (scope === 'all') {
