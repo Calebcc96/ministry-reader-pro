@@ -1,27 +1,27 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T07:38:49Z",
+  "updated_at": "2026-12-26T08:05:50Z",
   "apk": {
-    "version_code": 31,
-    "min_recommended_code": 31,
-    "version_name": "4.5.0",
+    "version_code": 32,
+    "min_recommended_code": 32,
+    "version_name": "4.5.1",
     "url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "fallback_url": "https://drive.google.com/file/d/1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc/view?usp=drivesdk",
-    "size_bytes": 446138504,
-    "sha256": "e59c6d62029bdf32019689b839cb82162063ca7d47487daf286f60df64fda876",
-    "notes": "v4.5.0 雙桌面小工具升級版：新增第二款原生桌面小工具「🎵 主恢復書報・詩歌點播小工具」（免開 App 直接喺手機／平板桌面撳 0–9 及「附」數字鍵即時預覽 5,634 首詩歌歌名與調號、切換全 11 本詩歌，一鍵直達歌詞／五線鋼琴譜／離線伴奏！）＋隨身續讀多小工具自選書單（升級 100% 保留所有劃線、筆記與進度）"
+    "size_bytes": 446138438,
+    "sha256": "77aaed094125429f6350d400f6b2b976af6162e28ec7507329d6cc368c045e93",
+    "notes": "v4.5.1 穩定性與雙桌面小工具升級版：徹底修復更新記憶體溢位閃退並啟用大記憶體保護（largeHeap）＋新增第二款原生桌面小工具「🎵 主恢復書報・詩歌點播小工具」（免開 App 直接喺桌面撳 0–9 及「附」數字鍵即時預覽 5,634 首詩歌、切換全 11 本詩歌，一鍵直達歌詞／五線琴譜／離線伴奏！）＋隨身續讀多小工具自選書單（升級 100% 保留所有劃線、筆記與進度）"
   },
   "web": {
-    "version": "4.5.0",
-    "build": 4500,
+    "version": "4.5.1",
+    "build": 4510,
     "min_apk_code": 23,
     "html_url": "https://calebcc96.github.io/ministry-reader-pro/index.html",
-    "html_sha256": "9e34bc30015de5b9f1132e4075a0badd33d4c42ef609f687e1cbc561a4fc6601",
-    "html_size": 1283207,
+    "html_sha256": "bbf623186864c89b28c9c73e810a436ca3c57978c4d0552134f8fb7882d5663c",
+    "html_size": 1286951,
     "catalog_url": "https://calebcc96.github.io/ministry-reader-pro/static/catalog.json.gz",
     "catalog_sha256": "b968ede8be17c827ab83b87ad272ec67742b31c51ec658e309727a8f73b3b20b",
     "catalog_size": 1582528,
-    "notes": "v4.5.0 升級版：新增第二款桌面小工具「🎵 詩歌點播數字鍵盤小工具」（支援桌面直接撳號選詩、切換全 11 本詩歌、即時預覽歌名調號並一鍵開啟歌詞／五線琴譜／13種樂器伴奏），連同「隨身續讀自選書單小工具」與專業電子詩歌本 Pro"
+    "notes": "v4.5.1 穩定性與雙桌面小工具升級版：修復舊版 Android 點擊更新時因大型詩歌補丁解壓縮記憶體溢位（OOM）導致閃退嘅問題；新增第二款桌面小工具「🎵 詩歌點播數字鍵盤小工具」連同「隨身續讀自選書單小工具」與專業電子詩歌本 Pro"
   },
   "patches": [
     {
@@ -33,16 +33,6 @@
       "size_bytes": 2029255,
       "min_apk_code": 23,
       "max_apk_code": 27
-    },
-    {
-      "id": "v440-hymns",
-      "version": 1,
-      "title": "全書庫 5,634 首詩歌離線樂譜・和弦・雙語・分類升級",
-      "url": "https://calebcc96.github.io/ministry-reader-pro/static/patches/patch_v440-hymns_v1.json.gz",
-      "sha256": "7f57f79f3116fcc376faabf674a542204d8ba6cce12ced6538f5d88a478eed26",
-      "size_bytes": 11907785,
-      "min_apk_code": 23,
-      "max_apk_code": 29
     }
   ]
 }

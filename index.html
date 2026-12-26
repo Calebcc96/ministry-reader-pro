@@ -4765,15 +4765,16 @@ body.paper-dark .gdiag-dot { fill: #f0b865; }
         • <strong>自動更新已啟用</strong>：連網時會自動靜默更新最新介面與新特會書庫，且 100% 保留劃線、筆記與在讀進度。
       </div>
       <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);">
-        <div style="font-weight:700;font-size:13.5px;color:var(--ink);">📱 Android 桌面隨身續讀小工具</div>
-        <div style="font-size:12px;color:var(--ink-soft);margin:3px 0 8px;">免開 App 直接在手機／平板桌面上下翻段、切換「在讀」書單、一鍵劃線，點文字即直達該段。</div>
+        <div style="font-weight:700;font-size:13.5px;color:var(--ink);">📱 Android 雙款桌面小工具（隨身續讀 ＋ 詩歌點播數字鍵盤）</div>
+        <div style="font-size:12px;color:var(--ink-soft);margin:3px 0 8px;">免開 App 直接在手機／平板桌面上下翻段續讀、或撳 0–9 數字鍵即時點播 5,634 首詩歌（歌詞／琴譜／伴奏）。</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn-primary" style="padding:6px 12px;font-size:12.5px;" onclick="requestPinAndroidWidget()">📌 一鍵加到手機桌面</button>
-          <button class="btn-outline" style="padding:6px 12px;font-size:12.5px;" onclick="manualSyncAndroidWidget()">🔄 立即同步在讀至小工具</button>
+          <button class="btn-primary" style="padding:6px 12px;font-size:12.5px;" onclick="requestPinAndroidWidget()">📌 加「隨身續讀」小工具</button>
+          <button class="btn-primary" style="padding:6px 12px;font-size:12.5px;background:#8B2635;border-color:#8B2635;" onclick="requestPinAndroidHymnWidget()">🎵 加「詩歌點播」小工具</button>
+          <button class="btn-outline" style="padding:6px 12px;font-size:12.5px;" onclick="manualSyncAndroidWidget()">🔄 同步在讀書單</button>
         </div>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--green);">
-        <span id="androidReadyVerInfo" style="font-size:12.5px;color:var(--ink-soft);">版本：v4.5.0（自動更新待命）</span>
+        <span id="androidReadyVerInfo" style="font-size:12.5px;color:var(--ink-soft);">版本：v4.5.1（自動更新待命）</span>
         <button class="btn-primary" id="btnCheckAndroidUpdCard" style="padding:6px 12px;font-size:12.5px;" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
       </div>
     </div>
@@ -5060,7 +5061,7 @@ body.paper-dark .gdiag-dot { fill: #f0b865; }
     </details>
     <div class="us-row" id="usAndroidUpdateRow" style="display:none;">
       <span class="us-lbl">更新</span>
-      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.5.0・自動更新</span>
+      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.5.1・自動更新</span>
       <button class="v10-btn" id="usAndroidCheckBtn" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
     </div>
   </div>
@@ -5676,8 +5677,12 @@ function requestPinAndroidHymnWidget() {
   try {
     if (window.AndroidApp && typeof window.AndroidApp.requestPinHymnWidget === 'function') {
       window.AndroidApp.requestPinHymnWidget();
+    } else if (window.IS_ANDROID_APK && typeof AndroidUpdater !== 'undefined') {
+      showToast('「詩歌點播小工具」需升級至新版 App v4.5.1（100% 保留筆記與進度）');
+      if (AndroidUpdater._latestApk) AndroidUpdater.openSheet();
+      else AndroidUpdater.checkNow();
     } else {
-      showToast('請升級至 v4.5.0 APK 或長按手機桌面空白處 → 選「小工具 (Widgets)」→ 加入「主恢復書報・詩歌點播小工具」');
+      showToast('請升級至 v4.5.1 APK 或長按手機桌面空白處 → 選「小工具 (Widgets)」→ 加入「主恢復書報・詩歌點播小工具」');
     }
   } catch (e) {
     showToast('請長按手機桌面空白處 → 選「小工具」→ 加入「主恢復書報・詩歌點播小工具」');
@@ -10958,6 +10963,14 @@ function setupAndroidApkMode() {
   const badge = document.getElementById('topNativeOfflineBadge');
   if (badge) badge.style.display = 'inline-block';
   AndroidUpdater.refreshVersionUI();
+  if (AndroidUpdater._latestApk) {
+    const vName = AndroidUpdater._latestApk.version_name || '';
+    setTimeout(() => {
+      if (AndroidUpdater._latestApk && !AndroidUpdater._downloading) {
+        AndroidUpdater.showBanner('apk_available', `🚀 發現新版 App v${vName}（點右側一鍵更新）`, '一鍵更新');
+      }
+    }, 900);
+  }
 }
 
 // ==================== Android Dual Auto-Updater Controller (Plan A OTA + Plan B APK) ====================
@@ -10980,19 +10993,29 @@ const AndroidUpdater = {
     return {};
   },
 
+  _manualCheckPending: false,
+
   refreshVersionUI(infoOverride) {
     const info = infoOverride || this.getVersionInfo();
-    const webVer = info.web_version || info.apk_version || '4.5.0';
+    const apkVer = info.apk_version || '';
+    const webVer = info.web_version || apkVer || '4.5.1';
     const patchCnt = Number(info.patch_count || 0);
-    const otaTag = info.using_ota_ui ? '・熱更新' : '';
     const patchTag = patchCnt > 0 ? `・+${patchCnt} 筆書庫補丁` : '';
-    const summary = `v${webVer}${otaTag}${patchTag}`;
+    const summary = (apkVer && apkVer !== webVer)
+      ? `App v${apkVer} · 介面 v${webVer}${patchTag}`
+      : `v${webVer}${info.using_ota_ui ? '・熱更新' : ''}${patchTag}`;
     const b1 = document.getElementById('usAndroidVerBadge');
     if (b1) b1.textContent = `${summary}（自動更新）`;
     const b2 = document.getElementById('androidReadyVerInfo');
     if (b2) b2.textContent = `目前版本：${summary}（連網自動靜默更新）`;
-    if (info.apk_update && !this._latestApk) {
+    if (info.apk_update) {
       this._latestApk = info.apk_update;
+      this._fallbackUrl = info.apk_update.fallback_url || this._fallbackUrl || '';
+      const upLbl = info.apk_update.version_name ? `🚀 升級 v${info.apk_update.version_name}` : '🚀 立即更新';
+      const btn1 = document.getElementById('usAndroidCheckBtn');
+      const btn2 = document.getElementById('btnCheckAndroidUpdCard');
+      if (btn1 && !btn1.disabled) btn1.textContent = upLbl;
+      if (btn2 && !btn2.disabled) btn2.textContent = upLbl;
     }
   },
 
@@ -11001,18 +11024,37 @@ const AndroidUpdater = {
       showToast('目前版本尚未支援 App 內自動更新，請更新至 v3.6.0 以上');
       return;
     }
+    const info = this.getVersionInfo();
+    const curCode = Number(info.apk_code || 0);
+    if (this._latestApk && Number(this._latestApk.version_code || 0) > curCode) {
+      this.openSheet();
+      return;
+    }
+    this._manualCheckPending = true;
     const btn1 = document.getElementById('usAndroidCheckBtn');
     const btn2 = document.getElementById('btnCheckAndroidUpdCard');
     if (btn1) { btn1.disabled = true; btn1.textContent = '檢查中…'; }
     if (btn2) { btn2.disabled = true; btn2.textContent = '檢查中…'; }
-    window.AndroidApp.checkForUpdates();
+    try {
+      window.AndroidApp.checkForUpdates();
+    } catch (e) {
+      this._manualCheckPending = false;
+      this._resetCheckButtons();
+      showToast('檢查更新失敗，請改用外部連結下載新版');
+    }
   },
 
   _resetCheckButtons() {
     const btn1 = document.getElementById('usAndroidCheckBtn');
     const btn2 = document.getElementById('btnCheckAndroidUpdCard');
-    if (btn1) { btn1.disabled = false; btn1.textContent = '🔄 檢查更新'; }
-    if (btn2) { btn2.disabled = false; btn2.textContent = '🔄 檢查更新'; }
+    const info = this.getVersionInfo();
+    const curCode = Number(info.apk_code || 0);
+    const hasUpd = this._latestApk && Number(this._latestApk.version_code || 0) > curCode;
+    const lbl = hasUpd
+      ? (this._latestApk.version_name ? `🚀 升級 v${this._latestApk.version_name}` : '🚀 立即更新')
+      : '🔄 檢查更新';
+    if (btn1) { btn1.disabled = false; btn1.textContent = lbl; }
+    if (btn2) { btn2.disabled = false; btn2.textContent = lbl; }
   },
 
   showBanner(mode, msg, actLabel) {
@@ -11035,9 +11077,13 @@ const AndroidUpdater = {
   onBannerAction() {
     if (this._bannerMode === 'ota_ready') {
       this.hideBanner();
-      if (window.AndroidApp && typeof window.AndroidApp.applyOtaReload === 'function') {
-        window.AndroidApp.applyOtaReload();
-      } else {
+      try {
+        if (window.AndroidApp && typeof window.AndroidApp.applyOtaReload === 'function') {
+          window.AndroidApp.applyOtaReload();
+        } else {
+          window.location.reload();
+        }
+      } catch (_) {
         window.location.reload();
       }
     } else if (this._bannerMode === 'apk_available') {
@@ -11069,43 +11115,60 @@ const AndroidUpdater = {
     if (!bodyEl) return;
     const apk = this._latestApk || {};
     const vName = apk.version_name || '新版';
-    const szMb = apk.size_bytes ? (apk.size_bytes / (1024 * 1024)).toFixed(1) : '約 421';
+    const szMb = apk.size_bytes ? (apk.size_bytes / (1024 * 1024)).toFixed(1) : '約 425';
     const notes = apk.notes || '包含原生功能升級與體驗優化。';
+    const directUrl = apk.url || '';
     const fallback = this._fallbackUrl || apk.fallback_url || '';
     if (titleEl) titleEl.textContent = `🚀 發現新版 App v${vName}`;
 
     let actionHtml = '';
     if (this._downloading) {
+      const fbRow = (directUrl || fallback)
+        ? `<button class="v10-btn" style="width:100%;justify-content:center;padding:9px;margin-top:8px;font-size:12.5px;" onclick="AndroidUpdater.cancelApk();AndroidUpdater.openDirectDownload()">🌐 若下載較慢，改用外部瀏覽器直接下載</button>`
+        : '';
       actionHtml = `
         <div class="upd-prog-track"><div class="upd-prog-fill" style="width:${this._pct}%;"></div></div>
         <div style="font-size:12.5px;color:var(--panel-muted);margin-bottom:10px;">${escHtml(this._statusMsg || `下載中 ${this._pct}%`)}</div>
         <button class="v10-btn" style="width:100%;justify-content:center;padding:10px;" onclick="AndroidUpdater.cancelApk()">✕ 取消下載</button>
+        ${fbRow}
       `;
     } else {
       const errBlock = this._statusMsg
         ? `<div style="margin:8px 0;padding:9px 11px;border-radius:10px;background:var(--panel-pill);font-size:12.5px;color:var(--panel-fg);">${escHtml(this._statusMsg)}</div>`
         : '';
-      const fbBtn = fallback
-        ? `<button class="v10-btn" style="width:100%;justify-content:center;padding:10px;margin-top:8px;" onclick="AndroidUpdater.openFallback()">🌐 改用瀏覽器下載備用連結</button>`
+      const directBtn = (directUrl || fallback)
+        ? `<button class="v10-btn" style="width:100%;justify-content:center;padding:10px;margin-top:8px;" onclick="AndroidUpdater.openDirectDownload()">🌐 改用外部瀏覽器直接下載安裝包（高速備用）</button>`
         : '';
       actionHtml = `
         ${errBlock}
         <button class="v10-btn active" style="width:100%;justify-content:center;padding:11px;font-size:14px;font-weight:700;" onclick="AndroidUpdater.startApk()">⬇️ App 內一鍵下載並更新（${escHtml(String(szMb))} MB）</button>
-        ${fbBtn}
+        ${directBtn}
       `;
     }
 
     bodyEl.innerHTML = `
       <div style="margin-bottom:8px;"><strong>更新內容：</strong>${escHtml(notes)}</div>
-      <div style="padding:9px 11px;border-radius:10px;background:var(--panel-pill);font-size:12.5px;color:var(--panel-muted);margin-bottom:12px;">
-        ✅ 直接覆蓋升級，<strong>100% 保留</strong>您全部的劃線、筆記、書籤與在讀進度。
+      <div style="padding:9px 11px;border-radius:10px;background:var(--panel-pill);font-size:12.5px;color:var(--panel-muted);margin-bottom:12px;line-height:1.55;">
+        ✅ 直接覆蓋升級，<strong>100% 保留</strong>您全部的劃線、筆記、書籤與在讀進度。<br/>
+        💡 系統完成覆蓋安裝時會自動關閉舊視窗，安裝完成後點「開啟」或桌面圖示即可。
       </div>
       ${actionHtml}
     `;
   },
 
+  openDirectDownload() {
+    const apk = this._latestApk || {};
+    const u = apk.url || this._fallbackUrl || apk.fallback_url || '';
+    if (!u) return;
+    if (window.AndroidApp && typeof window.AndroidApp.openExternalUrl === 'function') {
+      window.AndroidApp.openExternalUrl(u);
+    } else {
+      window.open(u, '_blank', 'noopener,noreferrer');
+    }
+  },
+
   openFallback() {
-    const u = this._fallbackUrl || (this._latestApk && this._latestApk.fallback_url) || '';
+    const u = this._fallbackUrl || (this._latestApk && (this._latestApk.fallback_url || this._latestApk.url)) || '';
     if (!u) return;
     if (window.AndroidApp && typeof window.AndroidApp.openExternalUrl === 'function') {
       window.AndroidApp.openExternalUrl(u);
@@ -11115,17 +11178,26 @@ const AndroidUpdater = {
   },
 
   startApk() {
-    if (!window.AndroidApp || typeof window.AndroidApp.startApkUpdate !== 'function') return;
+    if (!window.AndroidApp || typeof window.AndroidApp.startApkUpdate !== 'function') {
+      this.openDirectDownload();
+      return;
+    }
     this._downloading = true;
     this._pct = 0;
     this._statusMsg = '正在連線下載新版安裝包…';
     this.renderSheet();
-    window.AndroidApp.startApkUpdate();
+    try {
+      window.AndroidApp.startApkUpdate();
+    } catch (e) {
+      this._downloading = false;
+      this._statusMsg = '啟動內建下載器失敗，請點下方改用外部瀏覽器直接下載';
+      this.renderSheet();
+    }
   },
 
   cancelApk() {
     if (window.AndroidApp && typeof window.AndroidApp.cancelApkUpdate === 'function') {
-      window.AndroidApp.cancelApkUpdate();
+      try { window.AndroidApp.cancelApkUpdate(); } catch (_) {}
     }
   },
 
@@ -11139,6 +11211,8 @@ const AndroidUpdater = {
       showToast(msg || '正在檢查更新…');
       return;
     }
+    const wasManual = this._manualCheckPending;
+    this._manualCheckPending = false;
     this._resetCheckButtons();
 
     if (type === 'offline' || type === 'up_to_date' || type === 'error') {
@@ -11150,7 +11224,7 @@ const AndroidUpdater = {
         || (document.getElementById('hlQuickBar') && document.getElementById('hlQuickBar').classList.contains('open'))
         || (document.getElementById('hlPopover') && document.getElementById('hlPopover').classList.contains('open'))
         || (document.getElementById('unifiedSettingsSheet') && document.getElementById('unifiedSettingsSheet').classList.contains('open'));
-      if (ev.web_updated && !busyUi && window.AndroidApp && typeof window.AndroidApp.applyOtaReload === 'function') {
+      if (ev.web_updated && !busyUi && !ev.apk_pending && window.AndroidApp && typeof window.AndroidApp.applyOtaReload === 'function') {
         try {
           if (typeof saveCurrentReadingProgressNow === 'function' && STATE.inReader) saveCurrentReadingProgressNow();
           else if (typeof V10 !== 'undefined' && V10.isOpen) V10._save(true);
@@ -11171,8 +11245,13 @@ const AndroidUpdater = {
       this._fallbackUrl = (this._latestApk && this._latestApk.fallback_url) || '';
       this._downloading = false;
       this._statusMsg = '';
+      this._resetCheckButtons();
       const vName = (this._latestApk && this._latestApk.version_name) || '';
-      this.showBanner('apk_available', `🚀 發現新版 App v${vName}（點右側一鍵更新）`, '一鍵更新');
+      if (wasManual) {
+        this.openSheet();
+      } else {
+        this.showBanner('apk_available', `🚀 發現新版 App v${vName}（點右側一鍵更新）`, '一鍵更新');
+      }
       return;
     }
     if (type === 'apk_progress') {
