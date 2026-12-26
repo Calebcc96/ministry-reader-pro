@@ -1,8 +1,8 @@
 {
-  "version": 1798220377,
-  "total_articles": 40717,
-  "total_tocs": 4892,
-  "total_size_mb": 293.73,
+  "version": 1798252381,
+  "total_articles": 35332,
+  "total_tocs": 3877,
+  "total_size_mb": 277.63,
   "packs": [
     {
       "id": "bible_refs",
@@ -95,14 +95,14 @@
     {
       "id": "notion",
       "title": "特會晨興專題資料",
-      "desc": "完整 6,075 篇晨興餵養、經文展開與專題資料",
+      "desc": "完整 690 篇晨興餵養、經文展開與專題資料",
       "file": "pack_notion.json.gz",
       "url": "api/pack/notion",
-      "article_count": 6075,
-      "toc_count": 1084,
-      "size_bytes": 18993599,
-      "size_mb": 18.11,
-      "raw_mb": 89.41
+      "article_count": 690,
+      "toc_count": 69,
+      "size_bytes": 2112759,
+      "size_mb": 2.01,
+      "raw_mb": 8.49
     },
     {
       "id": "7cth_1",
@@ -208,9 +208,9 @@
       "url": "api/pack/books_1",
       "article_count": 1744,
       "toc_count": 906,
-      "size_bytes": 20303122,
+      "size_bytes": 20302725,
       "size_mb": 19.36,
-      "raw_mb": 86.99
+      "raw_mb": 86.98
     },
     {
       "id": "books_2",
@@ -220,7 +220,7 @@
       "url": "api/pack/books_2",
       "article_count": 1743,
       "toc_count": 0,
-      "size_bytes": 25384284,
+      "size_bytes": 25384249,
       "size_mb": 24.21,
       "raw_mb": 109.75
     },
@@ -232,7 +232,7 @@
       "url": "api/pack/books_3",
       "article_count": 1743,
       "toc_count": 0,
-      "size_bytes": 26719483,
+      "size_bytes": 26719423,
       "size_mb": 25.48,
       "raw_mb": 113.29
     },
@@ -244,7 +244,7 @@
       "url": "api/pack/books_4",
       "article_count": 1743,
       "toc_count": 0,
-      "size_bytes": 27208892,
+      "size_bytes": 27208847,
       "size_mb": 25.95,
       "raw_mb": 117.0
     }

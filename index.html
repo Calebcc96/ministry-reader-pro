@@ -1508,9 +1508,50 @@
       background: transparent; color: var(--p-muted);
       border-style: dashed; font-weight: 500;
     }
-    .ol-1 { padding-left: 11px; border-left: 3px solid var(--p-chip-fg); font-weight: 600; text-indent: 0 !important; }
-    .ol-2 { padding-left: 20px; border-left: 2px solid var(--p-border); text-indent: 0 !important; }
-    .ol-3 { padding-left: 32px; text-indent: 0 !important; }
+    /* 綱目層級強調：大點（壹貳參）> 中點（一二三）> 小點（1 2 3）> 次小點（a b c） */
+    .ol-1, .reader-block.block-outline.ol-1 .block-content {
+      margin-top: 16px !important; margin-bottom: 10px !important;
+      padding: 9px 12px 9px 13px !important;
+      border-left: 4px solid var(--p-chip-fg) !important;
+      border-radius: 0 10px 10px 0;
+      background: var(--p-chip-bg);
+      color: var(--p-chip-fg);
+      font-weight: 800;
+      font-size: calc(var(--reader-font-size, 18px) + 1.5px);
+      line-height: 1.65;
+      text-indent: 0 !important;
+    }
+    .ol-2, .reader-block.block-outline.ol-2 .block-content {
+      margin-top: 10px !important; margin-left: 8px;
+      padding: 4px 8px 4px 12px !important;
+      border-left: 3px solid var(--p-chip-fg) !important;
+      border-left-color: color-mix(in srgb, var(--p-chip-fg) 52%, transparent) !important;
+      font-weight: 700;
+      text-indent: 0 !important;
+    }
+    .ol-3, .reader-block.block-outline.ol-3 .block-content {
+      margin-left: 24px;
+      padding: 2px 4px 2px 10px !important;
+      border-left: 1.5px dashed var(--p-border) !important;
+      font-weight: 500;
+      text-indent: 0 !important;
+    }
+    .ol-4, .reader-block.block-outline.ol-4 .block-content {
+      margin-left: 40px;
+      padding: 1px 4px 1px 8px !important;
+      opacity: 0.92;
+      font-weight: 400;
+      text-indent: 0 !important;
+    }
+    .bk-code-tag {
+      display: inline-block; padding: 1px 6px; margin-right: 6px; border-radius: 6px;
+      background: var(--panel-pill); border: 1px solid var(--panel-border);
+      color: var(--panel-accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82em; font-weight: 700; vertical-align: 1px;
+    }
+    .v10-drawer-item.active .bk-code-tag {
+      background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.35); color: #fff;
+    }
     .block-hymn .block-content, .v10-hymn-p { white-space: pre-line; text-indent: 0 !important; }
     .reader-subtitle { margin: -4px 0 14px; font-size: 14px; color: var(--p-muted, var(--ink-soft)); letter-spacing: .02em; }
     .block-stanza { font-weight: 700; color: var(--p-chip-fg, #8b2635); margin: 16px 0 2px; text-indent: 0 !important; font-size: .92em; }
@@ -2897,7 +2938,7 @@
   <div id="v10ImmersivePagePill">1 / 1</div>
 
   <div class="v10-fab-group" id="v10FabGroup">
-    <button class="v10-fab" id="v10FabImmersive" onclick="V10.toggleImmersive(true)" title="沉浸閱讀（隱藏全部按鈕）" aria-label="沉浸閱讀" style="padding:7px 10px;">⛶</button>
+    <button class="v10-fab" id="v10FabImmersive" onclick="event.stopPropagation();V10.toggleImmersive(true)" title="沉浸閱讀（隱藏全部按鈕）" aria-label="沉浸閱讀" style="padding:7px 10px;">⛶</button>
     <button class="v10-fab" id="v10FabLang" onclick="V10.cycleLang()" title="切換 繁體 / 中英對照 / English">中英</button>
     <button class="v10-fab" onclick="openUnifiedSettings()" title="開啟閱讀設置">⚙️ 設置</button>
   </div>
@@ -2966,11 +3007,11 @@
       </div>
     </div>
     <div class="us-row">
-      <span class="us-lbl">字體</span>
+      <span class="us-lbl">繁簡</span>
       <div class="us-seg cols-3" id="usScriptGroup">
         <button data-script="twgbr" onclick="setScriptMode('twgbr')">書房繁</button>
         <button data-script="standard" onclick="setScriptMode('standard')">標準繁</button>
-        <button data-script="simp" onclick="setScriptMode('simp')">簡體</button>
+        <button data-script="simp" onclick="setScriptMode('simp')">简体</button>
       </div>
     </div>
     <div class="us-row">
@@ -3000,7 +3041,7 @@
         <div class="us-row">
           <span class="us-lbl">語言</span>
           <div class="us-seg cols-3" id="usLangGroup">
-            <button data-lang="zh" onclick="setUnifiedLang('zh')">繁體</button>
+            <button data-lang="zh" onclick="setUnifiedLang('zh')">純中文</button>
             <button data-lang="bi" onclick="setUnifiedLang('bi')">中英對照</button>
             <button data-lang="en" onclick="setUnifiedLang('en')">English</button>
           </div>
@@ -3018,7 +3059,7 @@
     </details>
     <div class="us-row" id="usAndroidUpdateRow" style="display:none;">
       <span class="us-lbl">更新</span>
-      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.1.0・自動更新</span>
+      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.2.0・自動更新</span>
       <button class="v10-btn" id="usAndroidCheckBtn" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
     </div>
   </div>
@@ -3027,7 +3068,7 @@
     <button onclick="closeUnifiedSettings();V10.openDrawer('lib');">
       <span style="font-size:17px;">☰</span><span id="usFootTocLbl">全書庫總覽</span>
     </button>
-    <button onclick="closeUnifiedSettings();V10.toggleImmersive(true);">
+    <button onclick="event.stopPropagation();closeUnifiedSettings();V10.toggleImmersive(true);">
       <span style="font-size:17px;">⛶</span><span id="usFootMidLbl">沉浸閱讀</span>
     </button>
     <button onclick="toggleUnifiedDayNight()">
@@ -3207,20 +3248,129 @@ const STATE = {
   widgetArticle: null
 };
 
-// ---------------- Text Helpers ----------------
+// ---------------- Offline OpenCC T2S & Text Helpers ----------------
+const _T2S_T = "㑯㑳㑶㓨㘚㜄㜏㠏㥮㩜㩳㩵䁻䃮䊷䋙䋚䋹䋻䍦䎱䙡䜀䝼䥇䥑䥱䦛䦟䯀䰾䱷䱽䲁䲘䴉丟並乾亂亙亞佇佈佔併來侖侶侷俁係俔俠俥俬倀倆倈倉個們倖倫倲偉偑側偵偽傌傑傖傘備傢傭傯傳傴債傷傾僂僅僉僑僕僞僥僨僱價儀儁儂億儈儉儎儐儔儕儘償優儲儷儸儺儻儼兇兌兒兗內兩冊冑冪凈凍凜凱別刪剄則剋剎剗剛剝剮剴創剷劃劇劉劊劌劍劏劑劚勁動務勛勝勞勢勩勱勳勵勸勻匭匯匱區協卹卻卽厙厠厤厭厲厴參叄叢吒吳吶呂咼員唄唸問啓啞啟啢喎喚喪喫喬單喲嗆嗇嗊嗎嗚嗩嗶嘆嘍嘓嘔嘖嘗嘜嘩嘮嘯嘰嘵嘸嘽噁噓噚噝噠噥噦噯噲噴噸噹嚀嚇嚌嚐嚕嚙嚥嚦嚨嚮嚲嚳嚴嚶囀囁囂囅囈囉囌囑囪圇國圍園圓圖團垻埡埰執堅堊堖堝堯報場塊塋塏塒塗塚塢塤塵塹墊墜墮墰墳墶墻墾壇壋壎壓壘壙壚壜壞壟壠壢壩壪壯壺壼壽夠夢夥夾奐奧奩奪奬奮奼妝姍姦娛婁婦婭媧媯媰媼媽嫋嫗嫵嫺嫻嫿嬀嬃嬈嬋嬌嬙嬡嬤嬪嬰嬸孃孋孌孫學孿宮寀寢實寧審寫寬寵寶將專尋對導尷屆屍屓屜屢層屨屬岡峯峴島峽崍崑崗崙崢崬嵐嵗嵾嶁嶄嶇嶔嶗嶠嶢嶧嶨嶮嶸嶺嶼嶽巋巒巔巖巰巹帥師帳帶幀幃幓幗幘幟幣幫幬幹幾庫廁廂廄廈廎廕廚廝廟廠廡廢廣廩廬廳弒弔弳張強彆彈彌彎彔彙彠彥彫彲彿後徑從徠復徵徹恆恥悅悞悵悶悽惡惱惲惻愛愜愨愴愷愾慄態慍慘慚慟慣慤慪慫慮慳慶慺慼慾憂憊憐憑憒憖憚憤憫憮憲憶懇應懌懍懞懟懣懤懨懲懶懷懸懺懼懾戀戇戔戧戩戰戱戲戶拋挩挱挾捨捫捱捲掃掄掆掗掙掛採揀揚換揮揯損搖搗搵搶摑摜摟摯摳摶摺摻撈撏撐撓撝撟撣撥撫撲撳撻撾撿擁擄擇擊擋擓擔據擠擣擬擯擰擱擲擴擷擺擻擼擽擾攄攆攏攔攖攙攛攜攝攢攣攤攪攬敎敓敗敘敵數斂斃斆斕斬斷於旂旣昇時晉晝暈暉暘暢暫曄曆曇曉曏曖曠曨曬書會朧朮東枴柵柺査桿梔梘條梟梲棄棊棖棗棟棡棧棲棶椏椲楊楓楨業極榘榦榪榮榲榿構槍槓槤槧槨槮槳槶槼樁樂樅樑樓標樞樢樣樧樫樳樸樹樺樿橈橋機橢橫檁檉檔檜檟檢檣檮檯檳檸檻櫃櫓櫚櫛櫝櫞櫟櫥櫧櫨櫪櫫櫬櫱櫳櫸櫻欄欅權欏欒欖欞欽歎歐歟歡歲歷歸歿殘殞殤殨殫殭殮殯殰殲殺殻殼毀毆毿氂氈氌氣氫氬氳氾汎汙決沒沖況泝洩洶浹涇涗涼淒淚淥淨淩淪淵淶淺渙減渢渦測渾湊湞湧湯溈準溝溫溮溳溼滄滅滌滎滙滬滯滲滷滸滻滾滿漁漊漚漢漣漬漲漵漸漿潁潑潔潙潚潛潤潯潰潷潿澀澆澇澐澗澠澤澦澩澮澱澾濁濃濄濕濘濚濛濜濟濤濧濫濰濱濺濼濾瀂瀅瀆瀇瀉瀋瀏瀕瀘瀝瀟瀠瀦瀧瀨瀰瀲瀾灃灄灑灕灘灝灡灣灤灧灩災為烏烴無煉煒煙煢煥煩煬煱熅熒熗熱熲熾燁燈燉燒燙燜營燦燬燭燴燶燻燼燾爍爐爛爭爲爺爾牀牆牘牽犖犛犢犧狀狹狽猙猶猻獁獃獄獅獎獨獪獫獮獰獱獲獵獷獸獺獻獼玀現琱琺琿瑋瑒瑣瑤瑩瑪瑲璉璡璣璦璫璯環璵璸璽璿瓊瓏瓔瓚甌甕產産甦甯畝畢畫異畵當疇疊痙痠痾瘂瘋瘍瘓瘞瘡瘧瘮瘲瘺瘻療癆癇癉癒癘癟癡癢癤癥癧癩癬癭癮癰癱癲發皁皚皰皸皺盃盜盞盡監盤盧盪眞眥眾睏睜睞瞘瞜瞞瞶瞼矇矓矚矯硃硜硤硨硯碕碩碭碸確碼碽磑磚磠磣磧磯磽磾礄礆礎礙礦礪礫礬礱祕祿禍禎禕禡禦禪禮禰禱禿秈稅稈稏稜稟種稱穀穇穌積穎穠穡穢穩穫穭窩窪窮窯窵窶窺竄竅竇竈竊竪競筆筍筧筴箇箋箏節範築篋篔篠篤篩篳簀簍簑簞簡簣簫簹簽簾籃籌籔籙籛籜籟籠籤籩籪籬籮籲粵糉糝糞糧糰糲糴糶糹糾紀紂約紅紆紇紈紉紋納紐紓純紕紖紗紘紙級紛紜紝紡紬紮細紱紲紳紵紹紺紼紿絀終絃組絅絆絎結絕絛絝絞絡絢給絨絰統絲絳絶絹綁綃綆綈綉綌綏綐綑經綜綞綠綢綣綫綬維綯綰綱網綳綴綵綸綹綺綻綽綾綿緄緇緊緋緑緒緓緔緗緘緙線緝緞締緡緣緦編緩緬緯緱緲練緶緹緻緼縈縉縊縋縐縑縕縗縛縝縞縟縣縧縫縭縮縱縲縳縴縵縶縷縹總績繃繅繆繒織繕繚繞繡繢繩繪繫繭繮繯繰繳繸繹繼繽繾繿纇纈纊續纍纏纓纔纖纘纜缽罃罈罌罎罰罵罷羅羆羈羋羣羥羨義羶習翫翬翹翽耬耮聖聞聯聰聲聳聵聶職聹聽聾肅脅脈脛脣脩脫脹腎腖腡腦腫腳腸膃膕膚膞膠膩膽膾膿臉臍臏臘臚臟臠臢臥臨臺與興舉舊舘艙艤艦艫艱艷芻苧茲荊莊莖莢莧華菴菸萇萊萬萴萵葉葒葤葦葯葷蒐蒓蒔蒕蒞蒼蓀蓆蓋蓮蓯蓴蓽蔔蔘蔞蔣蔥蔦蔭蕁蕆蕎蕒蕓蕕蕘蕢蕩蕪蕭蕷薀薈薊薌薑薔薘薟薦薩薳薴薵薹薺藍藎藝藥藪藭藴藶藹藺蘀蘄蘆蘇蘊蘋蘚蘞蘢蘭蘺蘿虆處虛虜號虧虯蛺蛻蜆蝕蝟蝦蝨蝸螄螞螢螮螻螿蟄蟈蟎蟣蟬蟯蟲蟶蟻蠁蠅蠆蠍蠐蠑蠔蠟蠣蠨蠱蠶蠻衆衊術衕衚衛衝袞裊裏補裝裡製複褌褘褲褳褸褻襇襉襏襖襝襠襤襪襬襯襲襴覈見覎規覓視覘覡覥覦親覬覯覲覷覺覽覿觀觴觶觸訁訂訃計訊訌討訐訒訓訕訖託記訛訝訟訢訣訥訩訪設許訴訶診註証詁詆詎詐詒詔評詖詗詘詛詞詠詡詢詣試詩詫詬詭詮詰話該詳詵詼詿誄誅誆誇誌認誑誒誕誘誚語誠誡誣誤誥誦誨說説誰課誶誹誼誾調諂諄談諉請諍諏諑諒論諗諛諜諝諞諡諢諤諦諧諫諭諮諱諳諶諷諸諺諼諾謀謁謂謄謅謊謎謐謔謖謗謙謚講謝謠謡謨謫謬謭謳謹謾譁證譎譏譖識譙譚譜譟譫譭譯議譴護譸譽譾讀讅變讋讌讎讒讓讕讖讚讜讞豈豎豐豔豬豶貓貙貝貞貟負財貢貧貨販貪貫責貯貰貲貳貴貶買貸貺費貼貽貿賀賁賂賃賄賅資賈賊賑賒賓賕賙賚賜賞賠賡賢賣賤賦賧質賫賬賭賰賴賵賺賻購賽賾贄贅贇贈贊贋贍贏贐贓贔贖贗贛贜赬趕趙趨趲跡踐踰踴蹌蹕蹟蹠蹣蹤蹺躂躉躊躋躍躎躑躒躓躕躚躡躥躦躪軀車軋軌軍軑軒軔軛軟軤軫軲軸軹軺軻軼軾較輅輇輈載輊輒輓輔輕輛輜輝輞輟輥輦輩輪輬輯輳輸輻輼輾輿轀轂轄轅轆轉轍轎轔轟轡轢轤辦辭辮辯農迴逕這連週進遊運過達違遙遜遞遠遡適遲遷選遺遼邁還邇邊邏邐郟郵鄆鄉鄒鄔鄖鄧鄭鄰鄲鄴鄶鄺酇酈醃醖醜醞醟醣醫醬醱釀釁釃釅釋釐釒釓釔釕釗釘釙針釣釤釦釧釩釵釷釹釺釾鈀鈁鈃鈄鈅鈈鈉鈍鈎鈐鈑鈒鈔鈕鈞鈡鈣鈥鈦鈧鈮鈰鈳鈴鈷鈸鈹鈺鈽鈾鈿鉀鉅鉆鉈鉉鉋鉍鉑鉕鉗鉚鉛鉞鉢鉤鉦鉬鉭鉳鉶鉸鉺鉻鉿銀銃銅銍銑銓銖銘銚銛銜銠銣銥銦銨銩銪銫銬銱銳銷銹銻銼鋁鋃鋅鋇鋌鋏鋒鋙鋝鋟鋣鋤鋥鋦鋨鋩鋪鋭鋮鋯鋰鋱鋶鋸鋼錁錄錆錇錈錏錐錒錕錘錙錚錛錟錠錡錢錦錨錩錫錮錯録錳錶錸錼鍀鍁鍃鍅鍆鍇鍈鍊鍋鍍鍔鍘鍚鍛鍠鍤鍥鍩鍬鍰鍵鍶鍺鍼鍾鎂鎄鎇鎊鎌鎔鎖鎘鎚鎛鎡鎢鎣鎦鎧鎩鎪鎬鎭鎮鎰鎲鎳鎵鎶鎸鎿鏃鏇鏈鏌鏍鏐鏑鏗鏘鏜鏝鏞鏟鏡鏢鏤鏨鏰鏵鏷鏹鏺鏽鐃鐋鐐鐒鐓鐔鐘鐙鐝鐠鐥鐦鐧鐨鐫鐮鐯鐲鐳鐵鐶鐸鐺鐿鑄鑊鑌鑑鑒鑔鑕鑞鑠鑣鑥鑭鑰鑱鑲鑷鑹鑼鑽鑾鑿钁钂長門閂閃閆閈閉開閌閎閏閑閒間閔閘閡閣閤閥閨閩閫閬閭閱閲閶閹閻閼閽閾閿闃闆闇闈闊闋闌闍闐闒闓闔闕闖關闞闠闡闢闤闥陘陝陞陣陰陳陸陽隉隊階隕際隨險隯隱隴隸隻雋雖雙雛雜雞離難雲電霑霢霧霽靂靄靆靈靉靚靜靝靦靨鞏鞝鞦鞽韁韃韆韉韋韌韍韓韙韜韝韞韻響頁頂頃項順頇須頊頌頎頏預頑頒頓頗領頜頡頤頦頭頮頰頲頴頷頸頹頻頽顆題額顎顏顒顓顔願顙顛類顢顥顧顫顬顯顰顱顳顴風颭颮颯颱颳颶颸颺颻颼飀飄飆飈飛飠飢飣飥飩飪飫飭飯飱飲飴飼飽飾飿餃餄餅餈餉養餌餎餏餑餒餓餕餖餚餛餜餞餡館餬餱餳餵餶餷餺餼餾餿饁饃饅饈饉饊饋饌饑饒饗饜饞饢馬馭馮馱馳馴馹駁駐駑駒駔駕駘駙駛駝駟駡駢駭駰駱駸駿騁騂騅騌騍騎騏騖騙騤騧騫騭騮騰騶騷騸騾驀驁驂驃驄驅驊驌驍驏驕驗驚驛驟驢驤驥驦驪驫骯髏髒體髕髖髮鬆鬍鬚鬢鬥鬧鬨鬩鬮鬱鬹魎魘魚魛魢魨魯魴魷魺鮁鮃鮊鮋鮍鮎鮐鮑鮒鮓鮚鮜鮝鮞鮣鮦鮪鮫鮭鮮鮳鮶鮺鯀鯁鯇鯉鯊鯒鯔鯕鯖鯗鯛鯝鯡鯢鯤鯧鯨鯪鯫鯰鯴鯷鯽鯿鰁鰂鰃鰆鰈鰉鰌鰍鰏鰐鰒鰓鰛鰜鰟鰠鰣鰥鰧鰨鰩鰭鰮鰱鰲鰳鰵鰷鰹鰺鰻鰼鰾鱂鱅鱈鱉鱒鱔鱖鱗鱘鱝鱟鱠鱣鱤鱧鱨鱭鱯鱷鱸鱺鳥鳧鳩鳬鳲鳳鳴鳶鳾鴆鴇鴉鴒鴕鴛鴝鴞鴟鴣鴦鴨鴯鴰鴴鴷鴻鴿鵁鵂鵃鵐鵑鵒鵓鵜鵝鵠鵡鵪鵬鵮鵯鵰鵲鵷鵾鶄鶇鶉鶊鶓鶖鶘鶚鶡鶥鶩鶪鶬鶯鶲鶴鶹鶺鶻鶼鶿鷀鷁鷂鷄鷉鷊鷓鷖鷗鷙鷚鷥鷦鷫鷯鷲鷳鷴鷸鷹鷺鷽鸂鸇鸊鸌鸏鸕鸘鸚鸛鸝鸞鹵鹹鹺鹼鹽麗麥麩麪麫麯麴麵麼麽黃黌點黨黲黴黶黷黽黿鼂鼉鼕鼴齊齋齎齏齒齔齕齗齙齜齟齠齡齣齦齧齪齬齲齶齷龍龎龐龑龔龕龜鿁鿓豫藉著餧衞菓餘";
+const _T2S_S = "㑔㑇㐹刾㘎㚯㛣㟆㤘㨫㧐擜䀥鿎䌶䌺䌻䌿䌾䍠䎬䙌䜧䞍䦂鿏䥾䦶䦷䯅鲃䲣䲝鳚鳤鹮丢并干乱亘亚伫布占并来仑侣局俣系伣侠伡私伥俩俫仓个们幸伦㑈伟㐽侧侦伪㐷杰伧伞备家佣偬传伛债伤倾偻仅佥侨仆伪侥偾雇价仪俊侬亿侩俭傤傧俦侪尽偿优储俪㑩傩傥俨凶兑儿兖内两册胄幂净冻凛凯别删刭则克刹刬刚剥剐剀创铲划剧刘刽刿剑㓥剂㔉劲动务勋胜劳势勚劢勋励劝匀匦汇匮区协恤却即厍厕历厌厉厣参叁丛咤吴呐吕呙员呗念问启哑启唡㖞唤丧吃乔单哟呛啬唝吗呜唢哔叹喽啯呕啧尝唛哗唠啸叽哓呒啴恶嘘㖊咝哒哝哕嗳哙喷吨当咛吓哜尝噜啮咽呖咙向亸喾严嘤啭嗫嚣冁呓啰苏嘱囱囵国围园圆图团坝垭采执坚垩垴埚尧报场块茔垲埘涂冢坞埙尘堑垫坠堕坛坟垯墙垦坛垱埙压垒圹垆坛坏垄垅坜坝塆壮壶壸寿够梦伙夹奂奥奁夺奖奋姹妆姗奸娱娄妇娅娲妫㛀媪妈袅妪妩娴娴婳妫媭娆婵娇嫱嫒嬷嫔婴婶娘㛤娈孙学孪宫采寝实宁审写宽宠宝将专寻对导尴届尸屃屉屡层屦属冈峰岘岛峡崃昆岗仑峥岽岚岁㟥嵝崭岖嵚崂峤峣峄峃崄嵘岭屿岳岿峦巅岩巯卺帅师帐带帧帏㡎帼帻帜币帮帱干几库厕厢厩厦庼荫厨厮庙厂庑废广廪庐厅弑吊弪张强别弹弥弯录汇彟彦雕彨佛后径从徕复征彻恒耻悦悮怅闷凄恶恼恽恻爱惬悫怆恺忾栗态愠惨惭恸惯悫怄怂虑悭庆㥪戚欲忧惫怜凭愦慭惮愤悯怃宪忆恳应怿懔蒙怼懑㤽恹惩懒怀悬忏惧慑恋戆戋戗戬战戯戏户抛捝挲挟舍扪挨卷扫抡㧏挜挣挂采拣扬换挥搄损摇捣揾抢掴掼搂挚抠抟折掺捞挦撑挠㧑挢掸拨抚扑揿挞挝捡拥掳择击挡㧟担据挤捣拟摈拧搁掷扩撷摆擞撸㧰扰摅撵拢拦撄搀撺携摄攒挛摊搅揽教敚败叙敌数敛毙敩斓斩断于旗既升时晋昼晕晖旸畅暂晔历昙晓向暧旷昽晒书会胧术东拐栅拐查杆栀枧条枭棁弃棋枨枣栋㭎栈栖梾桠㭏杨枫桢业极矩干杩荣榅桤构枪杠梿椠椁椮桨椢椝桩乐枞梁楼标枢㭤样榝㭴桪朴树桦椫桡桥机椭横檩柽档桧槚检樯梼台槟柠槛柜橹榈栉椟橼栎橱槠栌枥橥榇蘖栊榉樱栏榉权椤栾榄棂钦叹欧欤欢岁历归殁残殒殇㱮殚僵殓殡㱩歼杀壳壳毁殴毵牦毡氇气氢氩氲泛泛污决没冲况溯泄汹浃泾涚凉凄泪渌净凌沦渊涞浅涣减沨涡测浑凑浈涌汤沩准沟温浉涢湿沧灭涤荥汇沪滞渗卤浒浐滚满渔溇沤汉涟渍涨溆渐浆颍泼洁沩㴋潜润浔溃滗涠涩浇涝沄涧渑泽滪泶浍淀㳠浊浓㳡湿泞溁蒙浕济涛㳔滥潍滨溅泺滤澛滢渎㲿泻沈浏濒泸沥潇潆潴泷濑弥潋澜沣滠洒漓滩灏㳕湾滦滟滟灾为乌烃无炼炜烟茕焕烦炀㶽煴荧炝热颎炽烨灯炖烧烫焖营灿毁烛烩㶶熏烬焘烁炉烂争为爷尔床墙牍牵荦牦犊牺状狭狈狰犹狲犸呆狱狮奖独狯猃狝狞㺍获猎犷兽獭献猕猡现雕珐珲玮玚琐瑶莹玛玱琏琎玑瑷珰㻅环玙瑸玺璇琼珑璎瓒瓯瓮产产苏宁亩毕画异画当畴叠痉酸疴痖疯疡痪瘗疮疟瘆疭瘘瘘疗痨痫瘅愈疠瘪痴痒疖症疬癞癣瘿瘾痈瘫癫发皂皑疱皲皱杯盗盏尽监盘卢荡真眦众困睁睐眍䁖瞒瞆睑蒙眬瞩矫朱硁硖砗砚埼硕砀砜确码䂵硙砖硵碜碛矶硗䃅硚硷础碍矿砺砾矾砻秘禄祸祯祎祃御禅礼祢祷秃籼税秆䅉棱禀种称谷䅟稣积颖秾穑秽稳获穞窝洼穷窑窎窭窥窜窍窦灶窃竖竞笔笋笕䇲个笺筝节范筑箧筼筿笃筛筚箦篓蓑箪简篑箫筜签帘篮筹䉤箓篯箨籁笼签笾簖篱箩吁粤粽糁粪粮团粝籴粜纟纠纪纣约红纡纥纨纫纹纳纽纾纯纰纼纱纮纸级纷纭纴纺䌷扎细绂绁绅纻绍绀绋绐绌终弦组䌹绊绗结绝绦绔绞络绚给绒绖统丝绛绝绢绑绡绠绨绣绤绥䌼捆经综缍绿绸绻线绶维绹绾纲网绷缀彩纶绺绮绽绰绫绵绲缁紧绯绿绪绬绱缃缄缂线缉缎缔缗缘缌编缓缅纬缑缈练缏缇致缊萦缙缢缒绉缣缊缞缚缜缟缛县绦缝缡缩纵缧䌸纤缦絷缕缥总绩绷缫缪缯织缮缭绕绣缋绳绘系茧缰缳缲缴䍁绎继缤缱䍀颣缬纩续累缠缨才纤缵缆钵䓨坛罂坛罚骂罢罗罴羁芈群羟羡义膻习玩翚翘翙耧耢圣闻联聪声耸聩聂职聍听聋肃胁脉胫唇修脱胀肾胨脶脑肿脚肠腽腘肤䏝胶腻胆脍脓脸脐膑腊胪脏脔臜卧临台与兴举旧馆舱舣舰舻艰艳刍苎兹荆庄茎荚苋华庵烟苌莱万荝莴叶荭荮苇药荤搜莼莳蒀莅苍荪席盖莲苁莼荜卜参蒌蒋葱茑荫荨蒇荞荬芸莸荛蒉荡芜萧蓣蕰荟蓟芗姜蔷荙莶荐萨䓕苧䓓苔荠蓝荩艺药薮䓖蕴苈蔼蔺萚蕲芦苏蕴苹藓蔹茏兰蓠萝蔂处虚虏号亏虬蛱蜕蚬蚀猬虾虱蜗蛳蚂萤䗖蝼螀蛰蝈螨虮蝉蛲虫蛏蚁蚃蝇虿蝎蛴蝾蚝蜡蛎蟏蛊蚕蛮众蔑术同胡卫冲衮袅里补装里制复裈袆裤裢褛亵裥裥袯袄裣裆褴袜摆衬袭襕核见觃规觅视觇觋觍觎亲觊觏觐觑觉览觌观觞觯触讠订讣计讯讧讨讦讱训讪讫托记讹讶讼䜣诀讷讻访设许诉诃诊注证诂诋讵诈诒诏评诐诇诎诅词咏诩询诣试诗诧诟诡诠诘话该详诜诙诖诔诛诓夸志认诳诶诞诱诮语诚诫诬误诰诵诲说说谁课谇诽谊訚调谄谆谈诿请诤诹诼谅论谂谀谍谞谝谥诨谔谛谐谏谕咨讳谙谌讽诸谚谖诺谋谒谓誊诌谎谜谧谑谡谤谦谥讲谢谣谣谟谪谬谫讴谨谩哗证谲讥谮识谯谭谱噪谵毁译议谴护诪誉谫读谉变詟䜩雠谗让谰谶赞谠谳岂竖丰艳猪豮猫䝙贝贞贠负财贡贫货贩贪贯责贮贳赀贰贵贬买贷贶费贴贻贸贺贲赂赁贿赅资贾贼赈赊宾赇赒赉赐赏赔赓贤卖贱赋赕质赍账赌䞐赖赗赚赙购赛赜贽赘赟赠赞赝赡赢赆赃赑赎赝赣赃赪赶赵趋趱迹践逾踊跄跸迹跖蹒踪跷跶趸踌跻跃䟢踯跞踬蹰跹蹑蹿躜躏躯车轧轨军轪轩轫轭软轷轸轱轴轵轺轲轶轼较辂辁辀载轾辄挽辅轻辆辎辉辋辍辊辇辈轮辌辑辏输辐辒辗舆辒毂辖辕辘转辙轿辚轰辔轹轳办辞辫辩农回迳这连周进游运过达违遥逊递远溯适迟迁选遗辽迈还迩边逻逦郏邮郓乡邹邬郧邓郑邻郸邺郐邝酂郦腌酝丑酝蒏糖医酱酦酿衅酾酽释厘钅钆钇钌钊钉钋针钓钐扣钏钒钗钍钕钎䥺钯钫钘钭钥钚钠钝钩钤钣钑钞钮钧钟钙钬钛钪铌铈钶铃钴钹铍钰钸铀钿钾巨钻铊铉铇铋铂钷钳铆铅钺钵钩钲钼钽锫铏铰铒铬铪银铳铜铚铣铨铢铭铫铦衔铑铷铱铟铵铥铕铯铐铞锐销锈锑锉铝锒锌钡铤铗锋铻锊锓铘锄锃锔锇铓铺锐铖锆锂铽锍锯钢锞录锖锫锩铔锥锕锟锤锱铮锛锬锭锜钱锦锚锠锡锢错录锰表铼镎锝锨锪钫钔锴锳炼锅镀锷铡钖锻锽锸锲锘锹锾键锶锗针钟镁锿镅镑镰镕锁镉锤镈镃钨蓥镏铠铩锼镐镇镇镒镋镍镓鿔镌镎镞旋链镆镙镠镝铿锵镗镘镛铲镜镖镂錾镚铧镤镪䥽锈铙铴镣铹镦镡钟镫镢镨䦅锎锏镄镌镰䦃镯镭铁镮铎铛镱铸镬镔鉴鉴镲锧镴铄镳镥镧钥镵镶镊镩锣钻銮凿镢镋长门闩闪闫闬闭开闶闳闰闲闲间闵闸阂阁合阀闺闽阃阆闾阅阅阊阉阎阏阍阈阌阒板暗闱阔阕阑阇阗阘闿阖阙闯关阚阓阐辟阛闼陉陕升阵阴陈陆阳陧队阶陨际随险陦隐陇隶只隽虽双雏杂鸡离难云电沾霡雾霁雳霭叇灵叆靓静靔腼靥巩绱秋鞒缰鞑千鞯韦韧韨韩韪韬鞲韫韵响页顶顷项顺顸须顼颂颀颃预顽颁顿颇领颌颉颐颏头颒颊颋颕颔颈颓频颓颗题额颚颜颙颛颜愿颡颠类颟颢顾颤颥显颦颅颞颧风飐飑飒台刮飓飔飏飖飕飗飘飙飚飞饣饥饤饦饨饪饫饬饭飧饮饴饲饱饰饳饺饸饼糍饷养饵饹饻饽馁饿馂饾肴馄馃饯馅馆糊糇饧喂馉馇馎饩馏馊馌馍馒馐馑馓馈馔饥饶飨餍馋馕马驭冯驮驰驯驲驳驻驽驹驵驾骀驸驶驼驷骂骈骇骃骆骎骏骋骍骓骔骒骑骐骛骗骙䯄骞骘骝腾驺骚骟骡蓦骜骖骠骢驱骅骕骁骣骄验惊驿骤驴骧骥骦骊骉肮髅脏体髌髋发松胡须鬓斗闹哄阋阄郁鬶魉魇鱼鱽鱾鲀鲁鲂鱿鲄鲅鲆鲌鲉鲏鲇鲐鲍鲋鲊鲒鲘鲞鲕䲟鲖鲔鲛鲑鲜鲓鲪鲝鲧鲠鲩鲤鲨鲬鲻鲯鲭鲞鲷鲴鲱鲵鲲鲳鲸鲮鲰鲶鲺鳀鲫鳊鳈鲗鳂䲠鲽鳇䲡鳅鲾鳄鳆鳃鳁鳒鳑鳋鲥鳏䲢鳎鳐鳍鳁鲢鳌鳓鳘鲦鲣鲹鳗鳛鳔鳉鳙鳕鳖鳟鳝鳜鳞鲟鲼鲎鲙鳣鳡鳢鲿鲚鳠鳄鲈鲡鸟凫鸠凫鸤凤鸣鸢䴓鸩鸨鸦鸰鸵鸳鸲鸮鸱鸪鸯鸭鸸鸹鸻䴕鸿鸽䴔鸺鸼鹀鹃鹆鹁鹈鹅鹄鹉鹌鹏鹐鹎雕鹊鹓鹍䴖鸫鹑鹒鹋鹙鹕鹗鹖鹛鹜䴗鸧莺鹟鹤鹠鹡鹘鹣鹚鹚鹢鹞鸡䴘鹝鹧鹥鸥鸷鹨鸶鹪鹔鹩鹫鹇鹇鹬鹰鹭鸴㶉鹯䴙鹱鹲鸬鹴鹦鹳鹂鸾卤咸鹾碱盐丽麦麸面面曲曲面么么黄黉点党黪霉黡黩黾鼋鼌鼍冬鼹齐斋赍齑齿龀龁龂龅龇龃龆龄出龈啮龊龉龋腭龌龙厐庞䶮龚龛龟䜤鿒预借着喂卫果余";
+let _T2S_MAP = null;
+function _getT2SMap() {
+  if (_T2S_MAP) return _T2S_MAP;
+  _T2S_MAP = new Map();
+  const n = Math.min(_T2S_T.length, _T2S_S.length);
+  for (let i = 0; i < n; i++) _T2S_MAP.set(_T2S_T[i], _T2S_S[i]);
+  return _T2S_MAP;
+}
+const _T2S_KEEP_ZHU = /(著作|著名|顯著|显著|原著|名著|著者|著述|編著|编著|土著|昭著|卓著)/g;
+const _T2S_KEEP_JIE = /(慰藉|狼藉)/g;
+function toSimp(str, keepLen = false) {
+  const s = String(str || '');
+  if (!s) return '';
+  const mp = _getT2SMap();
+  let src = s
+    .replace(_T2S_KEEP_ZHU, m => m.replace(/著/g, '\uE001'))
+    .replace(_T2S_KEEP_JIE, m => m.replace(/藉/g, '\uE002'));
+  if (!keepLen) {
+    src = src.replace(/甚麼/g, '什么').replace(/豫備/g, '预备').replace(/豫言/g, '预言')
+      .replace(/豫表/g, '预表').replace(/豫定/g, '预定').replace(/豫嘗/g, '预尝');
+  }
+  let out = '';
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    if (ch === '\uE001') out += '著';
+    else if (ch === '\uE002') out += '藉';
+    else out += mp.get(ch) || ch;
+  }
+  return out;
+}
+function fmtScript(str, keepLen = false) {
+  const s = String(str || '');
+  if (!s) return '';
+  return (STATE.scriptMode === 'simp') ? toSimp(s, keepLen) : s;
+}
+function _dedupeTitle(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const parts = s.split(/[\s　]+/).filter(Boolean);
+  if (parts.length >= 2 && parts.length % 2 === 0) {
+    const half = parts.length / 2;
+    let eq = true;
+    for (let i = 0; i < half; i++) { if (parts[i] !== parts[half + i]) { eq = false; break; } }
+    if (eq) return parts.slice(0, half).join(' ');
+  }
+  return s;
+}
+function _outlineLevelClass(raw) {
+  const t = String(raw || '').trim();
+  if (/^[壹貳贰參参叁肆伍陸陆柒捌玖拾]/.test(t)) return 'ol-1';
+  if (/^[一二三四五六七八九十]+[\s　、.]/.test(t)) return 'ol-2';
+  if (/^(?:[a-zａ-ｚ]|[㈠-㈩])[\s　、.)）]/.test(t)) return 'ol-4';
+  return 'ol-3';
+}
+function _applySimpToTree(root, isSimp) {
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  let node;
+  while ((node = walker.nextNode())) {
+    const p = node.parentElement;
+    if (!p) continue;
+    const tag = p.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') continue;
+    if (p.closest && (p.closest('#v10Viewport') || p.closest('#usScriptGroup'))) continue;
+    const cur = node.nodeValue || '';
+    if (!cur.trim()) continue;
+    if (isSimp) {
+      if (node._origTw === undefined) node._origTw = cur;
+      const cv = toSimp(node._origTw);
+      if (cv !== cur) node.nodeValue = cv;
+    } else if (node._origTw !== undefined) {
+      if (node._origTw !== cur) node.nodeValue = node._origTw;
+    }
+  }
+}
+function applyUiScriptMode() {
+  const isSimp = STATE.scriptMode === 'simp';
+  const roots = [
+    document.querySelector('#v10Overlay > .v10-header'),
+    document.getElementById('v10ResumeBar'),
+    document.getElementById('navBackBar'),
+    document.querySelector('#v10Overlay > .v10-footer'),
+    document.getElementById('v10FabGroup'),
+    document.getElementById('v10Drawer'),
+    document.getElementById('unifiedSettingsSheet'),
+    document.getElementById('verseSheet'),
+    document.getElementById('canduSheet'),
+    document.getElementById('enLinksSheet'),
+    document.getElementById('androidUpdateSheet'),
+    document.getElementById('mobileOfflineModal'),
+    document.getElementById('v10HlBar'),
+    document.getElementById('hlQuickBar'),
+    document.getElementById('hlPopover')
+  ];
+  roots.forEach(r => _applySimpToTree(r, isSimp));
+}
+
 function pickText(obj, modeOverride) {
   const mode = modeOverride || STATE.scriptMode;
   if (!obj) return '';
-  if (typeof obj === 'string') return obj;
-  if (mode === 'simp') return obj.simp || obj.simplified || obj.twgbr || obj.std || obj.standard || '';
-  if (mode === 'standard' || mode === 'std') return obj.standard || obj.std || obj.twgbr || obj.simp || obj.simplified || '';
-  return obj.twgbr || obj.std || obj.standard || obj.simp || obj.simplified || '';
+  if (typeof obj === 'string') return mode === 'simp' ? toSimp(obj) : obj;
+  if (mode === 'simp') {
+    const s = obj.simp || obj.simplified;
+    if (s) return toSimp(s);
+    const fb = obj.twgbr || obj.std || obj.standard || obj.text || '';
+    return fb ? toSimp(fb) : '';
+  }
+  if (mode === 'standard' || mode === 'std') return obj.standard || obj.std || obj.twgbr || obj.text || obj.simp || obj.simplified || '';
+  return obj.twgbr || obj.std || obj.standard || obj.text || obj.simp || obj.simplified || '';
 }
 
 function getField(obj, base) {
   if (!obj) return '';
   const m = STATE.scriptMode;
-  if (m === 'simp') return obj[base + '_simp'] || obj[base + '_simplified'] || obj[base] || '';
+  if (m === 'simp') {
+    const s = obj[base + '_simp'] || obj[base + '_simplified'];
+    if (s) return toSimp(s);
+    const fb = obj[base] || obj[base + '_std'] || '';
+    return fb ? toSimp(fb) : '';
+  }
   if (m === 'standard' || m === 'std') return obj[base + '_std'] || obj[base] || obj[base + '_simp'] || '';
   return obj[base] || obj[base + '_std'] || obj[base + '_simp'] || '';
 }
@@ -3250,7 +3400,7 @@ function encodeReadParam(raw) {
 
 function showToast(msg) {
   const el = document.getElementById('toastEl');
-  el.textContent = msg;
+  el.textContent = fmtScript(msg);
   el.classList.add('show');
   clearTimeout(el._t);
   el._t = setTimeout(() => el.classList.remove('show'), 2400);
@@ -3291,14 +3441,14 @@ function _shortBookTitle(raw) {
 
 function _resolveDocTitles(data) {
   const isToc = !!(data && data.kind === 'toc');
-  const bookTitle = getField(data, 'book_title') || pickText(data && data.book_title) || '';
-  const rawTitle = getField(data, 'title') || pickText(data && data.title) || '';
+  const bookTitle = _dedupeTitle(getField(data, 'book_title') || pickText(data && data.book_title) || '');
+  const rawTitle = _dedupeTitle(getField(data, 'title') || pickText(data && data.title) || '');
   const cleanRaw = rawTitle && !/^(?:[a-z0-9_-]+\/)+[a-z0-9_.-]+\.html?$/i.test(rawTitle.trim()) ? rawTitle.trim() : '';
-  const title = cleanRaw || bookTitle || (isToc ? '書目總覽' : '內文');
+  const title = cleanRaw || bookTitle || fmtScript(isToc ? '書目總覽' : '內文');
   const cleanKey = normalizeItemUrl((data && data.url) || STATE.currentItemKey || '');
   let topTitle = title;
   if (isToc) {
-    topTitle = bookTitle ? (cleanRaw && cleanRaw !== bookTitle ? `${bookTitle}・${cleanRaw}` : `${bookTitle}・目錄`) : title;
+    topTitle = bookTitle ? (cleanRaw && cleanRaw !== bookTitle ? `${bookTitle}・${cleanRaw}` : `${bookTitle}・${fmtScript('目錄')}`) : title;
   } else if (bookTitle && !cleanKey.startsWith('sg/')) {
     topTitle = (title && title !== bookTitle) ? `${bookTitle}・${title}` : bookTitle;
   }
@@ -3923,12 +4073,13 @@ function showResumeBar(p = null) {
   const pct = Math.round(p.scroll_percent || 0);
   const titleEl = document.getElementById('v10ResumeBarTitle');
   const subEl = document.getElementById('v10ResumeBarSub');
-  const shortBk = _shortBookTitle(p.book_title);
+  const shortBk = _dedupeTitle(_shortBookTitle(p.book_title));
   const bk = shortBk ? `《${shortBk}》` : '';
-  const ch = p.chapter_title || p.item_key;
+  const rawCh = _dedupeTitle(p.chapter_title || p.item_key);
+  const ch = (shortBk && rawCh && (rawCh === shortBk || rawCh.replace(/\s+/g, '') === shortBk.replace(/\s+/g, ''))) ? '' : rawCh;
   const pgInfo = (p.page_total && p.page_total > 1) ? `・第 ${(p.page_index || 0) + 1}/${p.page_total} 頁` : '';
-  if (titleEl) titleEl.textContent = `📖 上次停在：${bk}${ch}（${pct}%${pgInfo}）`;
-  if (subEl) subEl.textContent = p.paragraph_preview ? `「${p.paragraph_preview}」` : (p.paragraph_index ? `第 ${p.paragraph_index + 1} 段` : '點右側「繼續 →」回到上次位置');
+  if (titleEl) titleEl.textContent = fmtScript(`📖 上次停在：${bk}${ch}（${pct}%${pgInfo}）`);
+  if (subEl) subEl.textContent = fmtScript(p.paragraph_preview ? `「${p.paragraph_preview}」` : (p.paragraph_index ? `第 ${p.paragraph_index + 1} 段` : '點右側「繼續 →」回到上次位置'));
   bar.dataset.key = p.item_key;
   bar.classList.add('open');
   if (typeof V10 !== 'undefined' && V10.isOpen && V10.isPagedMode()) {
@@ -3973,23 +4124,35 @@ function _syncScriptUI(mode) {
   const b3 = document.getElementById('btnScriptSimp'); if (b3) b3.classList.toggle('active', mode === 'simp');
   document.querySelectorAll('#usScriptGroup button').forEach(b => b.classList.toggle('active', b.dataset.script === mode));
   const ds = document.getElementById('v10DrawerScriptBtn');
-  if (ds) ds.textContent = mode === 'simp' ? '簡體' : ((mode === 'standard' || mode === 'std') ? '標準繁' : '書房繁');
+  if (ds) ds.textContent = mode === 'simp' ? '简体' : ((mode === 'standard' || mode === 'std') ? '標準繁' : '書房繁');
+  applyUiScriptMode();
 }
 
 function setScriptMode(mode) {
   STATE.scriptMode = mode;
   localStorage.setItem('ministry_script_mode', mode);
-  _syncScriptUI(mode);
   if (typeof V10 !== 'undefined' && V10.isOpen) {
-    if (V10.mode === 'article' && STATE.currentArticle) V10.renderArticleContent(STATE.currentArticle);
-    else V10.renderPage();
+    const vp = document.getElementById('v10Viewport');
+    const keepScroll = (!V10.isPagedMode() && vp) ? vp.scrollTop : 0;
+    const keepPct = (V10.isPagedMode() && V10.pagedTotal > 1) ? Math.round((V10.pagedIdx / (V10.pagedTotal - 1)) * 100) : 0;
+    if (V10.mode === 'article' && STATE.currentArticle) {
+      V10.renderArticleContent(STATE.currentArticle, V10.isPagedMode() ? { restoreScrollPercent: keepPct } : { restoreScrollTop: keepScroll });
+    } else {
+      if (V10.isPagedMode()) V10._pendingPagedPct = keepPct;
+      V10.renderPage();
+      if (!V10.isPagedMode() && vp && keepScroll > 0) requestAnimationFrame(() => { vp.scrollTop = keepScroll; });
+    }
     if (document.getElementById('v10Drawer').classList.contains('open')) V10.renderDrawer(V10.drawerTab);
   } else if (STATE.inReader && STATE.currentArticle) {
     renderReader(STATE.currentArticle);
   } else {
     renderActiveTab();
   }
-  showToast(mode === 'simp' ? '已切換為簡體' : (mode === 'standard' ? '已切換為標準繁體' : '已切換為書房正體'));
+  if (typeof StudyWorkbench !== 'undefined' && StudyWorkbench.isOpen) {
+    StudyWorkbench.render();
+  }
+  _syncScriptUI(mode);
+  showToast(mode === 'simp' ? '已切换为简体中文' : (mode === 'standard' ? '已切換為標準繁體' : '已切換為書房正體'));
 }
 
 function setFontFamily(ff) {
@@ -6409,9 +6572,6 @@ document.addEventListener('fullscreenchange', () => {
       const btn = document.getElementById('btnReaderFullscreen');
       if (btn) btn.classList.remove('active');
     }
-    if (document.body.classList.contains('gpb-immersive') && window.innerWidth >= 900) {
-      V10.toggleImmersive(false);
-    }
   }
 });
 
@@ -6452,13 +6612,13 @@ function renderBlockHtml(b, idx, articleHighlights) {
     const vr = b.vr || [];
     return `
       <details class="reader-toggle" style="margin:8px 0 12px;">
-        <summary>📖 引經（${vList.length} 節）</summary>
+        <summary>📖 ${fmtScript('引經')}（${vList.length} ${fmtScript('節')}）</summary>
         <div class="verse-toggle-box">
           ${vList.map((v, li) => {
             const rf = vr.find(x => x[0] === li);
-            if (!rf) return `<div>${fmtVerseFootnotes(v)}</div>`;
-            const lbl = v.slice(rf[1], rf[2]);
-            return `<div>${escHtml(v.slice(0, rf[1]))}<button type="button" class="verse-pill" onclick="openVerseSheet('${rf[3]}','${escHtml(lbl)}',event)">${escHtml(lbl)}</button>${fmtVerseFootnotes(v.slice(rf[2]))}</div>`;
+            if (!rf) return `<div>${fmtVerseFootnotes(fmtScript(v))}</div>`;
+            const lbl = fmtScript(v.slice(rf[1], rf[2]));
+            return `<div>${escHtml(fmtScript(v.slice(0, rf[1])))}<button type="button" class="verse-pill" onclick="openVerseSheet('${rf[3]}','${escHtml(lbl)}',event)">${escHtml(lbl)}</button>${fmtVerseFootnotes(fmtScript(v.slice(rf[2])))}</div>`;
           }).join('')}
         </div>
       </details>
@@ -6466,26 +6626,31 @@ function renderBlockHtml(b, idx, articleHighlights) {
   }
 
   const isHymnDoc = (STATE.currentItemKey || '').startsWith('sg/') || (STATE.currentItemKey || '').startsWith('7cth/hymn/');
+  let rawText = pickText(b);
+  const origTw = b.twgbr || b.std || b.text || '';
+  if (STATE.scriptMode === 'simp' && origTw && rawText.length !== origTw.length && ((Array.isArray(b.r) && b.r.length) || (Array.isArray(b._xr) && b._xr.length))) {
+    rawText = toSimp(origTw, true);
+  }
   const typeClass =
     b.stanza ? 'block-stanza'
     : b.chorus ? 'block-hymn block-chorus'
     : btype === 'heading' ? 'block-heading'
       : btype === 'subheading' ? 'block-subheading'
-        : btype === 'outline' ? 'block-outline'
+        : btype === 'outline' ? ('block-outline ' + _outlineLevelClass(rawText))
           : btype === 'scripture' ? 'block-scripture'
             : btype === 'note' ? 'block-note'
               : (btype === 'hymn' || isHymnDoc) ? 'block-hymn' : 'block-p';
 
-  const rawText = pickText(b);
   const paraHls = articleHighlights.filter(h => h.paragraph_index === idx);
   if (!paraHls.length && typeof CanduRef !== 'undefined' && /^[\s　]*(?:參讀|参读)\s*[：:]/.test(rawText || '')) {
     const cdHtml = CanduRef.renderCardHtml(rawText);
     if (cdHtml) return `<div class="reader-block block-note" data-pidx="${idx}">${cdHtml}</div>`;
   }
-  // Use b.r verse-ref offsets only when displaying twgbr/standard (same char offsets as backend annotation)
-  const useRefs = (STATE.scriptMode !== 'simp') && Array.isArray(b.r) && b.r.length > 0 && rawText;
+  // Keep clickable Bible refs working in ALL script modes whenever char offsets align
+  const offsetsOk = !origTw || rawText.length === origTw.length;
+  const useRefs = offsetsOk && Array.isArray(b.r) && b.r.length > 0 && rawText;
   const refs = useRefs ? b.r.filter(r => r[1] > r[0] && r[0] >= 0 && r[1] <= rawText.length).map(r => [r[0], r[1], 'v', r[2]]) : [];
-  const xrefs = (STATE.scriptMode !== 'simp' && Array.isArray(b._xr) && rawText)
+  const xrefs = (offsetsOk && Array.isArray(b._xr) && rawText)
     ? b._xr.filter(r => r[1] > r[0] && r[0] >= 0 && r[1] <= rawText.length)
     : [];
   const allRefs = refs.concat(xrefs);
@@ -6799,7 +6964,10 @@ function showHlQuickBar(info) {
 
 function closeHlQuickBar(clearSel) {
   const qb = document.getElementById('hlQuickBar');
-  if (qb) qb.classList.remove('open');
+  if (qb && qb.classList.contains('open')) {
+    window._LAST_HL_INTERACT_MS = Date.now();
+    qb.classList.remove('open');
+  }
   if (clearSel) {
     STATE.pendingSelection = null;
     try { window.getSelection().removeAllRanges(); } catch (e) {}
@@ -6808,6 +6976,7 @@ function closeHlQuickBar(clearSel) {
 
 async function quickSaveHighlight(color) {
   _lastQuickBarTouchMs = Date.now();
+  window._LAST_HL_INTERACT_MS = Date.now();
   const info = STATE.pendingSelection;
   const ctx = getActiveReaderContext();
   const targetKey = (info && info.item_key) || (ctx && ctx.itemKey);
@@ -6818,6 +6987,7 @@ async function quickSaveHighlight(color) {
 
 function openPopoverFromQuickBar() {
   _lastQuickBarTouchMs = Date.now();
+  window._LAST_HL_INTERACT_MS = Date.now();
   const info = STATE.pendingSelection;
   const ctx = getActiveReaderContext();
   if (!info || !info.segments || !info.segments.length) return;
@@ -6843,6 +7013,7 @@ function openPopoverFromQuickBar() {
 // ---------------- Highlight Popover & Save ----------------
 function openParagraphHighlightPopover(pidx, ev) {
   if (ev) ev.stopPropagation();
+  window._LAST_HL_INTERACT_MS = Date.now();
   closeHlQuickBar(false);
   const ctx = getActiveReaderContext();
   const art = (ctx && ctx.article) || STATE.currentArticle;
@@ -6871,6 +7042,7 @@ function editExistingHighlight(hlId, ev) {
     return;
   }
   if (ev) ev.stopPropagation();
+  window._LAST_HL_INTERACT_MS = Date.now();
   closeHlQuickBar(false);
   const h = STATE.highlights.find(x => x.id === hlId);
   if (!h) return;
@@ -6878,9 +7050,10 @@ function editExistingHighlight(hlId, ev) {
 }
 
 function openHlPopoverWithData(data, clientX, clientY) {
+  window._LAST_HL_INTERACT_MS = Date.now();
   STATE.pendingHighlight = data;
   const pop = document.getElementById('hlPopover');
-  document.getElementById('hlPopoverTitle').textContent = data.isEdit ? '✏️ 編輯劃線與筆記' : '🖍️ 新增螢光筆劃線與筆記';
+  document.getElementById('hlPopoverTitle').textContent = fmtScript(data.isEdit ? '✏️ 編輯劃線與筆記' : '🖍️ 新增螢光筆劃線與筆記');
   document.getElementById('hlQuotePreview').textContent = data.quote;
   document.getElementById('hlNoteInput').value = data.note || '';
   document.getElementById('hlDeleteBtn').style.display = data.isEdit ? 'inline-block' : 'none';
@@ -6894,6 +7067,7 @@ function openHlPopoverWithData(data, clientX, clientY) {
 }
 
 function closeHlPopover() {
+  window._LAST_HL_INTERACT_MS = Date.now();
   document.getElementById('hlPopover').classList.remove('open');
   STATE.pendingHighlight = null;
 }
@@ -7530,11 +7704,28 @@ function registerOfflineServiceWorker() {
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (hadController && !reloadedForSw) {
         reloadedForSw = true;
+        try {
+          if (typeof saveCurrentReadingProgressNow === 'function' && STATE.inReader) saveCurrentReadingProgressNow();
+          else if (typeof V10 !== 'undefined' && V10.isOpen) V10._save(true);
+          sessionStorage.setItem('ministry_just_auto_updated', '最新版');
+        } catch (_) {}
         window.location.reload();
       }
     });
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
-      try { reg.update(); } catch (_) {}
+      let lastCheck = Date.now();
+      const checkUpdate = (force = false) => {
+        if (!navigator.onLine) return;
+        if (!force && Date.now() - lastCheck < 60000) return;
+        lastCheck = Date.now();
+        try { reg.update(); } catch (_) {}
+      };
+      checkUpdate(true);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkUpdate(false);
+      });
+      window.addEventListener('pageshow', (e) => { if (e && e.persisted) checkUpdate(true); });
+      window.addEventListener('online', () => checkUpdate(true));
     }).catch(() => {});
   }
 }
@@ -8316,6 +8507,22 @@ const AndroidUpdater = {
       return;
     }
     if (type === 'ota_ready') {
+      const busyUi = (document.getElementById('v10HlBar') && document.getElementById('v10HlBar').classList.contains('open'))
+        || (document.getElementById('hlQuickBar') && document.getElementById('hlQuickBar').classList.contains('open'))
+        || (document.getElementById('hlPopover') && document.getElementById('hlPopover').classList.contains('open'))
+        || (document.getElementById('unifiedSettingsSheet') && document.getElementById('unifiedSettingsSheet').classList.contains('open'));
+      if (ev.web_updated && !busyUi && window.AndroidApp && typeof window.AndroidApp.applyOtaReload === 'function') {
+        try {
+          if (typeof saveCurrentReadingProgressNow === 'function' && STATE.inReader) saveCurrentReadingProgressNow();
+          else if (typeof V10 !== 'undefined' && V10.isOpen) V10._save(true);
+          sessionStorage.setItem('ministry_just_auto_updated', ev.web_version ? ('v' + ev.web_version) : '最新版');
+        } catch (_) {}
+        showToast(`✨ 正在自動套用更新 ${ev.web_version ? ('v' + ev.web_version) : ''}…`);
+        setTimeout(() => {
+          try { window.AndroidApp.applyOtaReload(); } catch (_) { window.location.reload(); }
+        }, 420);
+        return;
+      }
       const label = ev.web_updated ? '立即套用' : '重新整理';
       this.showBanner('ota_ready', '✨ ' + msg, label);
       return;
@@ -8326,7 +8533,7 @@ const AndroidUpdater = {
       this._downloading = false;
       this._statusMsg = '';
       const vName = (this._latestApk && this._latestApk.version_name) || '';
-      this.showBanner('apk_available', `🚀 發現新版 App v${vName}（原生升級）`, '查看更新');
+      this.showBanner('apk_available', `🚀 發現新版 App v${vName}（點右側一鍵更新）`, '一鍵更新');
       return;
     }
     if (type === 'apk_progress') {
@@ -8414,9 +8621,25 @@ const NavTrail = {
     const vp = document.getElementById('v10Viewport');
     const titleEl = document.getElementById('v10TopTitle');
     const title = (titleEl && titleEl.textContent ? titleEl.textContent.trim() : '') || STATE.currentItemKey || '上一篇';
+    let anchorBidx = -1;
+    let anchorOffset = 0;
+    if (vp && !V10.isPagedMode()) {
+      const vpTop = vp.getBoundingClientRect().top;
+      const nodes = vp.querySelectorAll('#v10Content [data-bidx], #readerBody .reader-block[data-pidx]');
+      for (const n of nodes) {
+        const r = n.getBoundingClientRect();
+        if (r.bottom > vpTop + 12) {
+          anchorBidx = parseInt(n.getAttribute('data-bidx') ?? n.getAttribute('data-pidx') ?? '-1', 10);
+          anchorOffset = Math.round(r.top - vpTop);
+          break;
+        }
+      }
+    }
     const base = {
       title: title.length > 34 ? title.slice(0, 34) + '…' : title,
       scrollTop: vp ? (vp.scrollTop || 0) : 0,
+      anchorBidx,
+      anchorOffset,
       pagedIdx: V10.pagedIdx || 0,
       pagedTotal: V10.pagedTotal || 1
     };
@@ -8435,11 +8658,31 @@ const NavTrail = {
     if (!snap) return;
     const top = this.stack[this.stack.length - 1];
     if (top && top.mode === snap.mode && top.itemKey === snap.itemKey && top.confId === snap.confId && top.msgNum === snap.msgNum && top.docId === snap.docId) {
+      // Refresh saved scroll/page coordinates if jumping again from another spot in the same document!
+      this.stack[this.stack.length - 1] = snap;
       return;
     }
     this.stack.push(snap);
     if (this.stack.length > 10) this.stack.shift();
     this.renderBar();
+  },
+
+  _restoreScrollExact(snap) {
+    const vp = document.getElementById('v10Viewport');
+    if (!vp || !snap) return;
+    if (snap.anchorBidx >= 0) {
+      const sel = snap.mode === '7cth'
+        ? `#v10Content [data-bidx="${snap.anchorBidx}"]`
+        : `#readerBody .reader-block[data-pidx="${snap.anchorBidx}"]`;
+      const el = document.querySelector(sel);
+      if (el) {
+        const vpTop = vp.getBoundingClientRect().top;
+        const delta = (el.getBoundingClientRect().top - vpTop) - (snap.anchorOffset || 0);
+        if (Math.abs(delta) > 2) vp.scrollTop = Math.max(0, vp.scrollTop + delta);
+        return;
+      }
+    }
+    vp.scrollTop = Math.max(0, snap.scrollTop || 0);
   },
 
   async goBack() {
@@ -8449,22 +8692,32 @@ const NavTrail = {
     this._restoring = true;
     try {
       if (snap.mode === '7cth' && snap.confId && typeof V10 !== 'undefined') {
-        await V10.loadWeek(snap.confId, snap.msgNum || 1, snap.docId || 'outline', null, { noRestore: true });
+        if (V10.isPagedMode() && snap.pagedTotal > 1) {
+          V10._pendingPagedPct = Math.round((snap.pagedIdx / Math.max(1, snap.pagedTotal - 1)) * 100);
+        }
+        // CRITICAL: 5th arg is toLastPage (must be false, NEVER truthy!), 7th arg is skipInitialSave
+        await V10.loadWeek(snap.confId, snap.msgNum || 1, snap.docId || 'outline', null, false, -1, true);
         if (V10.isPagedMode() && snap.pagedTotal > 1) {
           const pct = Math.round((snap.pagedIdx / Math.max(1, snap.pagedTotal - 1)) * 100);
-          setTimeout(() => V10.applyPagedLayout(false, pct), 40);
+          requestAnimationFrame(() => V10.applyPagedLayout(false, pct, false));
+          setTimeout(() => V10.applyPagedLayout(false, pct, false), 180);
         } else {
           const vp = document.getElementById('v10Viewport');
-          if (vp && snap.scrollTop > 0) setTimeout(() => { vp.scrollTop = snap.scrollTop; }, 50);
+          if (vp) vp.scrollTop = Math.max(0, snap.scrollTop || 0);
+          requestAnimationFrame(() => this._restoreScrollExact(snap));
+          setTimeout(() => this._restoreScrollExact(snap), 180);
         }
       } else if (snap.itemKey) {
-        const opts = snap.pagedTotal > 1
+        const opts = (V10.isPagedMode() && snap.pagedTotal > 1)
           ? { restorePageIndex: snap.pagedIdx, restorePageTotal: snap.pagedTotal }
           : { restoreScrollTop: snap.scrollTop };
         await openReaderItem(snap.itemKey, snap.collection || '', null, opts);
+        if (!V10.isPagedMode()) {
+          setTimeout(() => this._restoreScrollExact(snap), 180);
+        }
       }
     } finally {
-      setTimeout(() => { this._restoring = false; }, 220);
+      setTimeout(() => { this._restoring = false; }, 320);
     }
   },
 
@@ -9389,17 +9642,14 @@ const StudyWorkbench = {
 
     if (this.activeTab === 'basket') {
       this._renderBasketTab(titleEl, bodyEl);
-      return;
-    }
-    if (this.activeTab === 'sources') {
+    } else if (this.activeTab === 'sources') {
       this._renderSourcesTab(titleEl, bodyEl);
-      return;
-    }
-    if (this.introState) {
+    } else if (this.introState) {
       this._renderIntroView(titleEl, bodyEl);
-      return;
+    } else {
+      this._renderVerseTab(titleEl, bodyEl);
     }
-    this._renderVerseTab(titleEl, bodyEl);
+    _applySimpToTree(document.getElementById('verseSheet'), STATE.scriptMode === 'simp');
   },
 
   _renderIntroView(titleEl, bodyEl) {
@@ -11408,7 +11658,6 @@ const V10 = {
     }
     this.pagedIdx = 0;
     this.pagedTotal = 1;
-    document.body.classList.remove('gpb-immersive');
     const sr = document.getElementById('v10ScrubRow');
     if (sr) sr.classList.remove('open');
   },
@@ -11476,18 +11725,17 @@ const V10 = {
     const immPill = document.getElementById('v10ImmersivePagePill');
     if (this.isPagedMode()) {
       const pct = this.pagedTotal > 1 ? Math.round((this.pagedIdx / (this.pagedTotal - 1)) * 100) : 100;
-      if (fl) fl.textContent = `${label}・第 ${this.pagedIdx + 1} / ${this.pagedTotal} 頁`;
-      if (fh) fh.textContent = '↔ 左右滑｜點兩側翻頁｜點中央全螢幕';
+      if (fl) fl.textContent = fmtScript(`${label}・第 ${this.pagedIdx + 1} / ${this.pagedTotal} 頁`);
+      if (fh) fh.textContent = fmtScript('↔ 左右滑｜點兩側翻頁｜點中央全螢幕');
       if (sr) sr.classList.toggle('open', this.pagedTotal > 1);
       if (sc) { sc.max = Math.max(0, this.pagedTotal - 1); sc.value = this.pagedIdx; }
       if (scCur) scCur.textContent = `${this.pagedIdx + 1}/${this.pagedTotal}`;
       if (scPct) scPct.textContent = `${pct}%`;
       if (immPill) immPill.textContent = `${this.pagedIdx + 1} / ${this.pagedTotal} ・ ${pct}%`;
     } else {
-      if (fl) fl.textContent = `${label}・可捲動閱讀`;
-      if (fh) fh.textContent = this.mode === 'article' ? '↕ 上下捲動｜↔ 左右滑換篇' : '↕ 上下捲動｜↔ 左右滑換日/篇';
+      if (fl) fl.textContent = fmtScript(`${label}・可捲動閱讀`);
+      if (fh) fh.textContent = fmtScript(this.mode === 'article' ? '↕ 上下捲動｜↔ 左右滑換篇' : '↕ 上下捲動｜↔ 左右滑換日/篇');
       if (sr) sr.classList.remove('open');
-      document.body.classList.remove('gpb-immersive');
     }
   },
 
@@ -11515,25 +11763,20 @@ const V10 = {
     const isPaged = this.isPagedMode();
     const keepPct = (isPaged && this.pagedTotal > 1) ? Math.round((this.pagedIdx / (this.pagedTotal - 1)) * 100) : 0;
     const keepScrollTop = (!isPaged && vp) ? vp.scrollTop : 0;
+    this._immEnteredAt = next ? Date.now() : 0;
     document.body.classList.toggle('gpb-immersive', next);
+    const midLbl = document.getElementById('usFootMidLbl');
+    if (midLbl) midLbl.textContent = fmtScript(next ? '退出沉浸' : '沉浸閱讀');
     if (window.AndroidApp && typeof window.AndroidApp.setFullscreen === 'function') {
       try { window.AndroidApp.setFullscreen(next); } catch (e) {}
     }
-    try {
-      if (next && !window.IS_ANDROID_APK && !document.fullscreenElement && document.documentElement && document.documentElement.requestFullscreen) {
-        // Keep optional: only request browser fullscreen when triggered on desktop widths to avoid jarring iOS Safari errors
-        if (window.innerWidth >= 900) document.documentElement.requestFullscreen().catch(() => {});
-      } else if (!next && document.fullscreenElement && document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      }
-    } catch (e) {}
     if (isPaged) {
       requestAnimationFrame(() => this.applyPagedLayout(false, keepPct));
     } else if (vp) {
       requestAnimationFrame(() => { vp.scrollTop = keepScrollTop; });
     }
     if (next) {
-      showToast(isPaged ? '已進入沉浸閱讀・點螢幕中央退出' : '已進入沉浸閱讀・輕點畫面任意處退出');
+      showToast('已進入沉浸閱讀・滑頁與劃線均保持沉浸｜點畫面中央退出');
     }
   },
 
@@ -11832,10 +12075,10 @@ const V10 = {
     const hasEn = ((data.blocks || []).some(b => b && b.en && String(b.en).trim()));
     const fabLang = document.getElementById('v10FabLang');
     if (fabLang) {
-      const shortLang = { zh: '繁', bi: '中英', en: 'EN' };
+      const shortLang = { zh: STATE.scriptMode === 'simp' ? '简' : '繁', bi: '中英', en: 'EN' };
       fabLang.textContent = hasEn ? (shortLang[STATE.langMode || 'bi'] || '中英') : 'EN↗';
       fabLang.style.opacity = hasEn ? '1' : '0.88';
-      fabLang.title = hasEn ? '切換 繁體 / 中英對照 / English' : '開啟英文對照外部連結';
+      fabLang.title = fmtScript(hasEn ? '切換 純中文 / 中英對照 / English' : '開啟英文對照外部連結');
     }
 
     if (isToc) {
@@ -11852,8 +12095,8 @@ const V10 = {
           ${(data.intro || []).map(b => `<p style="font-family:var(--font-serif);font-size:var(--reader-font-size,19px);line-height:var(--reader-line-height,1.9);">${escHtml(pickText(b))}</p>`).join('')}
           <div id="readerBody">${(data.blocks || []).map((b, i) => renderBlockHtml(b, i, articleHighlights)).join('')}</div>
           <div style="margin-top:16px;">
-            <div style="font-weight:700;font-size:13px;color:var(--p-muted);margin-bottom:8px;">📑 目錄細項（共 ${allItems.length} 篇）</div>
-            ${allItems.map((it, i) => `<div class="chapter-row" onclick="openBrowseSetIndex('readerToc', '${escHtml(STATE.currentCollection)}', ${i})"><span>${escHtml(pickText(it.title) || getField(it, 'title') || it.url)}</span><span style="opacity:0.65;">→</span></div>`).join('')}
+            <div style="font-weight:700;font-size:13px;color:var(--p-muted);margin-bottom:8px;">📑 ${fmtScript('目錄細項')}（${fmtScript('共')} ${allItems.length} 篇）</div>
+            ${allItems.map((it, i) => `<div class="chapter-row" onclick="openBrowseSetIndex('readerToc', '${escHtml(STATE.currentCollection)}', ${i})"><span>${escHtml(_dedupeTitle(pickText(it.title) || getField(it, 'title') || it.url))}</span><span style="opacity:0.65;">→</span></div>`).join('')}
           </div>
         </div>`;
       if (this.isPagedMode()) {
@@ -11865,24 +12108,25 @@ const V10 = {
         vp.scrollTop = 0;
       }
       syncUnifiedSettingsUI();
+      applyUiScriptMode();
       return;
     }
 
-    const audioHtml = data.audio_src ? `<div class="audio-card"><strong>🎧 語音播放：${escHtml(title)}</strong><audio controls src="${escHtml(data.audio_src)}"></audio></div>` : '';
+    const audioHtml = data.audio_src ? `<div class="audio-card"><strong>🎧 ${fmtScript('語音播放')}：${escHtml(title)}</strong><audio controls src="${escHtml(data.audio_src)}"></audio></div>` : '';
     const subpagesHtml = (data.subpages && data.subpages.length) ? `
       <div style="margin-top:22px;padding-top:14px;border-top:1px solid var(--panel-border);">
-        <div style="font-weight:700;font-size:13px;color:var(--p-muted);margin-bottom:8px;">📁 下層相關頁面（${data.subpages.length}）</div>
-        ${_sortNodesNewestFirst(data.subpages).map(sp => `<div class="chapter-row" onclick="openReaderItem('${escHtml(sp.url)}','${escHtml(STATE.currentCollection)}')"><span>${escHtml(getField(sp, 'title') || sp.title || sp.url)}</span><span style="opacity:0.65;">→</span></div>`).join('')}
+        <div style="font-weight:700;font-size:13px;color:var(--p-muted);margin-bottom:8px;">📁 ${fmtScript('下層相關頁面')}（${data.subpages.length}）</div>
+        ${_sortNodesNewestFirst(data.subpages).map(sp => `<div class="chapter-row" onclick="openReaderItem('${escHtml(sp.url)}','${escHtml(STATE.currentCollection)}')"><span>${escHtml(_dedupeTitle(getField(sp, 'title') || sp.title || sp.url))}</span><span style="opacity:0.65;">→</span></div>`).join('')}
       </div>` : '';
     let versesHtml = '';
     if (data.verses && typeof data.verses === 'object' && Object.keys(data.verses).length) {
       const entries = Object.values(data.verses);
-      versesHtml = `<div class="verses-drawer"><div style="font-weight:700;font-size:13.5px;margin-bottom:8px;color:var(--p-chip-fg);">📖 引用經文與註解參考</div>${entries.map(v => `<div class="verse-ref-card"><strong>${escHtml(pickText({ twgbr: v.ref_twgbr, standard: v.ref_std, simp: v.ref_simp }) || v.ref || '')}</strong><div style="margin-top:4px;">${(v.lines || []).map(l => `<div>${escHtml(pickText(l))}</div>`).join('')}</div></div>`).join('')}</div>`;
+      versesHtml = `<div class="verses-drawer"><div style="font-weight:700;font-size:13.5px;margin-bottom:8px;color:var(--p-chip-fg);">📖 ${fmtScript('引用經文與註解參考')}</div>${entries.map(v => `<div class="verse-ref-card"><strong>${escHtml(pickText({ twgbr: v.ref_twgbr, standard: v.ref_std, simp: v.ref_simp }) || fmtScript(v.ref || ''))}</strong><div style="margin-top:4px;">${(v.lines || []).map(l => `<div>${escHtml(pickText(l))}</div>`).join('')}</div></div>`).join('')}</div>`;
     }
 
     contentEl.innerHTML = `
       <div class="v10-article-wrap">
-        ${bookTitle ? `<div class="reader-kicker">${escHtml(bookTitle)}</div>` : ''}
+        ${bookTitle && bookTitle !== title ? `<div class="reader-kicker">${escHtml(bookTitle)}</div>` : ''}
         <h1 class="reader-h1">${escHtml(title)}</h1>
         ${data.subtitle ? `<div class="reader-subtitle">${escHtml(pickText(data.subtitle) || '')}</div>` : ''}
         ${audioHtml}
@@ -12319,15 +12563,15 @@ const V10 = {
       return `
         <div data-bidx="${idx}" style="margin-bottom:12px;">
           <button type="button" class="verse-toggle-btn" onclick="V10.toggleVerse(${idx}, event)">
-            <span>${isOpen ? '▾' : '▸'}</span><span>📖 引經（${vList.length} 節）</span><span style="opacity:0.7;font-size:11px;">${isOpen ? '收合' : '展開'}</span>
+            <span>${isOpen ? '▾' : '▸'}</span><span>📖 ${fmtScript('引經')}（${vList.length} ${fmtScript('節')}）</span><span style="opacity:0.7;font-size:11px;">${fmtScript(isOpen ? '收合' : '展開')}</span>
           </button>
           ${isOpen ? `
             <div class="verse-toggle-box" style="font-size:${Math.max(10, fz - 1)}px;">
               ${vList.map((v, li) => {
                 const rf = (b.vr || []).find(x => x[0] === li);
-                if (!rf) return `<div>${fmtVerseFootnotes(v)}</div>`;
-                const lbl = v.slice(rf[1], rf[2]);
-                return `<div>${escHtml(v.slice(0, rf[1]))}<button type="button" class="verse-pill" onclick="openVerseSheet('${rf[3]}','${escHtml(lbl)}',event)">${escHtml(lbl)}</button>${fmtVerseFootnotes(v.slice(rf[2]))}</div>`;
+                if (!rf) return `<div>${fmtVerseFootnotes(fmtScript(v))}</div>`;
+                const lbl = fmtScript(v.slice(rf[1], rf[2]));
+                return `<div>${escHtml(fmtScript(v.slice(0, rf[1])))}<button type="button" class="verse-pill" onclick="openVerseSheet('${rf[3]}','${escHtml(lbl)}',event)">${escHtml(lbl)}</button>${fmtVerseFootnotes(fmtScript(v.slice(rf[2])))}</div>`;
               }).join('')}
             </div>
           ` : ''}
@@ -12337,6 +12581,9 @@ const V10 = {
     const langMode = STATE.langMode || 'bi';
     const origTxt = b.text || '';
     let dispTxt = pickText(b) || origTxt;
+    if (STATE.scriptMode === 'simp' && origTxt && dispTxt.length !== origTxt.length && ((Array.isArray(b.r) && b.r.length) || (Array.isArray(b._xr) && b._xr.length))) {
+      dispTxt = toSimp(origTxt, true);
+    }
     const hasEn = Boolean(b.en && String(b.en).trim());
     if (b.type === 'heading' && hasEn && /[\u4e00-\u9fff]/.test(dispTxt)) {
       const mTrail = dispTxt.match(/^([\s\S]*[\u4e00-\u9fff）)」』】》？！。：])[\s　]+([A-Za-z][A-Za-z0-9 ,;:'"’“”\-—()]{12,})$/);
@@ -12363,7 +12610,7 @@ const V10 = {
     if (b.type === 'heading') return `<h2 data-bidx="${idx}" style="font-weight:700;font-size:${fz + 2}px;line-height:1.45;margin:4px 0 ${sp.gap}px;color:var(--p-chip-fg);">${bodyHtml}</h2>`;
     if (b.type === 'subheading') return `<div data-bidx="${idx}" class="block-subheading">${bodyHtml}</div>`;
     if (b.type === 'outline') {
-      const cls = /^[壹貳參肆伍陸柒捌玖拾]/.test(b.text || '') ? 'ol-1' : /^[一二三四五六七八九十][\s　]/.test(b.text || '') ? 'ol-2' : 'ol-3';
+      const cls = _outlineLevelClass(dispTxt || origTxt);
       let srcBtn = '';
       if ((cls === 'ol-1' || cls === 'ol-2') && this.mode === '7cth' && this.docId === 'outline') {
         const blocks = this.renderBlocks || [];
@@ -12372,17 +12619,18 @@ const V10 = {
           for (let j = idx + 1; j < Math.min(blocks.length, idx + 14); j++) {
             const nb = blocks[j];
             if (!nb || nb.type === 'heading') break;
-            if (nb.type === 'outline' && (/^[壹貳參肆伍陸柒捌玖拾]/.test(nb.text || '') || (cls === 'ol-2' && /^[一二三四五六七八九十][\s　]/.test(nb.text || '')))) break;
+            if (nb.type === 'outline' && (/^[壹貳贰參参叁肆伍陸陆柒捌玖拾]/.test(nb.text || '') || (cls === 'ol-2' && /^[一二三四五六七八九十]+[\s　、.]/.test(nb.text || '')))) break;
             if ((Array.isArray(nb.r) && nb.r.length > 0) || (Array.isArray(nb._xr) && nb._xr.some(r => r[2] === 'v' || r[2] === 'ch')) || (nb.type === 'verse_toggle' && Array.isArray(nb.vr) && nb.vr.length > 0)) {
               hasRefs = true; break;
             }
           }
         }
         if (hasRefs) {
-          srcBtn = `<button type="button" class="ol-deep-btn ol-src-btn" onclick="StudyWorkbench.openOutlineSources(${idx}, event)" title="離線溯源此點之原書段落、恢復本註解與共同引經出處">🔍 溯源</button>`;
+          srcBtn = `<button type="button" class="ol-deep-btn ol-src-btn" onclick="StudyWorkbench.openOutlineSources(${idx}, event)" title="${fmtScript('離線溯源此點之原書段落、恢復本註解與共同引經出處')}">🔍 溯源</button>`;
         }
       }
-      return `<div data-bidx="${idx}" class="${cls}" style="${baseStyle}">${bodyHtml}${srcBtn}</div>`;
+      const olStyle = cls === 'ol-1' ? `font-size:${fz + 1.5}px;line-height:${sp.lh};` : baseStyle;
+      return `<div data-bidx="${idx}" class="${cls}" style="${olStyle}">${bodyHtml}${srcBtn}</div>`;
     }
     if (b.type === 'scripture') return `<div data-bidx="${idx}" style="padding:10px 14px;border-radius:10px;border-left:3px solid var(--p-chip-fg);background:var(--p-quote-bg);text-indent:0;${baseStyle}">${bodyHtml}</div>`;
     if (typeof CanduRef !== 'undefined' && /^[\s　]*(?:參讀|参读)\s*[：:]/.test(b.text || '')) {
@@ -12502,11 +12750,12 @@ const V10 = {
 
     const hasEn = this.renderBlocks.some(x => x.en && String(x.en).trim()) && this.docId !== 'lsm_en';
     const fabLang = document.getElementById('v10FabLang');
-    const shortLang = { zh: '繁', bi: '中英', en: 'EN' };
+    const shortLang = { zh: STATE.scriptMode === 'simp' ? '简' : '繁', bi: '中英', en: 'EN' };
     fabLang.textContent = hasEn ? (shortLang[STATE.langMode || 'bi'] || '中英') : 'EN↗';
     fabLang.style.opacity = hasEn ? '1' : '0.88';
-    fabLang.title = hasEn ? '切換 繁體 / 中英對照 / English' : '開啟英文對照外部連結';
+    fabLang.title = fmtScript(hasEn ? '切換 純中文 / 中英對照 / English' : '開啟英文對照外部連結');
     syncUnifiedSettingsUI();
+    applyUiScriptMode();
     if (this.mode === '7cth' && this.confId && this.msgNum) {
       const outlineUrl = `7cth/outline/${this.confId}-${this.msgNum}`;
       if (typeof enhanceOutlineDeepBadges === 'function' && (this.docId === 'outline' || /^[1-6]$/.test(String(this.docId || '')))) {
@@ -12830,16 +13079,57 @@ const V10 = {
     HymnDial.catIdx = cIdx;
     this.libState.hymnCat = cIdx;
     const cur = hCats[cIdx];
-    const items = (cur.items || []).map(it => ({ url: normalizeItemUrl(it.url), title: getField(it, 'title') }));
+    const qRaw = String(this.libState.hymnQuery || '').trim();
+    const ql = qRaw.toLowerCase();
+    const allItems = (cur.items || []).map(it => ({
+      url: normalizeItemUrl(it.url),
+      code: String(it.code || ''),
+      title: getField(it, 'title'),
+      _search: `${it.code || ''} ${it.title || ''} ${it.title_simp || ''}`.toLowerCase()
+    }));
+    const items = ql ? allItems.filter(it => it._search.includes(ql)) : allItems;
     STATE._v10DrawerList = items;
     const catPills = `<div class="v10-year-pills">${hCats.map((c, idx) =>
-      `<button class="v10-yr-btn ${idx === cIdx ? 'active' : ''}" onclick="HymnDial.catIdx=${idx};HymnDial.num='';V10.libState.hymnCat=${idx};V10.renderDrawer(V10.drawerTab);">${escHtml(getField(c, 'title'))}</button>`
+      `<button class="v10-yr-btn ${idx === cIdx ? 'active' : ''}" onclick="HymnDial.catIdx=${idx};HymnDial.num='';V10.libState.hymnCat=${idx};V10.libState.hymnLimit=160;V10.renderDrawer(V10.drawerTab);">${escHtml(getField(c, 'title'))}</button>`
     ).join('')}</div>`;
-    const slice = items.slice(0, 120);
+    const limit = Math.max(160, Number(this.libState.hymnLimit || 160));
+    const slice = items.slice(0, limit);
+    const moreBtn = items.length > slice.length
+      ? `<button type="button" class="v10-btn" style="width:100%;justify-content:center;padding:8px;margin-top:4px;" onclick="V10.libState.hymnLimit=${items.length};V10.renderDrawer(V10.drawerTab);">顯示全部 ${items.length} 首（含 #781 以上）</button>`
+      : '';
     body.innerHTML = extraTopHtml + catPills + renderHymnDialHtml(hCats, cIdx, 'drawer') +
-      `<div class="v10-sub-head"><span>${escHtml(getField(cur, 'title'))}（顯示前 ${slice.length} / ${items.length} 首）</span></div>` +
-      slice.map(it => `<button class="v10-drawer-item ${it.url === curKey ? 'active' : ''}" onclick="V10.closeDrawer();openReaderItem('${escHtml(it.url)}','hymns',STATE._v10DrawerList);"><div style="font-size:1em;font-weight:700;">${escHtml(it.title)}</div></button>`).join('');
+      `<input id="v10HymnFilter" type="search" placeholder="${fmtScript('在本詩本篩選首數或歌名（如 1190、迦南美地）…')}" value="${escHtml(qRaw)}" oninput="V10.libState.hymnQuery=this.value;V10.libState.hymnLimit=200;V10._filterHymnsDrawerList();" style="width:100%;padding:7px 11px;border-radius:9px;border:1px solid var(--panel-border);background:var(--panel-pill);color:var(--panel-fg);font-size:13px;outline:none;box-sizing:border-box;margin:4px 0;" />` +
+      `<div id="v10HymnListWrap">` +
+      `<div class="v10-sub-head"><span>${escHtml(getField(cur, 'title'))}（${ql ? `符合 ${items.length}` : `顯示 ${slice.length} / ${items.length}`} 首）</span></div>` +
+      slice.map(it => `<button class="v10-drawer-item ${it.url === curKey ? 'active' : ''}" onclick="V10.closeDrawer();openReaderItem('${escHtml(it.url)}','hymns',STATE._v10DrawerList);"><div style="font-size:1em;font-weight:700;">${escHtml(it.title)}</div></button>`).join('') +
+      moreBtn + `</div>`;
     HymnDial.sync(hCats, cIdx, 'drawer');
+    applyUiScriptMode();
+  },
+
+  _filterHymnsDrawerList() {
+    const wrap = document.getElementById('v10HymnListWrap');
+    const hCats = (STATE.catalog && STATE.catalog.hymns && STATE.catalog.hymns.categories) || [];
+    const cur = hCats[this.libState.hymnCat || 0];
+    if (!wrap || !cur) return;
+    const curKey = normalizeItemUrl(STATE.currentItemKey || '');
+    const ql = String(this.libState.hymnQuery || '').trim().toLowerCase();
+    const allItems = (cur.items || []).map(it => ({
+      url: normalizeItemUrl(it.url),
+      code: String(it.code || ''),
+      title: getField(it, 'title'),
+      _search: `${it.code || ''} ${it.title || ''} ${it.title_simp || ''}`.toLowerCase()
+    }));
+    const items = ql ? allItems.filter(it => it._search.includes(ql)) : allItems;
+    STATE._v10DrawerList = items;
+    const slice = items.slice(0, Math.max(200, Number(this.libState.hymnLimit || 200)));
+    const moreBtn = items.length > slice.length
+      ? `<button type="button" class="v10-btn" style="width:100%;justify-content:center;padding:8px;margin-top:4px;" onclick="V10.libState.hymnLimit=${items.length};V10._filterHymnsDrawerList();">顯示全部 ${items.length} 首</button>`
+      : '';
+    wrap.innerHTML = `<div class="v10-sub-head"><span>${escHtml(getField(cur, 'title'))}（${ql ? `符合 ${items.length}` : `顯示 ${slice.length} / ${items.length}`} 首）</span></div>` +
+      (slice.map(it => `<button class="v10-drawer-item ${it.url === curKey ? 'active' : ''}" onclick="V10.closeDrawer();openReaderItem('${escHtml(it.url)}','hymns',STATE._v10DrawerList);"><div style="font-size:1em;font-weight:700;">${escHtml(it.title)}</div></button>`).join('') || '<div style="padding:12px;color:var(--panel-muted);text-align:center;">找不到符合詩歌</div>') +
+      moreBtn;
+    applyUiScriptMode();
   },
 
   async _renderLibBody(body, mySeq) {
@@ -13020,12 +13310,11 @@ const V10 = {
       const bCats = (cat.single_books && cat.single_books.categories) || [];
       const bIdx = Math.max(0, Math.min(bCats.length - 1, ls.bookCat || 0));
       const curCat = bCats[bIdx] || { books: [] };
-      const cPills = `<div class="v10-year-pills">${bCats.map((c, i) => `<button class="v10-yr-btn ${i === bIdx ? 'active' : ''}" onclick="V10.libState.bookCat=${i};V10.renderDrawer('lib');">${escHtml(c.name || c.code)}</button>`).join('')}</div>`;
-      const list = (curCat.books || []).map(bk => ({ url: normalizeItemUrl(bk.url), title: getField(bk, 'title') }));
-      STATE._v10DrawerList = list;
-      body.innerHTML = topHtml + cPills + (curCat.books || []).map(bk =>
-        `<button class="v10-drawer-item ${normalizeItemUrl(bk.url) === curKey ? 'active' : ''}" onclick="V10.closeDrawer();openReaderItem('${escHtml(bk.url)}','books',STATE._v10DrawerList);"><div style="font-size:1em;font-weight:700;">${escHtml(getField(bk, 'title'))}</div>${bk.author ? `<div style="font-size:0.86em;opacity:0.75;margin-top:2px;">${escHtml(_fmtAuthor(bk.author, ''))}</div>` : ''}</button>`
-      ).join('');
+      const bq = String(ls.bookQuery || '').trim();
+      const cPills = `<div class="v10-year-pills">${bCats.map((c, i) => `<button class="v10-yr-btn ${i === bIdx ? 'active' : ''}" onclick="V10.libState.bookCat=${i};V10.renderDrawer('lib');">${escHtml(fmtScript(c.name || c.code))}</button>`).join('')}</div>`;
+      const filterInp = `<input id="v10BooksFilter" type="search" placeholder="${fmtScript('輸入書號（如 1001）或書名快速篩選全部單行本…')}" value="${escHtml(bq)}" oninput="V10.libState.bookQuery=this.value;V10._renderBooksFilterList();" style="width:100%;padding:7px 11px;border-radius:9px;border:1px solid var(--panel-border);background:var(--panel-pill);color:var(--panel-fg);font-size:13px;outline:none;box-sizing:border-box;margin:2px 0 4px;" />`;
+      body.innerHTML = topHtml + cPills + filterInp + `<div id="v10BooksListWrap"></div>`;
+      this._renderBooksFilterList();
       return;
     }
 
@@ -13039,19 +13328,50 @@ const V10 = {
       body.innerHTML = topHtml + cPills + items.map(it =>
         `<button class="v10-drawer-item ${it.url === curKey ? 'active' : ''}" onclick="V10.closeDrawer();openReaderItem('${escHtml(it.url)}','others',STATE._v10DrawerList);"><div style="font-size:1em;font-weight:700;line-height:1.4;">${escHtml(it.title)}</div></button>`
       ).join('');
+      applyUiScriptMode();
       return;
     }
 
-    // 職事資源 (never display root_title!)
+    // 精選文字資源 (cleaned text-only articles, never display video shells or root_title!)
     const nCats = (cat.notion && cat.notion.categories) || [];
     const rIdx = Math.max(0, Math.min(nCats.length - 1, ls.resCat || 0));
     const curNCat = nCats[rIdx] || { children: [] };
     const rPills = `<div class="v10-year-pills">${nCats.map((c, i) => `<button class="v10-yr-btn ${i === rIdx ? 'active' : ''}" onclick="V10.libState.resCat=${i};V10.renderDrawer('lib');">${escHtml(getField(c, 'title'))}</button>`).join('')}</div>`;
-    const rItems = (curNCat.children || []).map(it => ({ url: normalizeItemUrl(it.url), title: getField(it, 'title') || it.title || '' })).filter(it => it.url);
+    const rItems = (curNCat.children || []).map(it => ({ url: normalizeItemUrl(it.url), title: _dedupeTitle(getField(it, 'title') || it.title || '') })).filter(it => it.url);
     STATE._v10DrawerList = rItems;
     body.innerHTML = topHtml + rPills + (rItems.map(it =>
       `<button class="v10-drawer-item ${it.url === curKey ? 'active' : ''}" onclick="V10.closeDrawer();openReaderItem('${escHtml(it.url)}','notion',STATE._v10DrawerList);"><div style="font-size:1em;font-weight:700;line-height:1.4;">${escHtml(it.title)}</div></button>`
     ).join('') || '<div style="padding:14px;color:var(--panel-muted);font-size:0.96em;">此分類暫無細項</div>');
+    applyUiScriptMode();
+  },
+
+  _renderBooksFilterList() {
+    const wrap = document.getElementById('v10BooksListWrap');
+    const cat = STATE.catalog || {};
+    const bCats = (cat.single_books && cat.single_books.categories) || [];
+    if (!wrap || !bCats.length) return;
+    const ls = this.libState;
+    const curKey = normalizeItemUrl(STATE.currentItemKey || '');
+    const bq = String(ls.bookQuery || '').trim().toLowerCase();
+    let books = [];
+    if (bq) {
+      bCats.forEach(c => (c.books || []).forEach(bk => {
+        const hay = `${bk.code || ''} ${bk.title || ''} ${bk.title_simp || ''} ${bk.author || ''}`.toLowerCase();
+        if (hay.includes(bq)) books.push({ ...bk, _catName: c.name });
+      }));
+    } else {
+      const bIdx = Math.max(0, Math.min(bCats.length - 1, ls.bookCat || 0));
+      books = (bCats[bIdx] && bCats[bIdx].books) || [];
+    }
+    STATE._v10DrawerList = books.map(bk => ({ url: normalizeItemUrl(bk.url), title: `${bk.code ? bk.code + ' ' : ''}${_dedupeTitle(getField(bk, 'title'))}` }));
+    wrap.innerHTML = (books.map(bk => {
+      const codeHtml = bk.code ? `<span class="bk-code-tag">${escHtml(bk.code)}</span>` : '';
+      const subParts = [];
+      if (bk._catName) subParts.push(fmtScript(bk._catName));
+      if (bk.author) subParts.push(fmtScript(_fmtAuthor(bk.author, '')));
+      return `<button class="v10-drawer-item ${normalizeItemUrl(bk.url) === curKey ? 'active' : ''}" onclick="V10.closeDrawer();openReaderItem('${escHtml(bk.url)}','books',STATE._v10DrawerList);"><div style="font-size:1em;font-weight:700;">${codeHtml}${escHtml(_dedupeTitle(getField(bk, 'title')))}</div>${subParts.length ? `<div style="font-size:0.86em;opacity:0.75;margin-top:2px;">${escHtml(subParts.join('・'))}</div>` : ''}</button>`;
+    }).join('') || `<div style="padding:14px;color:var(--panel-muted);text-align:center;">${fmtScript('找不到符合書號或書名的單行本')}</div>`);
+    applyUiScriptMode();
   },
 
   _renderReadingBody(body) {
@@ -13196,46 +13516,49 @@ const V10 = {
             <div style="font-size:0.96em;margin-top:3px;line-height:1.5;font-family:var(--font-serif);">${escHtml(h.snippet || h.subtitle || h.book_title || '').replace(re, m => `<mark class="search-hit">${m}</mark>`)}</div>
           </button>`).join('');
     } catch (e) {
-      // Offline fallback: search catalog titles + cached articles
-      const ql = q.toLowerCase();
+      // Offline fallback: search catalog titles + book codes + hymn numbers (supports multi-token & ch/1190, 大本1190, 1001)
+      const qNorm = q.toLowerCase().replace(/^ch\s*\/?\s*(\d+)$/i, '大本 $1').replace(/^ts\s*\/?\s*(\d+)$/i, '補充本 $1').replace(/^h\s*\/?\s*(\d+)$/i, '英文 $1');
+      const tokens = qNorm.split(/[\s　/#]+/).filter(Boolean);
+      const tokensSimp = tokens.map(t => toSimp(t));
       const offHits = [];
-      const push = (url, title, sub, col) => {
+      const push = (url, title, sub, col, extra = '') => {
         if (!url || offHits.length >= 40) return;
-        if (String(title || '').toLowerCase().includes(ql) || String(sub || '').toLowerCase().includes(ql)) {
-          offHits.push({ url: normalizeItemUrl(url), title, sub, col });
-        }
+        const hay = `${title || ''} ${sub || ''} ${extra || ''}`.toLowerCase();
+        const hayS = toSimp(hay);
+        const ok = tokens.every((tk, ti) => hay.includes(tk) || hayS.includes(tokensSimp[ti]));
+        if (ok) offHits.push({ url: normalizeItemUrl(url), title: _dedupeTitle(title), sub, col });
       };
       const cat = STATE.catalog || {};
       if (scope === 'all' || scope === 'hymns') {
-        ((cat.hymns && cat.hymns.categories) || []).forEach(c => (c.items || []).forEach(it => push(it.url, getField(it, 'title'), getField(c, 'title'), 'hymns')));
+        ((cat.hymns && cat.hymns.categories) || []).forEach(c => (c.items || []).forEach(it => push(it.url, getField(it, 'title'), getField(c, 'title'), 'hymns', `${it.code || ''} ${it.title || ''} ${it.title_simp || ''} ${c.id || ''}`)));
+      }
+      if (scope === 'all' || scope === 'books') {
+        ((cat.single_books && cat.single_books.categories) || []).forEach(c => (c.books || []).forEach(bk => push(bk.url, `${bk.code ? bk.code + ' ' : ''}${getField(bk, 'title')}`, _fmtAuthor(bk.author, c.name), 'books', `${bk.code || ''} ${bk.title || ''} ${bk.title_simp || ''} ${c.name || ''}`)));
+        ((cat.others && cat.others.collections) || []).forEach(c => (c.items || []).forEach(it => push(it.url, getField(it, 'title'), getField(c, 'title'), 'others', `${it.title || ''} ${it.title_simp || ''}`)));
       }
       if (scope === 'all' || scope === 'lifestudy') {
-        ((cat.lifestudy && cat.lifestudy.books) || []).forEach(b => (b.chapters || []).forEach(ch => push(ch.url, getField(ch, 'title'), getField(b, 'title'), 'lifestudy')));
+        ((cat.lifestudy && cat.lifestudy.books) || []).forEach(b => (b.chapters || []).forEach(ch => push(ch.url, getField(ch, 'title'), getField(b, 'title'), 'lifestudy', `${ch.title || ''} ${b.title || ''}`)));
       }
       if (scope === 'all' || scope === 'nee') {
-        ((cat.nee && cat.nee.sets) || []).forEach(s => (s.volumes || []).forEach(v => (v.sections || []).forEach(sec => (sec.chapters || []).forEach(ch => push(ch.url, getField(ch, 'title'), getField(v, 'title'), 'nee')))));
+        ((cat.nee && cat.nee.sets) || []).forEach(s => (s.volumes || []).forEach(v => (v.sections || []).forEach(sec => (sec.chapters || []).forEach(ch => push(ch.url, getField(ch, 'title'), getField(v, 'title'), 'nee', `${ch.title || ''} ${v.title || ''}`)))));
       }
       if (scope === 'all' || scope === 'bible') {
-        ((cat.bible && cat.bible.books) || []).forEach(b => (b.chapters || []).forEach(ch => push(ch.url, getField(ch, 'title'), getField(b, 'title'), 'bible')));
+        ((cat.bible && cat.bible.books) || []).forEach(b => (b.chapters || []).forEach(ch => push(ch.url, getField(ch, 'title'), getField(b, 'title'), 'bible', `${ch.title || ''} ${b.title || ''}`)));
       }
       if (scope === 'all' || scope === '7cth') {
         const yrs = (STATE.liveConfs && STATE.liveConfs.years) || [];
         yrs.forEach(y => (y.conferences || []).forEach(c => {
-          if (c.weeks_count > 0) push(`7cth/outline/${c.id}-1`, c.title, `七次特會・${y.year}`, '7cth');
+          if (c.weeks_count > 0) push(`7cth/outline/${c.id}-1`, fmtScript(c.title), fmtScript(`七次特會・${y.year}`), '7cth', `${c.title || ''} ${y.year}`);
         }));
       }
       if (scope === 'all' || scope === 'lee') {
         ((cat.cwwl && cat.cwwl.eras) || []).forEach(e => (e.volumes || []).forEach(v => (v.books || []).forEach(bk => {
-          (bk.chapters || []).forEach(ch => push(ch.ezoe_url || ch.lee8_url, getField(ch, 'name') || ch.name, getField(bk, 'book_title'), 'lee'));
+          (bk.chapters || []).forEach(ch => push(ch.ezoe_url || ch.lee8_url, getField(ch, 'name') || ch.name, getField(bk, 'book_title'), 'lee', `${ch.name || ''} ${bk.book_title || ''}`));
         })));
-        (cat.lee8_volumes || []).forEach(v => (v.sections || []).forEach(sec => (sec.chapters || []).forEach(ch => push(ch.url, getField(ch, 'title'), getField(v, 'title'), 'lee8'))));
-      }
-      if (scope === 'all' || scope === 'books') {
-        ((cat.single_books && cat.single_books.categories) || []).forEach(c => (c.books || []).forEach(bk => push(bk.url, getField(bk, 'title'), _fmtAuthor(bk.author, c.name), 'books')));
-        ((cat.others && cat.others.collections) || []).forEach(c => (c.items || []).forEach(it => push(it.url, getField(it, 'title'), getField(c, 'title'), 'others')));
+        (cat.lee8_volumes || []).forEach(v => (v.sections || []).forEach(sec => (sec.chapters || []).forEach(ch => push(ch.url, getField(ch, 'title'), getField(v, 'title'), 'lee8', `${ch.title || ''} ${v.title || ''}`))));
       }
       if (scope === 'all') {
-        ((cat.notion && cat.notion.categories) || []).forEach(c => (c.children || []).forEach(it => push(it.url, getField(it, 'title'), getField(c, 'title'), 'notion')));
+        ((cat.notion && cat.notion.categories) || []).forEach(c => (c.children || []).forEach(it => push(it.url, getField(it, 'title'), getField(c, 'title'), 'notion', `${it.title || ''} ${c.title || ''}`)));
       }
       if (!offHits.length) {
         box.innerHTML = directCardHtml || `<div style="padding:12px;color:var(--panel-muted);font-size:0.96em;">離線書目搜尋找不到「${escHtml(q)}」</div>`;
@@ -13248,7 +13571,11 @@ const V10 = {
 
   hideHlBar() {
     this.editHid = null;
-    document.getElementById('v10HlBar').classList.remove('open');
+    const bar = document.getElementById('v10HlBar');
+    if (bar && bar.classList.contains('open')) {
+      window._LAST_HL_INTERACT_MS = Date.now();
+      bar.classList.remove('open');
+    }
   },
   saveState() {
     try {
@@ -13303,7 +13630,16 @@ const V10 = {
       }
     }
   },
+  _reRenderKeepSpot() {
+    const vp = document.getElementById('v10Viewport');
+    const keepScroll = (!this.isPagedMode() && vp) ? vp.scrollTop : 0;
+    const keepPct = (this.isPagedMode() && this.pagedTotal > 1) ? Math.round((this.pagedIdx / (this.pagedTotal - 1)) * 100) : 0;
+    if (this.isPagedMode()) this._pendingPagedPct = keepPct;
+    this.renderPage();
+    if (!this.isPagedMode() && vp && keepScroll > 0) requestAnimationFrame(() => { vp.scrollTop = keepScroll; });
+  },
   applyHighlight(color) {
+    window._LAST_HL_INTERACT_MS = Date.now();
     const k = this.hlKey();
     if (this.editHid) {
       const h = (this.highlights[k] || []).find(x => x.id === this.editHid);
@@ -13312,7 +13648,7 @@ const V10 = {
         this.saveState();
         this._syncHlToState(k, h);
       }
-      this.hideHlBar(); this.renderPage(); showToast('🖍️ 已更改顏色');
+      this.hideHlBar(); this._reRenderKeepSpot(); showToast('🖍️ 已更改顏色');
       return;
     }
     if (!this.pendingSel) return;
@@ -13325,16 +13661,18 @@ const V10 = {
     try { window.getSelection().removeAllRanges(); } catch (e) {}
     this.saveState();
     this._syncHlToState(k, hl);
-    this.renderPage();
+    this._reRenderKeepSpot();
     showToast(`🖍️ 已劃線「${q.slice(0, 8)}${q.length > 8 ? '…' : ''}」`);
   },
   editHighlightNote() {
+    window._LAST_HL_INTERACT_MS = Date.now();
     const k = this.hlKey();
     let target = null;
     if (this.editHid) {
       target = (this.highlights[k] || []).find(x => x.id === this.editHid);
     } else if (this.pendingSel) {
-      const note = window.prompt('加入屬靈筆記：', '');
+      const note = window.prompt(fmtScript('加入屬靈筆記：'), '');
+      window._LAST_HL_INTERACT_MS = Date.now();
       if (note === null) return;
       this.highlights[k] = this.highlights[k] || [];
       target = { ...this.pendingSel, color: 'amber', note: note.trim(), id: 'vh_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
@@ -13344,12 +13682,13 @@ const V10 = {
       try { window.getSelection().removeAllRanges(); } catch (e) {}
       this.saveState();
       this._syncHlToState(k, target);
-      this.renderPage();
+      this._reRenderKeepSpot();
       showToast('📝 已儲存劃線與筆記');
       return;
     }
     if (!target) return;
-    const next = window.prompt('編輯筆記：', target.note || '');
+    const next = window.prompt(fmtScript('編輯筆記：'), target.note || '');
+    window._LAST_HL_INTERACT_MS = Date.now();
     if (next === null) return;
     target.note = next.trim();
     this.hideHlBar();
@@ -13358,6 +13697,7 @@ const V10 = {
     showToast(target.note ? '📝 已儲存筆記' : '已清除筆記');
   },
   removeHighlight() {
+    window._LAST_HL_INTERACT_MS = Date.now();
     const k = this.hlKey();
     const id = this.editHid;
     this.highlights[k] = (this.highlights[k] || []).filter(h => h.id !== id);
@@ -13368,7 +13708,7 @@ const V10 = {
       updateNotesBadge();
     }
     this.saveState();
-    this.hideHlBar(); this.renderPage(); showToast('🗑️ 已刪除劃線');
+    this.hideHlBar(); this._reRenderKeepSpot(); showToast('🗑️ 已刪除劃線');
     if (id) fetch(`${API_PREFIX}api/highlights?id=${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
   },
   checkSelection() {
@@ -13500,6 +13840,7 @@ const V10 = {
       }
       return;
     }
+    if (Math.abs(dx) > 14 || Math.abs(dy) > 14 || content.style.transform) lastDragAt = Date.now();
     if (content.style.transform) resetDrag();
     if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.75 && dt < 750) V10.goPage(dx < 0 ? 1 : -1);
   }, { passive: true });
@@ -13507,11 +13848,35 @@ const V10 = {
   vp.addEventListener('click', e => {
     if (!V10.isOpen) return;
     if (Date.now() - lastDragAt < 350) return;
-    if (e.target && e.target.closest && e.target.closest('button, a, mark, audio, input, textarea, summary, details, .verse-pill, .ch-ref-link, .cite-pill, .verse-toggle-btn, .chapter-row')) return;
+    if (e.target && e.target.closest && e.target.closest('button, a, mark, audio, input, textarea, summary, details, .verse-pill, .ch-ref-link, .cite-pill, .verse-toggle-btn, .chapter-row, #v10HlBar, #hlQuickBar, #hlPopover')) return;
     const sel = window.getSelection();
-    if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
+    if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) {
+      window._LAST_HL_INTERACT_MS = Date.now();
+      return;
+    }
+    // If a highlight toolbar/popover is open, tapping blank space ONLY dismisses it (stay in immersive mode!)
+    const hlBar = document.getElementById('v10HlBar');
+    const qBar = document.getElementById('hlQuickBar');
+    const hlPop = document.getElementById('hlPopover');
+    const anyHlOpen = (hlBar && hlBar.classList.contains('open'))
+      || (qBar && qBar.classList.contains('open'))
+      || (hlPop && hlPop.classList.contains('open'));
+    if (anyHlOpen) {
+      window._LAST_HL_INTERACT_MS = Date.now();
+      V10.hideHlBar();
+      if (typeof closeHlQuickBar === 'function') closeHlQuickBar(false);
+      if (typeof closeHlPopover === 'function') closeHlPopover();
+      return;
+    }
+    if (Date.now() - (V10._immEnteredAt || 0) < 420) return;
+    if (Date.now() - (window._LAST_HL_INTERACT_MS || 0) < 650) return;
     if (!V10.isPagedMode()) {
-      if (document.body.classList.contains('gpb-immersive')) V10.toggleImmersive(false);
+      if (document.body.classList.contains('gpb-immersive')) {
+        const rScroll = vp.getBoundingClientRect();
+        const xR = (e.clientX - rScroll.left) / Math.max(1, rScroll.width);
+        const yR = (e.clientY - rScroll.top) / Math.max(1, rScroll.height);
+        if (xR >= 0.14 && xR <= 0.86 && yR >= 0.12 && yR <= 0.88) V10.toggleImmersive(false);
+      }
       return;
     }
     const r = vp.getBoundingClientRect();
@@ -13542,6 +13907,7 @@ const V10 = {
     const hid = m.getAttribute('data-hid');
     const h = (V10.highlights[V10.hlKey()] || []).find(x => x.id === hid);
     if (!h) return;
+    window._LAST_HL_INTERACT_MS = Date.now();
     V10.editHid = hid; V10.editOpenedAt = Date.now(); V10.pendingSel = null;
     const r = m.getBoundingClientRect();
     const bar = document.getElementById('v10HlBar');
@@ -13561,6 +13927,10 @@ const V10 = {
   });
   let _v10SelTimer = null;
   document.addEventListener('selectionchange', () => {
+    const selNow = window.getSelection();
+    if (selNow && !selNow.isCollapsed && selNow.toString().trim().length > 0) {
+      window._LAST_HL_INTERACT_MS = Date.now();
+    }
     if (!V10.isOpen || V10.mode !== '7cth') return;
     if (Date.now() - (V10._lastHlTouchMs || 0) < 900 && V10.pendingSel) return;
     if (_v10SelTimer) clearTimeout(_v10SelTimer);
@@ -13677,24 +14047,48 @@ const HymnDial = {
 
     const matches = this._findMatches(cur, this.num);
     const exact = matches.find(m => String(m.code || '').trim() === this.num) || matches[0];
+    // Cross-hymnal exact matches (e.g. dialing 1190 while on 補充本 still finds 大本 #1190 & 英文 #1190!)
+    const crossMatches = [];
+    if (hCats && hCats.length > 1) {
+      hCats.forEach((hc, hIdx) => {
+        if (hIdx === this.catIdx) return;
+        const found = (hc.items || []).find(it => String(it.code || '').trim() === this.num);
+        if (found) crossMatches.push({ ...found, _catTitle: getField(hc, 'title').replace(/詩歌|诗歌/g, '') });
+      });
+    }
+    const primary = exact || crossMatches[0] || null;
     if (exact) {
       if (prevEl) prevEl.textContent = getField(exact, 'title');
-      if (metaEl) metaEl.textContent = String(exact.code || '') === this.num ? '精確符合 — 按「開啟詩歌」' : `最接近：#${exact.code}（共 ${matches.length}${matches.length >= 8 ? '+' : ''} 個候選）`;
+      if (metaEl) metaEl.textContent = String(exact.code || '') === this.num ? fmtScript('精確符合 — 按「開啟詩歌」') : fmtScript(`最接近：#${exact.code}（共 ${matches.length}${matches.length >= 8 ? '+' : ''} 個候選）`);
+      if (openBtn) openBtn.disabled = false;
+    } else if (crossMatches.length) {
+      if (prevEl) prevEl.textContent = `[${crossMatches[0]._catTitle}] ${getField(crossMatches[0], 'title')}`;
+      if (metaEl) metaEl.textContent = fmtScript(`在其他詩本找到 #${this.num} — 按「開啟詩歌」或點下方候選`);
       if (openBtn) openBtn.disabled = false;
     } else {
-      if (prevEl) prevEl.textContent = `找不到編號 #${this.num}`;
-      if (metaEl) metaEl.textContent = '請按 ⌫ 或更換上方詩本';
+      if (prevEl) prevEl.textContent = fmtScript(`找不到編號 #${this.num}`);
+      if (metaEl) metaEl.textContent = fmtScript('請按 ⌫ 或更換上方詩本');
       if (openBtn) openBtn.disabled = true;
     }
     if (candsEl) {
-      candsEl.innerHTML = matches.map(m => {
+      const curBtns = matches.map(m => {
         const isEx = String(m.code || '').trim() === this.num;
         const lbl = getField(m, 'title');
         return `<button type="button" class="hymn-dial-cand ${isEx ? 'exact' : ''}" onclick="HymnDial.openUrl('${escHtml(m.url)}','${scope}')">${escHtml(lbl.length > 18 ? lbl.slice(0, 18) + '…' : lbl)}</button>`;
-      }).join('');
+      });
+      const crossBtns = crossMatches.slice(0, 4).map(m => {
+        const lbl = `${m._catTitle} ${getField(m, 'title')}`;
+        return `<button type="button" class="hymn-dial-cand ${!exact ? 'exact' : ''}" onclick="HymnDial.openUrl('${escHtml(m.url)}','${scope}')">${escHtml(lbl.length > 20 ? lbl.slice(0, 20) + '…' : lbl)}</button>`;
+      });
+      candsEl.innerHTML = curBtns.concat(crossBtns).join('');
     }
+    this._lastPrimaryUrl = primary ? primary.url : '';
   },
   openCurrent(scope = 'page') {
+    if (this._lastPrimaryUrl) {
+      this.openUrl(this._lastPrimaryUrl, scope);
+      return;
+    }
     const hCats = this._getCats();
     const cur = hCats[scope === 'drawer' ? this.catIdx : (STATE.hymnCatIdx || 0)];
     const matches = this._findMatches(cur, this.num);
@@ -14033,6 +14427,14 @@ if (!window.IS_ANDROID_APK) {
   registerOfflineServiceWorker();
 }
 bootstrapApp();
+applyUiScriptMode();
+try {
+  const updVer = sessionStorage.getItem('ministry_just_auto_updated');
+  if (updVer) {
+    sessionStorage.removeItem('ministry_just_auto_updated');
+    setTimeout(() => showToast(`✨ 已自動更新至 ${updVer}`), 900);
+  }
+} catch (_) {}
 </script>
 </body>
 </html>
