@@ -1,27 +1,27 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T08:25:29Z",
+  "updated_at": "2026-12-26T14:11:26Z",
   "apk": {
-    "version_code": 33,
+    "version_code": 34,
     "min_recommended_code": 33,
-    "version_name": "4.5.2",
+    "version_name": "4.5.3",
     "url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "fallback_url": "https://drive.google.com/file/d/1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc/view?usp=drivesdk",
-    "size_bytes": 448706928,
-    "sha256": "b06ad225d1240866f39288b5a894201e8425fa17d055d50e3bb29955f6680448",
-    "notes": "v4.5.2 桌面詩歌小工具原位歌詞升級版：「🎵 主恢復書報・詩歌點播小工具」撳完首數點「📖 睇歌詞」直接喺手機／平板桌面小工具內上下捲動睇晒全首各節＋副歌歌詞（完全唔使跳入 App！內建 🔢 換首數、◀ 上首／下首 ▶、A-/A+ 字體放大縮小及繁／中英／簡切換）＋隨身續讀多小工具自選書單（直接覆蓋升級 100% 保留所有劃線、筆記與進度）"
+    "size_bytes": 448719216,
+    "sha256": "094188a5a307d1095fe09dada4696f43d21b51e3a7fa38c5700cfc0e641f767e",
+    "notes": "v4.5.3 溯源全庫升級＋桌面詩歌原位歌詞版：解鎖 1997–2026 全 1,945 篇特會綱目與晨興「🔍 溯源」直達原段、支援繁簡雙模式金句標亮、清走全部失效交叉引用，連同桌面詩歌小工具原位捲動歌詞（直接覆蓋升級 100% 保留所有劃線、筆記與進度）"
   },
   "web": {
-    "version": "4.5.2",
-    "build": 4520,
+    "version": "4.5.3",
+    "build": 4530,
     "min_apk_code": 23,
     "html_url": "https://calebcc96.github.io/ministry-reader-pro/index.html",
-    "html_sha256": "670bf5f185c43d600853d21356a122fe585262d7dba86dcd3845c3387f031885",
-    "html_size": 1286951,
+    "html_sha256": "5370e9b4a5ca21ff6341ada438489a34fdc34e7974144c26e52d3ccd8076b03c",
+    "html_size": 1295093,
     "catalog_url": "https://calebcc96.github.io/ministry-reader-pro/static/catalog.json.gz",
     "catalog_sha256": "b968ede8be17c827ab83b87ad272ec67742b31c51ec658e309727a8f73b3b20b",
     "catalog_size": 1582528,
-    "notes": "v4.5.2 桌面詩歌小工具原位歌詞升級版：詩歌點播小工具撳完首數後直接喺桌面小工具內上下捲動睇晒全首歌詞（免跳入 App！支援 🔢 換首數、◀ 上首／下首 ▶、A-/A+ 字體縮放及繁／中英／簡切換），連同更新防閃退加固"
+    "notes": "v4.5.3 溯源全庫升級版：全面解鎖 1997–2023 年 1,485 篇特會綱目及 2021–2023 晨興聖言「🔍 溯源」徽章、新增簡體模式金句精準標亮、清理全部失效交叉引用，並強化「← 返回」捲動與平移翻頁零偏移鎖定"
   },
   "patches": [
     {

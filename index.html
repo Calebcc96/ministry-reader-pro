@@ -4774,7 +4774,7 @@ body.paper-dark .gdiag-dot { fill: #f0b865; }
         </div>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--green);">
-        <span id="androidReadyVerInfo" style="font-size:12.5px;color:var(--ink-soft);">版本：v4.5.2（自動更新待命）</span>
+        <span id="androidReadyVerInfo" style="font-size:12.5px;color:var(--ink-soft);">版本：v4.5.3（自動更新待命）</span>
         <button class="btn-primary" id="btnCheckAndroidUpdCard" style="padding:6px 12px;font-size:12.5px;" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
       </div>
     </div>
@@ -5061,7 +5061,7 @@ body.paper-dark .gdiag-dot { fill: #f0b865; }
     </details>
     <div class="us-row" id="usAndroidUpdateRow" style="display:none;">
       <span class="us-lbl">更新</span>
-      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.5.2・自動更新</span>
+      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.5.3・自動更新</span>
       <button class="v10-btn" id="usAndroidCheckBtn" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
     </div>
   </div>
@@ -9025,6 +9025,25 @@ function renderBlockHtml(b, idx, articleHighlights) {
     innerHtml = _glueVersePillsHtml(parts.join(''));
   }
 
+  let olSrcBtn = '';
+  if (btype === 'outline' && (STATE.currentItemKey || '').startsWith('7cth/')) {
+    const cls = _outlineLevelClass(rawText);
+    let hasRefs = allRefs.some(r => r[2] === 'v' || r[2] === 'ch');
+    if (!hasRefs && (cls === 'ol-1' || cls === 'ol-2') && STATE.currentArticle && Array.isArray(STATE.currentArticle.blocks)) {
+      const ab = STATE.currentArticle.blocks;
+      for (let j = idx + 1; j < Math.min(ab.length, idx + 14); j++) {
+        const nb = ab[j];
+        if (!nb || nb.type === 'heading') break;
+        const nt = pickText(nb) || nb.text || '';
+        if (nb.type === 'outline' && (/^[壹貳贰參参叁肆伍陸陆柒捌玖拾]/.test(nt) || (cls === 'ol-2' && /^[一二三四五六七八九十]+[\s　、.]/.test(nt)))) break;
+        if ((Array.isArray(nb.r) && nb.r.length > 0) || (Array.isArray(nb._xr) && nb._xr.some(r => r[2] === 'v' || r[2] === 'ch'))) { hasRefs = true; break; }
+      }
+    }
+    if (hasRefs) {
+      olSrcBtn = `<button type="button" class="ol-deep-btn ol-src-btn" onclick="StudyWorkbench.openOutlineSources(${idx}, event)" title="${fmtScript('離線溯源此點之原書段落、恢復本註解與共同引經出處')}">${fmtScript('🔍 溯源')}</button>`;
+    }
+  }
+
   // Bilingual English subtext respecting unified langMode
   const _lm = STATE.langMode || 'bi';
   const _hasEn = Boolean(b.en && String(b.en).trim() && STATE.currentArticle && !String(STATE.currentItemKey || '').startsWith('7cth/lsm-en/'));
@@ -9032,7 +9051,7 @@ function renderBlockHtml(b, idx, articleHighlights) {
     ? `<div class="en-sub" lang="en"${isHymnDoc ? ' style="white-space:pre-line;"' : ''}>${_polishEnHtml(b.en)}</div>` : '';
   const bodyHtml = (_hasEn && _lm === 'en')
     ? `<div class="block-content" style="font-family:Georgia,serif;text-indent:0;white-space:pre-line;">${escHtml(b.en)}</div>`
-    : `<div class="block-content">${innerHtml}</div>${enHtml}`;
+    : `<div class="block-content">${innerHtml}${olSrcBtn}</div>${enHtml}`;
 
   return `
     <div class="reader-block ${typeClass} ${paraHls.length ? 'has-hl' : ''}" data-pidx="${idx}">
@@ -10998,7 +11017,7 @@ const AndroidUpdater = {
   refreshVersionUI(infoOverride) {
     const info = infoOverride || this.getVersionInfo();
     const apkVer = info.apk_version || '';
-    const webVer = info.web_version || apkVer || '4.5.2';
+    const webVer = info.web_version || apkVer || '4.5.3';
     const patchCnt = Number(info.patch_count || 0);
     const patchTag = patchCnt > 0 ? `・+${patchCnt} 筆書庫補丁` : '';
     const summary = (apkVer && apkVer !== webVer)
@@ -11403,11 +11422,24 @@ const NavTrail = {
     vp.scrollTop = Math.max(0, snap.scrollTop || 0);
   },
 
+  _restorePagedExact(snap) {
+    if (!snap || typeof V10 === 'undefined' || !V10.isPagedMode()) return;
+    const pct = snap.pagedTotal > 1 ? Math.round((snap.pagedIdx / Math.max(1, snap.pagedTotal - 1)) * 100) : 0;
+    V10.applyPagedLayout(false, pct, false);
+    if (snap.pagedTotal === V10.pagedTotal && snap.pagedIdx >= 0 && snap.pagedIdx < V10.pagedTotal) {
+      V10.pagedIdx = snap.pagedIdx;
+      const ce = document.getElementById('v10Content');
+      if (ce && V10.pagedStride > 0) ce.style.transform = `translateX(${-V10.pagedIdx * V10.pagedStride}px)`;
+      V10.updatePagedFooter();
+    }
+  },
+
   async goBack() {
     const snap = this.stack.pop();
     this.renderBar();
     if (!snap) return;
     this._restoring = true;
+    this._activeRestoreSnap = { snap, until: Date.now() + 1400 };
     try {
       if (snap.mode === '7cth' && snap.confId && typeof V10 !== 'undefined') {
         if (V10.isPagedMode() && snap.pagedTotal > 1) {
@@ -11416,9 +11448,8 @@ const NavTrail = {
         // CRITICAL: 5th arg is toLastPage (must be false, NEVER truthy!), 7th arg is skipInitialSave
         await V10.loadWeek(snap.confId, snap.msgNum || 1, snap.docId || 'outline', null, false, -1, true);
         if (V10.isPagedMode() && snap.pagedTotal > 1) {
-          const pct = Math.round((snap.pagedIdx / Math.max(1, snap.pagedTotal - 1)) * 100);
-          requestAnimationFrame(() => V10.applyPagedLayout(false, pct, false));
-          setTimeout(() => V10.applyPagedLayout(false, pct, false), 180);
+          requestAnimationFrame(() => this._restorePagedExact(snap));
+          setTimeout(() => this._restorePagedExact(snap), 180);
         } else {
           const vp = document.getElementById('v10Viewport');
           if (vp) vp.scrollTop = Math.max(0, snap.scrollTop || 0);
@@ -11430,12 +11461,16 @@ const NavTrail = {
           ? { restorePageIndex: snap.pagedIdx, restorePageTotal: snap.pagedTotal }
           : { restoreScrollTop: snap.scrollTop };
         await openReaderItem(snap.itemKey, snap.collection || '', null, opts);
-        if (!V10.isPagedMode()) {
+        if (V10.isPagedMode() && snap.pagedTotal > 1) {
+          requestAnimationFrame(() => this._restorePagedExact(snap));
+          setTimeout(() => this._restorePagedExact(snap), 180);
+        } else {
+          requestAnimationFrame(() => this._restoreScrollExact(snap));
           setTimeout(() => this._restoreScrollExact(snap), 180);
         }
       }
     } finally {
-      setTimeout(() => { this._restoring = false; }, 320);
+      setTimeout(() => { this._restoring = false; }, 380);
     }
   },
 
@@ -11869,7 +11904,7 @@ const SpeakingBasket = {
     const titleEl = document.getElementById('v10TopTitle');
     const srcTitle = (titleEl && titleEl.textContent) ? titleEl.textContent.trim() : '';
     const srcUrl = (typeof V10 !== 'undefined' && V10.mode === '7cth' && V10.confId)
-      ? `7cth/${V10.docId === 'outline' ? 'outline' : V10.docId === 'transcript' ? 'transcript' : 'mr'}/${V10.confId}-${V10.msgNum}${/^[1-6]$/.test(V10.docId) ? '-' + V10.docId : ''}`
+      ? (V10.getCurrentDocUrl() || `7cth/${V10.docId === 'outline' ? 'outline' : V10.docId === 'transcript' ? 'transcript' : 'mr'}/${V10.confId}-${V10.msgNum}${/^[1-6]$/.test(V10.docId) ? '-' + V10.docId : ''}`)
       : (STATE.currentItemKey || '');
     this.addItem({ type: 'quote', ref: srcTitle || '節錄', text: txt, sourceUrl: srcUrl, sourceTitle: srcTitle });
     if (typeof V10 !== 'undefined') V10.hideHlBar();
@@ -11884,7 +11919,7 @@ const SpeakingBasket = {
       blocks = V10.renderBlocks;
       const h = blocks.find(b => b && b.type === 'heading');
       heading = (h && (pickText(h) || h.text)) || (document.getElementById('v10TopTitle') || {}).textContent || '本篇綱目';
-      srcUrl = `7cth/outline/${V10.confId}-${V10.msgNum}`;
+      srcUrl = V10.getActiveOutlineSourceUrl();
     } else if (STATE.currentArticle && Array.isArray(STATE.currentArticle.blocks)) {
       blocks = STATE.currentArticle.blocks;
       heading = getField(STATE.currentArticle, 'title') || pickText(STATE.currentArticle.title) || '本篇大點';
@@ -12133,8 +12168,12 @@ const StudyWorkbench = {
     const colMap = { 0: 'lifestudy', 1: 'lee', 2: 'nee', 3: '7cth' };
     const col = colMap[colCode] || '';
     if (window.innerWidth < 960) this.close();
-    // If already viewing the exact same article, scroll & highlight immediately!
-    if (STATE.currentArticle && normalizeItemUrl(STATE.currentArticle.url || STATE.currentItemKey || '') === normUrl) {
+    // If already viewing the exact same article or V10 7cth document, scroll & highlight immediately!
+    if (STATE.inReader && STATE.currentArticle && (_urlsMatchForJump(normUrl, STATE.currentArticle.url) || _urlsMatchForJump(normUrl, STATE.currentItemKey))) {
+      applyPendingJumpFocus(normUrl);
+      return;
+    }
+    if (typeof V10 !== 'undefined' && V10.mode === '7cth' && _urlsMatchForJump(normUrl, V10.getCurrentDocUrl())) {
       applyPendingJumpFocus(normUrl);
       return;
     }
@@ -12257,15 +12296,15 @@ const StudyWorkbench = {
     let excludeUrl = '';
     if (typeof V10 !== 'undefined' && V10.mode === '7cth' && Array.isArray(V10.renderBlocks)) {
       blocks = V10.renderBlocks;
-      excludeUrl = `7cth/outline/${V10.confId}-${V10.msgNum}`;
+      excludeUrl = V10.getActiveOutlineSourceUrl();
     } else if (STATE.currentArticle && Array.isArray(STATE.currentArticle.blocks)) {
       blocks = STATE.currentArticle.blocks;
-      excludeUrl = STATE.currentItemKey || '';
+      excludeUrl = normalizeItemUrl(STATE.currentItemKey || STATE.currentArticle.url || '');
     }
     const startBlk = blocks[blockIdx];
     if (!startBlk) return;
     const startTxt = (pickText(startBlk) || startBlk.text || '').trim();
-    const isL1 = /^[壹貳參肆伍陸柒捌玖拾]/.test(startTxt);
+    const isL1 = /^[壹貳贰參参叁肆伍陸陆柒捌玖拾]/.test(startTxt);
     const keys = [];
     const collectFrom = (blk) => {
       if (!blk) return;
@@ -12280,8 +12319,8 @@ const StudyWorkbench = {
       if (nb.type === 'heading') break;
       const nt = (pickText(nb) || nb.text || '').trim();
       if (nb.type === 'outline') {
-        if (/^[壹貳參肆伍陸柒捌玖拾]/.test(nt)) break;
-        if (!isL1 && /^[一二三四五六七八九十][\s　]/.test(nt)) break;
+        if (/^[壹貳贰參参叁肆伍陸陆柒捌玖拾]/.test(nt)) break;
+        if (!isL1 && /^[一二三四五六七八九十]+[\s　、.]/.test(nt)) break;
       }
       collectFrom(nb);
     }
@@ -12300,7 +12339,7 @@ const StudyWorkbench = {
       keys.length ? XrefEngine.getOutlineSources(keys, excludeUrl) : Promise.resolve({ verses_queried: 0, sources: [] })
     ]);
     if (!this.sourcesState || this.sourcesState.heading !== startTxt) return;
-    const origIdx = (typeof startBlk.origIdx === 'number') ? startBlk.origIdx : blockIdx;
+    const origIdx = (typeof startBlk.origIdx === 'number') ? startBlk.origIdx : ((typeof startBlk._src === 'number') ? startBlk._src : blockIdx);
     const pts = (deepData && deepData.points) || {};
     this.sourcesState.deepHits = pts[String(origIdx)] || pts[String(blockIdx)] || [];
     this.sourcesState.data = verseData;
@@ -12632,8 +12671,8 @@ const StudyWorkbench = {
     const st = SpeakingBasket.load();
     const b = SpeakingBasket.activeBasket();
     titleEl.textContent = `🧺 講稿籃・${b.name}`;
-    const isOutlineDoc = (typeof V10 !== 'undefined' && V10.mode === '7cth' && V10.docId === 'outline') ||
-      !!(STATE.currentArticle && String(STATE.currentArticle.url || '').startsWith('7cth/') && (STATE.currentArticle.blocks || []).some(x => x && x.type === 'outline'));
+    const isOutlineDoc = (typeof V10 !== 'undefined' && V10.mode === '7cth' && (V10.docId === 'outline' || V10.docId === 'legacy')) ||
+      !!(STATE.currentArticle && String(STATE.currentItemKey || STATE.currentArticle.url || '').startsWith('7cth/') && (STATE.currentArticle.blocks || []).some(x => x && x.type === 'outline'));
     const basketPills = `<div class="vs-filter-row" style="margin-top:0;">
       ${st.baskets.map(x => `<button type="button" class="vs-flt-pill ${x.id === b.id ? 'active' : ''}" onclick="SpeakingBasket.switchBasket('${escHtml(x.id)}')">${escHtml(x.name)} (${(x.items || []).length})</button>`).join('')}
       <button type="button" class="vs-flt-pill" onclick="SpeakingBasket.createBasket()">＋ 新籃</button>
@@ -12675,6 +12714,42 @@ const StudyWorkbench = {
 };
 
 // ==================== Direct Paragraph Jump & Golden Highlight Helpers ====================
+function _canonJumpUrl(u) {
+  let s = normalizeItemUrl(u || '');
+  if (!s) return '';
+  if (/^Nee\d+\.html$/i.test(s) || s === 'index.html') s = 'Nee/' + s;
+  s = s.replace(/^Lee8\/daoh\/880(\d+)$/, 'Lee8/88$1');
+  return s;
+}
+
+function _urlsMatchForJump(u1, u2) {
+  const a = _canonJumpUrl(u1), b = _canonJumpUrl(u2);
+  return !!(a && b && a === b);
+}
+
+function _expandScriptTerms(terms) {
+  if (!Array.isArray(terms) || !terms.length) return [];
+  const base = terms
+    .map(t => String(t || '').trim())
+    .filter(t => t.length >= 2)
+    .sort((a, b) => b.length - a.length)
+    .slice(0, 6);
+  const seen = new Set();
+  const out = [];
+  const pushU = (s) => {
+    const v = String(s || '').trim();
+    if (v.length >= 2 && !seen.has(v)) { seen.add(v); out.push(v); }
+  };
+  for (const t of base) {
+    pushU(t);
+    if (typeof toSimp === 'function') {
+      pushU(toSimp(t, true));
+      pushU(toSimp(t, false));
+    }
+  }
+  return out;
+}
+
 function clearJumpFocus(ev) {
   if (ev) { ev.stopPropagation(); ev.preventDefault(); }
   document.querySelectorAll('.jump-focus-pill').forEach(el => el.remove());
@@ -12690,11 +12765,7 @@ function clearJumpFocus(ev) {
 
 function highlightTermsInElement(rootEl, terms) {
   if (!rootEl || !Array.isArray(terms) || !terms.length) return;
-  const cleanTerms = terms
-    .map(t => String(t || '').trim())
-    .filter(t => t.length >= 2)
-    .sort((a, b) => b.length - a.length)
-    .slice(0, 6);
+  const cleanTerms = _expandScriptTerms(terms);
   if (!cleanTerms.length) return;
   const buildLoosePattern = (term) => {
     let pat = '';
@@ -12703,20 +12774,20 @@ function highlightTermsInElement(rootEl, terms) {
       if (!/[\u4e00-\u9fffA-Za-z0-9]/.test(ch)) {
         if (!pat.endsWith('[^\\u4e00-\\u9fff]{0,4}')) pat += '[^\\u4e00-\\u9fff]{0,4}';
       } else if (ch === '裏' || ch === '裡' || ch === '里') pat += '[裏裡里]';
-      else if (ch === '豫' || ch === '預') pat += '[豫預]';
+      else if (ch === '豫' || ch === '預' || ch === '预') pat += '[豫預预]';
       else if (ch === '註' || ch === '注') pat += '[註注]';
       else if (ch === '臺' || ch === '台') pat += '[臺台]';
       else if (ch === '祂' || ch === '他') pat += '[祂他]';
       else if (ch === '藉' || ch === '借') pat += '[藉借]';
-      else if (ch === '爲' || ch === '為') pat += '[爲為]';
-      else if (ch === '領' && term[i + 1] === '受') { pat += '(?:領受|接受)'; i++; }
-      else if (ch === '構' && term[i + 1] === '成') { pat += '(?:構成|組織)'; i++; }
+      else if (ch === '爲' || ch === '為' || ch === '为') pat += '[爲為为]';
+      else if ((ch === '領' || ch === '领') && term[i + 1] === '受') { pat += '(?:領受|领受|接受)'; i++; }
+      else if ((ch === '構' || ch === '构') && term[i + 1] === '成') { pat += '(?:構成|构成|組織|组织)'; i++; }
       else if (ch === '管' && (term[i + 1] === '教' || term[i + 1] === '治')) { pat += '管[教治]'; i++; }
       else pat += ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
     return pat.replace(/^(\[[^\]]+\]\{0,4\})+/, '').replace(/(\[[^\]]+\]\{0,4\})+$/, '');
   };
-  const pats = cleanTerms.map(buildLoosePattern).filter(p => p.length >= 2);
+  const pats = Array.from(new Set(cleanTerms.map(buildLoosePattern).filter(p => p.length >= 2)));
   if (!pats.length) return;
   let rx = null;
   try { rx = new RegExp('(' + pats.join('|') + ')', 'g'); } catch (e) { return; }
@@ -12783,28 +12854,57 @@ function applyPendingJumpFocus(currentUrl) {
   const jf = STATE._pendingJumpFocus;
   if (!jf) return false;
   if (Date.now() - (jf.ts || 0) > 25000) { STATE._pendingJumpFocus = null; return false; }
-  const curNorm = normalizeItemUrl(currentUrl || '');
-  if (jf.url && curNorm && jf.url !== curNorm) return false;
+  if (jf.url && currentUrl) {
+    const matchedCur = _urlsMatchForJump(jf.url, currentUrl) ||
+      (STATE.inReader && _urlsMatchForJump(jf.url, STATE.currentItemKey || ''));
+    if (!matchedCur) return false;
+  }
   STATE._pendingJumpFocus = null;
 
-  const root = document.getElementById('readerBody') || document.getElementById('v10Content');
+  const v10c = document.getElementById('v10Content');
+  const isV107cth = typeof V10 !== 'undefined' && V10.mode === '7cth' && !STATE.inReader;
+  const root = isV107cth
+    ? v10c
+    : ((v10c && v10c.querySelector('#readerBody')) || document.getElementById('readerBody') || v10c);
   if (!root) return false;
   clearJumpFocus();
 
   let targetEl = null;
   let actualIdx = jf.paraIdx;
   if (jf.paraIdx >= 0) {
-    targetEl = root.querySelector(`.reader-block[data-pidx="${jf.paraIdx}"]`) ||
-               root.querySelector(`[data-bidx="${jf.paraIdx}"]`);
+    if (!isV107cth) {
+      targetEl = root.querySelector(`.reader-block[data-pidx="${jf.paraIdx}"]`);
+    }
+    if (!targetEl && typeof V10 !== 'undefined' && isV107cth && Array.isArray(V10.renderBlocks)) {
+      let rbIdx = V10.renderBlocks.findIndex(b => b && (b.origIdx === jf.paraIdx || b._src === jf.paraIdx));
+      if (rbIdx < 0 && jf.paraIdx < V10.renderBlocks.length) rbIdx = jf.paraIdx;
+      if (rbIdx >= 0) {
+        if (!V10.isPagedMode() && Array.isArray(V10.pages) && V10.pages.length > 1) {
+          const pFound = V10.pages.findIndex(pg => Array.isArray(pg) && pg.includes(rbIdx));
+          if (pFound >= 0 && pFound !== V10.pageIdx) {
+            V10.pageIdx = pFound;
+            const ce = document.getElementById('v10Content');
+            if (ce) ce.innerHTML = (V10.pages[V10.pageIdx] || []).map(i => V10.formatBlock(V10.renderBlocks[i], i)).join('');
+            applyUiScriptMode();
+          }
+        }
+        targetEl = root.querySelector(`[data-bidx="${rbIdx}"]`);
+      }
+    }
+    if (!targetEl) {
+      targetEl = root.querySelector(`.reader-block[data-pidx="${jf.paraIdx}"]`) ||
+                 root.querySelector(`[data-bidx="${jf.paraIdx}"]`);
+    }
   }
-  // Smart content verification / fallback if index shifted or unavailable
-  if ((!targetEl || (jf.terms && jf.terms.length && !jf.terms.some(t => (targetEl.textContent || '').replace(/[^\u4e00-\u9fff]/g, '').includes(t.replace(/[^\u4e00-\u9fff]/g, '').slice(0, 4))))) && jf.terms && jf.terms.length) {
+  const checkTerms = _expandScriptTerms(jf.terms || []);
+  // Smart content verification / fallback if index shifted or unavailable (supports both Trad & Simp DOM!)
+  if ((!targetEl || (checkTerms.length && !checkTerms.some(t => (targetEl.textContent || '').replace(/[^\u4e00-\u9fff]/g, '').includes(t.replace(/[^\u4e00-\u9fff]/g, '').slice(0, 4))))) && checkTerms.length) {
     const cands = Array.from(root.querySelectorAll('.reader-block[data-pidx], [data-bidx]'));
     let bestScore = 0, bestEl = null;
     for (const el of cands) {
       const txt = (el.textContent || '').replace(/[^\u4e00-\u9fff]/g, '');
       let sc = 0;
-      for (const tm of jf.terms) {
+      for (const tm of checkTerms) {
         const ct = tm.replace(/[^\u4e00-\u9fff]/g, '');
         if (ct.length >= 2 && txt.includes(ct)) sc += ct.length * 2;
         else if (ct.length >= 4 && txt.includes(ct.slice(0, 4))) sc += 4;
@@ -12813,8 +12913,16 @@ function applyPendingJumpFocus(currentUrl) {
     }
     if (bestEl && (!targetEl || bestScore >= 6)) {
       targetEl = bestEl;
-      const ai = parseInt(bestEl.getAttribute('data-pidx') || bestEl.getAttribute('data-bidx') || String(jf.paraIdx), 10);
-      if (!isNaN(ai)) actualIdx = ai;
+      if (bestEl.hasAttribute('data-pidx')) {
+        const ai = parseInt(bestEl.getAttribute('data-pidx'), 10);
+        if (!isNaN(ai)) actualIdx = ai;
+      } else if (bestEl.hasAttribute('data-bidx')) {
+        const bi = parseInt(bestEl.getAttribute('data-bidx'), 10);
+        if (!isNaN(bi)) {
+          const rb = (typeof V10 !== 'undefined' && Array.isArray(V10.renderBlocks)) ? V10.renderBlocks[bi] : null;
+          actualIdx = (rb && typeof rb.origIdx === 'number') ? rb.origIdx : ((rb && typeof rb._src === 'number') ? rb._src : bi);
+        }
+      }
     }
   }
   if (!targetEl) return false;
@@ -12824,8 +12932,9 @@ function applyPendingJumpFocus(currentUrl) {
 
   const pill = document.createElement('div');
   pill.className = 'jump-focus-pill';
-  const lblTxt = `📍 溯源定位${actualIdx >= 0 ? `・第 ${actualIdx + 1} 段` : ''}${jf.label ? `（${jf.label}）` : ''}`;
-  pill.innerHTML = `<span>${escHtml(lblTxt)}</span><button type="button" onclick="clearJumpFocus(event)" title="清除標亮">✕</button>`;
+  const lblTxt = fmtScript(`📍 溯源定位${actualIdx >= 0 ? `・第 ${actualIdx + 1} 段` : ''}${jf.label ? `（${jf.label}）` : ''}`);
+  const clrTitle = fmtScript('清除標亮');
+  pill.innerHTML = `<span>${escHtml(lblTxt)}</span><button type="button" onclick="clearJumpFocus(event)" title="${escHtml(clrTitle)}">✕</button>`;
   // Insert inside .block-content (not as a flex sibling of .block-content!) so paragraph text keeps 100% full width
   const pillHost = targetEl.querySelector('.block-content') || targetEl;
   pillHost.insertBefore(pill, pillHost.firstChild);
@@ -12859,7 +12968,7 @@ function applyPendingJumpFocus(currentUrl) {
 // ==================== Inject Per-Point 🔍 溯源 N Pills on Conference Outlines & Morning Revival ====================
 function _outlineCjkKey(txt) {
   let s = String(txt || '').trim();
-  s = s.replace(/^[壹貳參肆伍陸柒捌玖拾一二三四五六七八九十\dａ-ｚa-z㈠-㈩（）\(\)\.、\s　]+/, '');
+  s = s.replace(/^[壹貳贰參参叁肆伍陸陆柒捌玖拾一二三四五六七八九十\dａ-ｚa-z㈠-㈩（）\(\)\.、\s　]+/, '');
   return s.replace(/[^\u4e00-\u9fff]/g, '').slice(0, 14);
 }
 
@@ -12871,10 +12980,14 @@ async function enhanceOutlineDeepBadges(mode, ctxUrl, blocks) {
   const ptEntries = Object.entries(pts);
   if (!ptEntries.length) return;
 
-  // Build CJK-prefix lookup map from canonical weekData.outline blocks (unlocks Morning Revival 週一-週六 badges!)
+  // Build CJK-prefix lookup map from canonical weekData.outline OR weekData.legacy (unlocks 2021-2026 Morning Revival 週一-週六 badges!)
   const prefixMap = {};
   if (mode === 'v10_mr' && typeof V10 !== 'undefined' && V10.weekData) {
-    const oDoc = V10.weekData.outline || (V10.weekData.docs && V10.weekData.docs.outline);
+    const oDoc = (Array.isArray(V10.weekData.outline) && V10.weekData.outline.length)
+      ? V10.weekData.outline
+      : ((Array.isArray(V10.weekData.legacy) && V10.weekData.legacy.length)
+        ? V10.weekData.legacy
+        : (V10.weekData.docs && V10.weekData.docs.outline));
     const oBlks = Array.isArray(oDoc) ? oDoc : ((oDoc && oDoc.blocks) || []);
     for (const [biS, hits] of ptEntries) {
       const ob = oBlks[Number(biS)];
@@ -12886,21 +12999,25 @@ async function enhanceOutlineDeepBadges(mode, ctxUrl, blocks) {
     }
   }
 
-  const root = mode === 'article' ? document.getElementById('readerBody') : document.getElementById('v10Content');
+  const v10c = document.getElementById('v10Content');
+  const root = mode === 'article'
+    ? ((v10c && v10c.querySelector('#readerBody')) || document.getElementById('readerBody'))
+    : v10c;
   if (!root) return;
 
   // Guard against stale async callback after user navigated away
-  if (mode === 'article' && (!STATE.currentArticle || normalizeItemUrl(STATE.currentArticle.url || '') !== normalizeItemUrl(ctxUrl))) return;
-  if ((mode === 'v10_outline' || mode === 'v10_mr') && (typeof V10 === 'undefined' || V10.mode !== '7cth' || `7cth/outline/${V10.confId}-${V10.msgNum}` !== ctxUrl)) return;
+  if (mode === 'article' && (!STATE.currentArticle || (!_urlsMatchForJump(STATE.currentArticle.url || '', ctxUrl) && !_urlsMatchForJump(STATE.currentItemKey || '', ctxUrl)))) return;
+  if ((mode === 'v10_outline' || mode === 'v10_mr') && (typeof V10 === 'undefined' || V10.mode !== '7cth' || V10.getActiveOutlineSourceUrl() !== ctxUrl)) return;
 
   let injected = 0;
   blocks.forEach((b, idx) => {
     if (!b || typeof b !== 'object') return;
+    if (typeof b._base === 'number' && b._base > 0) return;
     let hits = null;
     if (mode === 'article') {
       hits = pts[String(idx)] || null;
     } else if (mode === 'v10_outline') {
-      const oi = (typeof b.origIdx === 'number') ? b.origIdx : idx;
+      const oi = (typeof b.origIdx === 'number') ? b.origIdx : ((typeof b._src === 'number') ? b._src : idx);
       hits = pts[String(oi)] || pts[String(idx)] || null;
     } else if (mode === 'v10_mr') {
       const k = _outlineCjkKey(b.twgbr || b.std || b.text || '');
@@ -12921,8 +13038,8 @@ async function enhanceOutlineDeepBadges(mode, ctxUrl, blocks) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'ol-deep-btn';
-    btn.title = '離線拆解此點所綜合之跨書報原段與恢復本註解（點擊出處直達原段）';
-    btn.textContent = `🔍 溯源 ${hits.length}`;
+    btn.title = fmtScript('離線拆解此點所綜合之跨書報原段與恢復本註解（點擊出處直達原段）');
+    btn.textContent = fmtScript(`🔍 溯源 ${hits.length}`);
     btn.onclick = (ev) => {
       const txt = (pickText(b) || b.text || '').trim();
       const keys = [];
@@ -12935,10 +13052,21 @@ async function enhanceOutlineDeepBadges(mode, ctxUrl, blocks) {
     injected++;
   });
 
-  // If in paged mode, refresh column layout cleanly only when new badges changed flow height
-  if (injected > 0 && typeof V10 !== 'undefined' && V10.isOpen && V10.isPagedMode()) {
-    const pct = V10.pagedTotal > 1 ? Math.round((V10.pagedIdx / (V10.pagedTotal - 1)) * 100) : 0;
-    V10.applyPagedLayout(false, pct, false);
+  if (injected > 0 && typeof V10 !== 'undefined' && V10.isOpen) {
+    const activeSnap = (NavTrail._activeRestoreSnap && Date.now() < NavTrail._activeRestoreSnap.until)
+      ? NavTrail._activeRestoreSnap.snap
+      : null;
+    if (V10.isPagedMode()) {
+      if (activeSnap && activeSnap.pagedTotal > 1) {
+        NavTrail._restorePagedExact(activeSnap);
+      } else {
+        const pct = V10.pagedTotal > 1 ? Math.round((V10.pagedIdx / (V10.pagedTotal - 1)) * 100) : 0;
+        V10.applyPagedLayout(false, pct, false);
+      }
+    } else if (activeSnap) {
+      NavTrail._restoreScrollExact(activeSnap);
+      requestAnimationFrame(() => NavTrail._restoreScrollExact(activeSnap));
+    }
   }
 }
 
@@ -14660,10 +14788,11 @@ const V10 = {
     this.openToggles = {};
     this.allVersesOpen = false;
     this.pageIdx = 0;
+    const hasPendingJump = !!(STATE._pendingJumpFocus && (Date.now() - (STATE._pendingJumpFocus.ts || 0) <= 25000));
     const effDocId = docId || 'outline';
-    const effResume = (resumeOpts !== null)
-      ? resumeOpts
-      : lookupSavedResumeOpts(`7cth/v10/${this.confId}::${this.msgNum}::${effDocId}`);
+    const effResume = hasPendingJump
+      ? null
+      : ((resumeOpts !== null) ? resumeOpts : lookupSavedResumeOpts(`7cth/v10/${this.confId}::${this.msgNum}::${effDocId}`));
 
     if (effResume) STATE._restoringUntil = Date.now() + 550;
     if (effResume && this.isPagedMode()) {
@@ -14678,7 +14807,9 @@ const V10 = {
       : -1;
     await this.loadWeek(this.confId, this.msgNum, docId, null, false, initJumpBlock, true);
     const actualKey = `7cth/v10/${this.confId}::${this.msgNum}::${this.docId}`;
-    const postResume = (resumeOpts !== null) ? resumeOpts : (docId ? effResume : lookupSavedResumeOpts(actualKey));
+    const postResume = hasPendingJump
+      ? null
+      : ((resumeOpts !== null) ? resumeOpts : (docId ? effResume : lookupSavedResumeOpts(actualKey)));
     if (postResume) {
       STATE._restoringUntil = Date.now() + 550;
       const vp = document.getElementById('v10Viewport');
@@ -14805,10 +14936,11 @@ const V10 = {
       fabLang.title = fmtScript(hasEn ? '切換 純中文 / 中英對照 / English' : '開啟英文對照外部連結');
     }
 
+    const canonicalArtUrl = normalizeItemUrl(STATE.currentItemKey || data.url || '');
     const activeArtUrl = normalizeItemUrl(data.url || STATE.currentItemKey || '');
     if (!isToc && typeof HymnPro !== 'undefined' && HymnPro.isHymnUrl(activeArtUrl)) {
       contentEl.innerHTML = HymnPro.renderArticleHtml(data, articleHighlights);
-      const hasPendingHymnJump = !!(STATE._pendingJumpFocus && (!STATE._pendingJumpFocus.url || STATE._pendingJumpFocus.url === activeArtUrl));
+      const hasPendingHymnJump = !!(STATE._pendingJumpFocus && (!STATE._pendingJumpFocus.url || _urlsMatchForJump(STATE._pendingJumpFocus.url, activeArtUrl) || _urlsMatchForJump(STATE._pendingJumpFocus.url, canonicalArtUrl)));
       if (this.isPagedMode() && HymnPro.getViewTab() === 'text') {
         const toLast = !!this._pendingPagedLast;
         this._pendingPagedLast = false;
@@ -14821,7 +14953,7 @@ const V10 = {
       }
       HymnPro.afterRenderArticle(data);
       if (typeof applyPendingJumpFocus === 'function') {
-        applyPendingJumpFocus(activeArtUrl);
+        applyPendingJumpFocus(canonicalArtUrl);
       }
       syncUnifiedSettingsUI();
       applyUiScriptMode();
@@ -14883,14 +15015,14 @@ const V10 = {
         ${subpagesHtml}
       </div>`;
 
-    const rb = document.getElementById('readerBody');
+    const rb = contentEl.querySelector('#readerBody') || document.getElementById('readerBody');
     if (rb) {
       rb.addEventListener('mouseup', () => scheduleSelectionCheck(20));
       rb.addEventListener('touchend', () => scheduleSelectionCheck(160));
     }
     ensureGlobalSelectionListeners();
 
-    const hasPendingJump = !!(STATE._pendingJumpFocus && (!STATE._pendingJumpFocus.url || STATE._pendingJumpFocus.url === normalizeItemUrl(data.url || STATE.currentItemKey || '')));
+    const hasPendingJump = !!(STATE._pendingJumpFocus && (!STATE._pendingJumpFocus.url || _urlsMatchForJump(STATE._pendingJumpFocus.url, data.url) || _urlsMatchForJump(STATE._pendingJumpFocus.url, canonicalArtUrl)));
     if (this.isPagedMode()) {
       const toLast = !!this._pendingPagedLast;
       this._pendingPagedLast = false;
@@ -14929,14 +15061,14 @@ const V10 = {
       }
       this.updatePagedFooter();
     }
-    if (String(data.url || '').startsWith('bible8/') && typeof enhanceBibleChapterView === 'function') {
+    if (canonicalArtUrl.startsWith('bible8/') && typeof enhanceBibleChapterView === 'function') {
       enhanceBibleChapterView(data);
     }
-    if (String(data.url || '').startsWith('7cth/') && typeof enhanceOutlineDeepBadges === 'function') {
-      enhanceOutlineDeepBadges('article', data.url, data.blocks || []);
+    if (canonicalArtUrl.startsWith('7cth/') && typeof enhanceOutlineDeepBadges === 'function') {
+      enhanceOutlineDeepBadges('article', canonicalArtUrl, data.blocks || []);
     }
     if (typeof applyPendingJumpFocus === 'function') {
-      applyPendingJumpFocus(data.url || STATE.currentItemKey || '');
+      applyPendingJumpFocus(canonicalArtUrl);
     }
     syncUnifiedSettingsUI();
   },
@@ -15362,10 +15494,10 @@ const V10 = {
     if (b.type === 'outline') {
       const cls = _outlineLevelClass(dispTxt || origTxt);
       let srcBtn = '';
-      if ((cls === 'ol-1' || cls === 'ol-2') && this.mode === '7cth' && this.docId === 'outline') {
+      if (this.mode === '7cth' && (this.docId === 'outline' || this.docId === 'legacy')) {
         const blocks = this.renderBlocks || [];
         let hasRefs = (Array.isArray(b.r) && b.r.length > 0) || (Array.isArray(b._xr) && b._xr.some(r => r[2] === 'v' || r[2] === 'ch'));
-        if (!hasRefs) {
+        if (!hasRefs && (cls === 'ol-1' || cls === 'ol-2')) {
           for (let j = idx + 1; j < Math.min(blocks.length, idx + 14); j++) {
             const nb = blocks[j];
             if (!nb || nb.type === 'heading') break;
@@ -15376,7 +15508,7 @@ const V10 = {
           }
         }
         if (hasRefs) {
-          srcBtn = `<button type="button" class="ol-deep-btn ol-src-btn" onclick="StudyWorkbench.openOutlineSources(${idx}, event)" title="${fmtScript('離線溯源此點之原書段落、恢復本註解與共同引經出處')}">🔍 溯源</button>`;
+          srcBtn = `<button type="button" class="ol-deep-btn ol-src-btn" onclick="StudyWorkbench.openOutlineSources(${idx}, event)" title="${fmtScript('離線溯源此點之原書段落、恢復本註解與共同引經出處')}">${fmtScript('🔍 溯源')}</button>`;
         }
       }
       const olStyle = cls === 'ol-1' ? `font-size:${fz + 1.5}px;line-height:${sp.lh};` : baseStyle;
@@ -15390,6 +15522,31 @@ const V10 = {
     if (b.type === 'note') return `<div data-bidx="${idx}" class="block-subheading" style="font-weight:400;">${bodyHtml}</div>`;
     const indent = (isHymn || isPureEnDoc || (langMode === 'en' && hasEn)) ? 'white-space:pre-line;text-indent:0;' : 'text-indent:2em;';
     return `<div data-bidx="${idx}" style="${indent}${baseStyle}">${bodyHtml}</div>`;
+  },
+
+  getActiveOutlineSourceUrl() {
+    const wk = this.weekData;
+    if (!wk) return (this.confId && this.msgNum) ? `7cth/outline/${this.confId}-${this.msgNum}` : '';
+    if (this.docId === 'legacy' && wk.legacy_url) return normalizeItemUrl(wk.legacy_url);
+    if (Array.isArray(wk.outline) && wk.outline.length) return normalizeItemUrl(wk.outline_url || `7cth/outline/${this.confId}-${this.msgNum}`);
+    if (wk.legacy_url) return normalizeItemUrl(wk.legacy_url);
+    return normalizeItemUrl(wk.outline_url || ((this.confId && this.msgNum) ? `7cth/outline/${this.confId}-${this.msgNum}` : ''));
+  },
+
+  getCurrentDocUrl() {
+    const wk = this.weekData;
+    if (!this.confId || !this.msgNum) return '';
+    if (this.docId === 'outline') return normalizeItemUrl((wk && wk.outline_url) || `7cth/outline/${this.confId}-${this.msgNum}`);
+    if (this.docId === 'legacy') return normalizeItemUrl((wk && wk.legacy_url) || '');
+    if (this.docId === 'transcript') return normalizeItemUrl((wk && wk.transcript_url) || `7cth/transcript/${this.confId}-${this.msgNum}`);
+    if (/^[1-6]$/.test(String(this.docId || ''))) return normalizeItemUrl((wk && wk.days && wk.days[this.docId] && wk.days[this.docId].url) || `7cth/mr/${this.confId}-${this.msgNum}-${this.docId}`);
+    if (String(this.docId || '').startsWith('zswz_')) {
+      const zi = parseInt(this.docId.slice(5), 10);
+      return normalizeItemUrl((wk && wk.zswz_readings && wk.zswz_readings[zi] && wk.zswz_readings[zi].url) || '');
+    }
+    if (this.docId === 'hymn') return normalizeItemUrl((wk && wk.hymn && wk.hymn.url) || '');
+    if (this.docId === 'lsm_en') return normalizeItemUrl((wk && wk.lsm_en && wk.lsm_en.url) || '');
+    return '';
   },
 
   toggleFeastBookmark() {
@@ -15481,7 +15638,7 @@ const V10 = {
       <button class="v10-comp-btn ${this.docId === d.id ? 'active' : ''}" title="${escHtml(d.fullLabel || d.label)}" onclick="V10.openDoc('${d.id}')">${escHtml(d.label)}</button>
     `).join('');
     const utilHtml = `
-      ${this.docId === 'outline' ? `<button class="v10-comp-btn" title="一鍵將本篇綱目大點匯入講稿籃" onclick="SpeakingBasket.importCurrentOutline()">📥 匯入大點</button>` : ''}
+      ${(this.docId === 'outline' || this.docId === 'legacy') ? `<button class="v10-comp-btn" title="一鍵將本篇綱目大點匯入講稿籃" onclick="SpeakingBasket.importCurrentOutline()">📥 匯入大點</button>` : ''}
       <button class="v10-comp-btn ${isBm ? 'active' : ''}" title="${isBm ? '移除書籤' : '加入書籤'}" onclick="V10.toggleFeastBookmark()">${isBm ? '🔖 已存' : '🔖'}</button>
       <button class="v10-comp-btn ${isPin ? 'active' : ''}" id="v10FeastPinBtn" title="${pinTitle}" onclick="V10.toggleFeastPin()">${pinLbl}</button>
       ${typeof openEnLinksSheet === 'function' ? `<button class="v10-comp-btn" title="開啟英文原文對照" onclick="openEnLinksSheet(event)">↗ EN</button>` : ''}
@@ -15545,14 +15702,13 @@ const V10 = {
     syncUnifiedSettingsUI();
     applyUiScriptMode();
     if (this.mode === '7cth' && this.confId && this.msgNum) {
-      const outlineUrl = `7cth/outline/${this.confId}-${this.msgNum}`;
-      if (typeof enhanceOutlineDeepBadges === 'function' && (this.docId === 'outline' || /^[1-6]$/.test(String(this.docId || '')))) {
-        enhanceOutlineDeepBadges(this.docId === 'outline' ? 'v10_outline' : 'v10_mr', outlineUrl, this.renderBlocks || []);
+      const outlineUrl = this.getActiveOutlineSourceUrl();
+      const isOutlineTab = (this.docId === 'outline' || this.docId === 'legacy');
+      if (outlineUrl && typeof enhanceOutlineDeepBadges === 'function' && (isOutlineTab || /^[1-6]$/.test(String(this.docId || '')))) {
+        enhanceOutlineDeepBadges(isOutlineTab ? 'v10_outline' : 'v10_mr', outlineUrl, this.renderBlocks || []);
       }
       if (typeof applyPendingJumpFocus === 'function' && STATE._pendingJumpFocus) {
-        const curDocUrl = this.docId === 'outline' ? outlineUrl
-          : this.docId === 'transcript' ? `7cth/transcript/${this.confId}-${this.msgNum}`
-          : /^[1-6]$/.test(String(this.docId || '')) ? `7cth/mr/${this.confId}-${this.msgNum}-${this.docId}` : '';
+        const curDocUrl = this.getCurrentDocUrl();
         if (curDocUrl) applyPendingJumpFocus(curDocUrl);
       }
     }

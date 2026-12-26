@@ -2,7 +2,7 @@
   "version": 1798262265,
   "total_articles": 35332,
   "total_tocs": 3877,
-  "total_size_mb": 285.95,
+  "total_size_mb": 285.91,
   "packs": [
     {
       "id": "bible_refs",
@@ -33,14 +33,14 @@
     {
       "id": "ministry_xref",
       "title": "經文↔職事雙向解經知識圖譜（離線）",
-      "desc": "連結全書庫 17,725 篇職事信息與 1,189 章經文，支援經文解經出處、對應生命讀經與段落直達",
+      "desc": "連結全書庫 16,660 篇職事信息與 1,189 章經文，支援經文解經出處、對應生命讀經與段落直達",
       "file": "pack_ministry_xref.json.gz",
       "url": "api/pack/ministry_xref",
-      "article_count": 1167,
+      "article_count": 1166,
       "toc_count": 0,
-      "size_bytes": 1033716,
-      "size_mb": 0.99,
-      "raw_mb": 3.71,
+      "size_bytes": 988162,
+      "size_mb": 0.94,
+      "raw_mb": 3.63,
       "meta_key": "ministry_xref_v1"
     },
     {
@@ -248,5 +248,6 @@
       "size_mb": 25.95,
       "raw_mb": 117.0
     }
-  ]
+  ],
+  "total_size_bytes": 299795893
 }
