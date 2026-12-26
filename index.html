@@ -4773,7 +4773,7 @@ body.paper-dark .gdiag-dot { fill: #f0b865; }
         </div>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--green);">
-        <span id="androidReadyVerInfo" style="font-size:12.5px;color:var(--ink-soft);">版本：v4.4.0（自動更新待命）</span>
+        <span id="androidReadyVerInfo" style="font-size:12.5px;color:var(--ink-soft);">版本：v4.5.0（自動更新待命）</span>
         <button class="btn-primary" id="btnCheckAndroidUpdCard" style="padding:6px 12px;font-size:12.5px;" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
       </div>
     </div>
@@ -5060,7 +5060,7 @@ body.paper-dark .gdiag-dot { fill: #f0b865; }
     </details>
     <div class="us-row" id="usAndroidUpdateRow" style="display:none;">
       <span class="us-lbl">更新</span>
-      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.4.0・自動更新</span>
+      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.5.0・自動更新</span>
       <button class="v10-btn" id="usAndroidCheckBtn" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
     </div>
   </div>
@@ -5669,6 +5669,18 @@ function requestPinAndroidWidget() {
     }
   } catch (e) {
     showToast('請長按手機桌面空白處 → 選「小工具」→ 加入「主恢復書報」');
+  }
+}
+
+function requestPinAndroidHymnWidget() {
+  try {
+    if (window.AndroidApp && typeof window.AndroidApp.requestPinHymnWidget === 'function') {
+      window.AndroidApp.requestPinHymnWidget();
+    } else {
+      showToast('請升級至 v4.5.0 APK 或長按手機桌面空白處 → 選「小工具 (Widgets)」→ 加入「主恢復書報・詩歌點播小工具」');
+    }
+  } catch (e) {
+    showToast('請長按手機桌面空白處 → 選「小工具」→ 加入「主恢復書報・詩歌點播小工具」');
   }
 }
 
@@ -6558,13 +6570,27 @@ async function bootstrapApp() {
     try { window.AndroidApp.confirmUiBootOk(); } catch (_) {}
   }
 
-  // Check if launched directly from Android or iOS Home-Screen Widget deep link (?open=...&pidx=... or ?drawer=reading)
+  // Check if launched directly from Android or iOS Home-Screen Widget deep link (?open=...&pidx=...&hview=...&hplay=1 or ?hymnpad=1 or ?drawer=reading)
   let launchedKey = null;
   let launchedPidx = -1;
   let launchedDrawer = null;
+  let launchedHView = '';
+  let launchedHPlay = false;
+  let launchedHymnPad = false;
+  let launchedHBook = 'da';
+  let launchedHNum = '';
+  let launchedHSub = 'dial';
   try {
     const sp = new URLSearchParams(window.location.search);
     launchedKey = sp.get('open');
+    launchedHView = (sp.get('hview') || '').trim();
+    launchedHPlay = sp.get('hplay') === '1' || sp.get('hplay') === 'true';
+    if (sp.get('hymnpad') === '1' || sp.get('hymnpad') === 'true') {
+      launchedHymnPad = true;
+      launchedHBook = (sp.get('book') || 'da').trim();
+      launchedHNum = (sp.get('num') || '').trim();
+      launchedHSub = (sp.get('hsub') || 'dial').trim();
+    }
     const rawDr = (sp.get('drawer') || '').trim();
     if (['reading', 'lib', 'msgs', 'notes', 'search'].includes(rawDr)) launchedDrawer = rawDr;
     if (sp.has('pidx')) {
@@ -6572,28 +6598,35 @@ async function bootstrapApp() {
       if (!isNaN(parsedP) && parsedP >= 0) launchedPidx = parsedP;
     }
   } catch (e) {}
-  if (launchedKey || launchedDrawer) {
+  if (launchedKey || launchedDrawer || launchedHymnPad) {
     try {
       const cleanBar = window.location.pathname + (window.location.hash || '');
       window.history.replaceState(null, '', cleanBar);
     } catch (_) {}
   }
   if (launchedKey) {
-    await resumeSpecificReading(launchedKey, launchedPidx);
+    if ((launchedHView || launchedHPlay) && typeof HymnPro !== 'undefined' && typeof HymnPro.openFromWidget === 'function' && HymnPro.isHymnUrl(launchedKey)) {
+      if (typeof V10 !== 'undefined' && !V10.isOpen) await V10.open();
+      HymnPro.openFromWidget(launchedKey, launchedHView, launchedHPlay);
+    } else {
+      await resumeSpecificReading(launchedKey, launchedPidx);
+    }
     if (launchedDrawer && typeof V10 !== 'undefined') V10.openDrawer(launchedDrawer);
     return;
   }
 
   // Always boot straight into the unified 晨興 reader interface
   const realLast = _getBestRealProgress();
-  if (STATE.autoResume && realLast && realLast.item_key && !STATE.hasAutoResumedOnce) {
+  if (STATE.autoResume && realLast && realLast.item_key && !STATE.hasAutoResumedOnce && !launchedHymnPad) {
     STATE.hasAutoResumedOnce = true;
     await resumeSpecificReading(realLast.item_key);
   } else if (typeof V10 !== 'undefined') {
     await V10.open();
-    if (realLast && realLast.item_key && !launchedDrawer) showResumeBar(realLast);
+    if (realLast && realLast.item_key && !launchedDrawer && !launchedHymnPad) showResumeBar(realLast);
   }
-  if (launchedDrawer && typeof V10 !== 'undefined') {
+  if (launchedHymnPad && typeof HymnPro !== 'undefined' && typeof HymnPro.openPadFromWidget === 'function') {
+    HymnPro.openPadFromWidget(launchedHBook, launchedHNum, launchedHSub);
+  } else if (launchedDrawer && typeof V10 !== 'undefined') {
     V10.openDrawer(launchedDrawer);
   }
 }
@@ -10601,6 +10634,44 @@ async function oneTapInstallIosScriptable(btnEl) {
   }
 }
 
+async function oneTapInstallIosHymnWidget(btnEl) {
+  const orig = btnEl ? btnEl.textContent : '';
+  try {
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ 正在準備詩歌小工具…'; }
+    let code = window.IOS_HYMN_SCRIPTABLE_CODE || '';
+    if (!code) {
+      const resp = await fetch(`${API_PREFIX}static/${encodeURIComponent('主恢復書報詩歌小工具.js')}`);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      code = await resp.text();
+    }
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      const curBase = (window.location.origin + window.location.pathname).replace(/\/+$/, '');
+      code = code.replace('serverUrl: ""', 'serverUrl: ' + JSON.stringify(curBase));
+    }
+    const ok = await copyTextSafe(code);
+    if (!ok) throw new Error('剪貼簿權限受限');
+    showToast('✅ 已複製詩歌點播小工具！正打開 Scriptable → 點右上「+」貼上並命名「主恢復書報詩歌小工具」');
+    setTimeout(() => {
+      try { window.location.href = 'scriptable://'; } catch (e) {}
+    }, 400);
+  } catch (err) {
+    showToast('自動複製失敗，可點旁邊「⬇️ .scriptable」直接下載匯入：' + (err.message || err));
+  } finally {
+    if (btnEl) { btnEl.disabled = false; btnEl.textContent = orig; }
+  }
+}
+
+function downloadIosHymnScriptableFile() {
+  const url = `${API_PREFIX}static/${encodeURIComponent('主恢復書報詩歌小工具.scriptable')}`;
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '主恢復書報詩歌小工具.scriptable';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast('⬇️ 已開始下載「主恢復書報詩歌小工具.scriptable」，下載後點分享選 Scriptable 即可匯入！');
+}
+
 async function copyIosScriptableCode(btnEl) {
   const orig = btnEl ? btnEl.textContent : '';
   try {
@@ -10911,7 +10982,7 @@ const AndroidUpdater = {
 
   refreshVersionUI(infoOverride) {
     const info = infoOverride || this.getVersionInfo();
-    const webVer = info.web_version || info.apk_version || '4.4.0';
+    const webVer = info.web_version || info.apk_version || '4.5.0';
     const patchCnt = Number(info.patch_count || 0);
     const otaTag = info.using_ota_ui ? '・熱更新' : '';
     const patchTag = patchCnt > 0 ? `・+${patchCnt} 筆書庫補丁` : '';
@@ -16062,8 +16133,9 @@ const V10 = {
           <div style="font-size:0.83em;opacity:0.86;margin:3px 0 4px;line-height:1.45;">支援桌面放多個小工具各自顯示不同書報（點桌面小工具右上「<strong>1/N ▾</strong>」即可直接換書）！</div>
           ${chosenListHtml}
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="v10-btn active" style="padding:4px 10px;font-size:0.88em;" onclick="requestPinAndroidWidget()">📱 一鍵加到手機桌面</button>
-            <button class="v10-btn" style="padding:4px 10px;font-size:0.88em;" onclick="manualSyncAndroidWidget()">🔄 立即同步</button>
+            <button class="v10-btn active" style="padding:4px 10px;font-size:0.86em;" onclick="requestPinAndroidWidget()">📱 加續讀小工具</button>
+            <button class="v10-btn active" style="padding:4px 10px;font-size:0.86em;" onclick="requestPinAndroidHymnWidget()">🔢 詩歌點播小工具</button>
+            <button class="v10-btn" style="padding:4px 9px;font-size:0.86em;" onclick="manualSyncAndroidWidget()">🔄 同步</button>
           </div>
         </div>`
       : `<div class="v10-drawer-item" style="cursor:default;margin-bottom:8px;border:1px dashed var(--panel-accent);">
@@ -16072,8 +16144,9 @@ const V10 = {
           ${chosenListHtml}
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
             <button class="v10-btn active" style="padding:4px 9px;font-size:0.86em;" onclick="syncToIosScriptableWidget(this)">📲 同步書單至小工具</button>
-            <button class="v10-btn" style="padding:4px 9px;font-size:0.86em;" onclick="oneTapInstallIosScriptable(this)">🍎 安裝小工具</button>
-            <button class="v10-btn" style="padding:4px 9px;font-size:0.86em;" onclick="importWidgetHighlightsFromClipboard()">📥 匯入小工具劃線</button>
+            <button class="v10-btn" style="padding:4px 9px;font-size:0.86em;" onclick="oneTapInstallIosScriptable(this)">🍎 續讀小工具</button>
+            <button class="v10-btn" style="padding:4px 9px;font-size:0.86em;" onclick="oneTapInstallIosHymnWidget(this)">🔢 詩歌點播小工具</button>
+            <button class="v10-btn" style="padding:4px 9px;font-size:0.86em;" onclick="importWidgetHighlightsFromClipboard()">📥 匯入劃線</button>
           </div>
         </div>`;
     if (!progs.length) {
@@ -22278,7 +22351,21 @@ Object.assign(window, {
               }).join('') +
             '</div>' +
           '</div>'
-        ) : '');
+        ) : '') +
+        (window.IS_ANDROID_APK
+          ? '<div style="margin-top:8px;padding:9px 10px;border-radius:11px;border:1px dashed var(--panel-accent);background:var(--panel-pill);">' +
+              '<div style="font-size:12.5px;font-weight:700;color:var(--panel-accent);">🔢 ' + _esc(_fmt('Android「詩歌點播」桌面小工具')) + '</div>' +
+              '<div style="font-size:11.5px;opacity:0.86;margin:3px 0 7px;line-height:1.45;">' + _esc(_fmt('免開 App 直接在手機／平板桌面按數字鍵選詩、即時預覽歌名調號、切換全 11 本詩歌，一鍵開啟歌詞／五線琴譜／伴奏！')) + '</div>' +
+              '<button type="button" class="v10-btn active" style="width:100%;justify-content:center;padding:6px 10px;font-size:12px;" onclick="if(typeof requestPinAndroidHymnWidget===\'function\')requestPinAndroidHymnWidget();">🔢 ' + _esc(_fmt('一鍵加「詩歌點播小工具」到手機桌面')) + '</button>' +
+            '</div>'
+          : '<div style="margin-top:8px;padding:9px 10px;border-radius:11px;border:1px dashed var(--panel-accent);background:var(--panel-pill);">' +
+              '<div style="font-size:12.5px;font-weight:700;color:var(--panel-accent);">🔢 ' + _esc(_fmt('iPhone / iPad「詩歌點播」桌面小工具')) + '</div>' +
+              '<div style="font-size:11.5px;opacity:0.86;margin:3px 0 7px;line-height:1.45;">' + _esc(_fmt('配合免費 Scriptable App 將詩歌數字點播盤放到桌面，點數字鍵即直達點播、五線鋼琴譜或 13 種樂器伴奏！')) + '</div>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                '<button type="button" class="v10-btn active" style="flex:1;justify-content:center;padding:5px 9px;font-size:11.5px;" onclick="if(typeof oneTapInstallIosHymnWidget===\'function\')oneTapInstallIosHymnWidget(this);">🍎 ' + _esc(_fmt('安裝詩歌點播小工具')) + '</button>' +
+                '<button type="button" class="v10-btn" style="padding:5px 9px;font-size:11.5px;" onclick="if(typeof downloadIosHymnScriptableFile===\'function\')downloadIosHymnScriptableFile();">⬇️ .scriptable</button>' +
+              '</div>' +
+            '</div>');
     } else if (UI.drawerSubTab === 'dir') {
       const trees = (window.STATE && window.STATE.catalog && window.STATE.catalog.hymns && window.STATE.catalog.hymns.topic_trees) || {};
       const tree = trees[catId] || [];
@@ -23255,6 +23342,44 @@ Object.assign(window, {
     }
   }
 
+  function openFromWidget(url, viewTab, autoPlay) {
+    const clean = _normUrl(url);
+    if (!clean) return;
+    if (viewTab && ['text', 'piano', 'guitar', 'jianpu', 'learn'].indexOf(viewTab) !== -1) {
+      UI.viewTab = viewTab;
+    } else {
+      UI.viewTab = 'text';
+    }
+    UI.autoPlayPending = Boolean(autoPlay);
+    openHymnInReader(clean);
+  }
+
+  function openPadFromWidget(bookId, rawNum, subtab) {
+    const hCats = (window.STATE && window.STATE.catalog && window.STATE.catalog.hymns && window.STATE.catalog.hymns.categories) || [];
+    if (bookId && hCats.length) {
+      const idx = hCats.findIndex(function (c) { return c.id === String(bookId).trim(); });
+      if (idx >= 0) UI.drawerCatIdx = idx;
+    }
+    UI.drawerSubTab = (subtab === 'dir' || subtab === 'search' || subtab === 'playlists') ? subtab : 'dial';
+    const raw = String(rawNum || '').trim();
+    if (!raw) {
+      UI.dialAppendix = false;
+      UI.dialNum = '';
+    } else if (/^附(\d*)$/.test(raw)) {
+      UI.dialAppendix = true;
+      UI.dialNum = raw.slice(1).replace(/\D+/g, '').slice(0, 4);
+    } else {
+      UI.dialAppendix = false;
+      UI.dialNum = raw.replace(/\D+/g, '').slice(0, 5);
+    }
+    if (typeof window.V10 !== 'undefined') {
+      window.V10.libCat = 'hymns';
+      window.V10.openDrawer('lib');
+    } else if (typeof window.MainDrawer !== 'undefined') {
+      window.MainDrawer.open('list');
+    }
+  }
+
   loadPrefs();
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {
@@ -23268,6 +23393,8 @@ Object.assign(window, {
     isHymnUrl: isHymnUrl,
     getViewTab: function () { return UI.viewTab; },
     setDrawerCatIdx: function (idx) { if (typeof idx === 'number' && idx >= 0) UI.drawerCatIdx = idx; },
+    openFromWidget: openFromWidget,
+    openPadFromWidget: openPadFromWidget,
     renderArticleHtml: renderArticleHtml,
     afterRenderArticle: afterRenderArticle,
     onLeaveHymnView: onLeaveHymnView,

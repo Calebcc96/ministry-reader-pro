@@ -1,27 +1,27 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T07:09:12Z",
+  "updated_at": "2026-12-26T07:38:49Z",
   "apk": {
-    "version_code": 30,
-    "min_recommended_code": 30,
-    "version_name": "4.4.0",
+    "version_code": 31,
+    "min_recommended_code": 31,
+    "version_name": "4.5.0",
     "url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "fallback_url": "https://drive.google.com/file/d/1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc/view?usp=drivesdk",
-    "size_bytes": 445957746,
-    "sha256": "97026a220ba1afc3e489fb9aee0afc47f4836852546fbb3efd26b16033cbbe0e",
-    "notes": "v4.4.0 旗艦升級版：全新原生桌面小工具「浮動選書清單（1/N ▾）」與「多小工具各自獨立顯示不同書報」（手機／摺疊機／平板桌面可同時擺放晨興、生命讀經、文集等多張小工具互不干擾）＋三合一選書同步＋專業電子詩歌本 Pro（五線譜／簡譜、鋼琴／吉他／烏克麗麗和弦指法、自由移調與 13 種離線樂器伴奏；升級 100% 保留所有劃線、筆記與進度）"
+    "size_bytes": 446138504,
+    "sha256": "e59c6d62029bdf32019689b839cb82162063ca7d47487daf286f60df64fda876",
+    "notes": "v4.5.0 雙桌面小工具升級版：新增第二款原生桌面小工具「🎵 主恢復書報・詩歌點播小工具」（免開 App 直接喺手機／平板桌面撳 0–9 及「附」數字鍵即時預覽 5,634 首詩歌歌名與調號、切換全 11 本詩歌，一鍵直達歌詞／五線鋼琴譜／離線伴奏！）＋隨身續讀多小工具自選書單（升級 100% 保留所有劃線、筆記與進度）"
   },
   "web": {
-    "version": "4.4.0",
-    "build": 4400,
+    "version": "4.5.0",
+    "build": 4500,
     "min_apk_code": 23,
     "html_url": "https://calebcc96.github.io/ministry-reader-pro/index.html",
-    "html_sha256": "0fcb919548f222b5a82143db59f2a7def9da1db428e5be1bdf96463eda353630",
-    "html_size": 1275737,
+    "html_sha256": "9e34bc30015de5b9f1132e4075a0badd33d4c42ef609f687e1cbc561a4fc6601",
+    "html_size": 1283207,
     "catalog_url": "https://calebcc96.github.io/ministry-reader-pro/static/catalog.json.gz",
     "catalog_sha256": "b968ede8be17c827ab83b87ad272ec67742b31c51ec658e309727a8f73b3b20b",
     "catalog_size": 1582528,
-    "notes": "v4.4.0 旗艦升級版：新增桌面小工具「三合一自由選書」與多小工具各自獨立顯示不同書報（閱讀頁頂欄 📱＋小工具、書單設為桌面顯示、桌面直接彈出選書清單）；全新「專業電子詩歌本 Pro」（內建五線譜／簡譜對照、鋼琴／吉他／烏克麗麗和弦指法圖、自由升降移調與 13 種離線樂器伴奏）"
+    "notes": "v4.5.0 升級版：新增第二款桌面小工具「🎵 詩歌點播數字鍵盤小工具」（支援桌面直接撳號選詩、切換全 11 本詩歌、即時預覽歌名調號並一鍵開啟歌詞／五線琴譜／13種樂器伴奏），連同「隨身續讀自選書單小工具」與專業電子詩歌本 Pro"
   },
   "patches": [
     {

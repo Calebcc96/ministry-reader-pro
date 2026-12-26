@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ministry-reader-v42';
+const CACHE_VERSION = 'ministry-reader-v43';
 const BASE = new URL('./', self.location.href).pathname;
 const SHELL_URLS = [
   './',
@@ -6,7 +6,8 @@ const SHELL_URLS = [
   './static/icon-192.png',
   './static/icon-512.png',
   './static/apple-touch-icon.png',
-  './static/%E4%B8%BB%E6%81%A2%E5%BE%A9%E6%9B%B8%E5%A0%B1%E5%B0%8F%E5%B7%A5%E5%85%B7.js'
+  './static/%E4%B8%BB%E6%81%A2%E5%BE%A9%E6%9B%B8%E5%A0%B1%E5%B0%8F%E5%B7%A5%E5%85%B7.js',
+  './static/%E4%B8%BB%E6%81%A2%E5%BE%A9%E6%9B%B8%E5%A0%B1%E8%A9%A9%E6%AD%8C%E5%B0%8F%E5%B7%A5%E5%85%B7.js'
 ];
 
 self.addEventListener('install', (event) => {

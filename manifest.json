@@ -1,7 +1,7 @@
 {
   "name": "主恢復書報繁體閱讀器",
   "short_name": "主恢復書報",
-  "description": "倪柝聲文集、李常受文集、生命讀經、七次特會、晨興聖言、結晶讀經、聖經恢復本與詩歌——支援 iPhone 與 Android 完全離線閱讀、四色螢光筆劃線與自動記憶進度。",
+  "description": "倪柝聲文集、李常受文集、生命讀經、七次特會、晨興聖言、結晶讀經、聖經恢復本與詩歌——支援 iPhone 與 Android 完全離線閱讀、四色螢光筆劃線、五線譜／吉他和弦／13種樂器伴奏與桌面小工具。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,7 +9,7 @@
   "background_color": "#FAF6EE",
   "theme_color": "#FAF6EE",
   "lang": "zh-Hant-TW",
-  "categories": ["books", "education", "lifestyle"],
+  "categories": ["books", "education", "music", "lifestyle"],
   "icons": [
     {
       "src": "static/icon-192.png",
@@ -28,6 +28,22 @@
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "🎵 詩歌點播鍵盤",
+      "short_name": "詩歌點播",
+      "description": "直接開啟全 11 本 5,634 首詩歌數字點播盤、五線譜與伴奏",
+      "url": "./?hymnpad=1",
+      "icons": [{ "src": "static/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "📖 在讀與小工具書單",
+      "short_name": "在讀書單",
+      "description": "開啟在讀進度與桌面小工具自選書單",
+      "url": "./?drawer=reading",
+      "icons": [{ "src": "static/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
