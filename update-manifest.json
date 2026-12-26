@@ -1,27 +1,27 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T04:22:23Z",
+  "updated_at": "2026-12-26T07:09:12Z",
   "apk": {
-    "version_code": 29,
-    "min_recommended_code": 29,
-    "version_name": "4.3.0",
+    "version_code": 30,
+    "min_recommended_code": 30,
+    "version_name": "4.4.0",
     "url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "fallback_url": "https://drive.google.com/file/d/1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc/view?usp=drivesdk",
-    "size_bytes": 433739378,
-    "sha256": "359f7f5481a892304f4ec6e83a596c085bdc731c0e5fa60aefb88c1dd38a5a99",
-    "notes": "v4.3.0 深度完美版：升級原生桌面小工具（支援晨興／綱目／聽抄全文逐段續讀、雙向劃線、精準跳段、平板自適應行數與一鍵加到桌面）＋原生極速離線全文搜尋＋免打擾靜默自動更新（升級 100% 保留所有劃線、筆記與進度）"
+    "size_bytes": 445957746,
+    "sha256": "97026a220ba1afc3e489fb9aee0afc47f4836852546fbb3efd26b16033cbbe0e",
+    "notes": "v4.4.0 旗艦升級版：全新原生桌面小工具「浮動選書清單（1/N ▾）」與「多小工具各自獨立顯示不同書報」（手機／摺疊機／平板桌面可同時擺放晨興、生命讀經、文集等多張小工具互不干擾）＋三合一選書同步＋專業電子詩歌本 Pro（五線譜／簡譜、鋼琴／吉他／烏克麗麗和弦指法、自由移調與 13 種離線樂器伴奏；升級 100% 保留所有劃線、筆記與進度）"
   },
   "web": {
-    "version": "4.3.0",
-    "build": 4300,
+    "version": "4.4.0",
+    "build": 4400,
     "min_apk_code": 23,
     "html_url": "https://calebcc96.github.io/ministry-reader-pro/index.html",
-    "html_sha256": "6709363b44783db08e704151faf1e7a6c6bfb5018f23e07a4376965984ae4d87",
-    "html_size": 934273,
+    "html_sha256": "0fcb919548f222b5a82143db59f2a7def9da1db428e5be1bdf96463eda353630",
+    "html_size": 1275737,
     "catalog_url": "https://calebcc96.github.io/ministry-reader-pro/static/catalog.json.gz",
-    "catalog_sha256": "8b764b234c0e191aa1ae28124c967475f6ec148c34cbc1225cf38404b54a1474",
-    "catalog_size": 1382896,
-    "notes": "v4.3.0 深度完美版：全面升級手機桌面小工具（支援晨興／特會逐段續讀、雙向劃線同步、點開精準跳段與一鍵加到桌面）；新增 Android 與 iOS 離線全文＋單篇搜尋；優化 iPhone 離線包更新偵測並節省 ~278 MB 重複快取空間；完善全域簡體中文動態彈窗"
+    "catalog_sha256": "b968ede8be17c827ab83b87ad272ec67742b31c51ec658e309727a8f73b3b20b",
+    "catalog_size": 1582528,
+    "notes": "v4.4.0 旗艦升級版：新增桌面小工具「三合一自由選書」與多小工具各自獨立顯示不同書報（閱讀頁頂欄 📱＋小工具、書單設為桌面顯示、桌面直接彈出選書清單）；全新「專業電子詩歌本 Pro」（內建五線譜／簡譜對照、鋼琴／吉他／烏克麗麗和弦指法圖、自由升降移調與 13 種離線樂器伴奏）"
   },
   "patches": [
     {
@@ -33,6 +33,16 @@
       "size_bytes": 2029255,
       "min_apk_code": 23,
       "max_apk_code": 27
+    },
+    {
+      "id": "v440-hymns",
+      "version": 1,
+      "title": "全書庫 5,634 首詩歌離線樂譜・和弦・雙語・分類升級",
+      "url": "https://calebcc96.github.io/ministry-reader-pro/static/patches/patch_v440-hymns_v1.json.gz",
+      "sha256": "7f57f79f3116fcc376faabf674a542204d8ba6cce12ced6538f5d88a478eed26",
+      "size_bytes": 11907785,
+      "min_apk_code": 23,
+      "max_apk_code": 29
     }
   ]
 }

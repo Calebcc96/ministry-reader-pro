@@ -1,8 +1,8 @@
 {
-  "version": 1798252381,
+  "version": 1798262265,
   "total_articles": 35332,
   "total_tocs": 3877,
-  "total_size_mb": 277.63,
+  "total_size_mb": 285.95,
   "packs": [
     {
       "id": "bible_refs",
@@ -143,26 +143,26 @@
     {
       "id": "others_1",
       "title": "詩歌・文摘・問答・其他（1/2）",
-      "desc": "含 5,634 首詩歌與專集第 1 部分（4,125 篇）",
+      "desc": "含 5,634 首詩歌（離線樂譜・和弦・雙語）與專集第 1 部分（1,841 篇）",
       "file": "pack_others_1.json.gz",
       "url": "api/pack/others_1",
-      "article_count": 4125,
+      "article_count": 1841,
       "toc_count": 48,
-      "size_bytes": 29088918,
-      "size_mb": 27.74,
-      "raw_mb": 129.29
+      "size_bytes": 22718073,
+      "size_mb": 21.67,
+      "raw_mb": 99.75
     },
     {
       "id": "others_2",
       "title": "詩歌・文摘・問答・其他（2/2）",
-      "desc": "含 5,634 首詩歌與專集第 2 部分（4,124 篇）",
+      "desc": "含 5,634 首詩歌（離線樂譜・和弦・雙語）與專集第 2 部分（6,408 篇）",
       "file": "pack_others_2.json.gz",
       "url": "api/pack/others_2",
-      "article_count": 4124,
+      "article_count": 6408,
       "toc_count": 0,
-      "size_bytes": 3279260,
-      "size_mb": 3.13,
-      "raw_mb": 20.8
+      "size_bytes": 18375060,
+      "size_mb": 17.52,
+      "raw_mb": 94.37
     },
     {
       "id": "lee8_1",

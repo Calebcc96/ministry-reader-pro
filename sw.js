@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ministry-reader-v41';
+const CACHE_VERSION = 'ministry-reader-v42';
 const BASE = new URL('./', self.location.href).pathname;
 const SHELL_URLS = [
   './',

@@ -89,7 +89,12 @@ function tryImportClipboard(st, forceToast) {
     }
     if (payload.serverUrl) st.serverUrl = String(payload.serverUrl);
     st.lastSyncTs = ts || Date.now();
-    st.activeIdx = 0;
+    let nextActive = 0;
+    if (payload.activeKey) {
+      const foundIdx = st.readings.findIndex((r) => r.item_key === String(payload.activeKey));
+      if (foundIdx >= 0) nextActive = foundIdx;
+    }
+    st.activeIdx = nextActive;
     saveState(st);
     return true;
   } catch (e) {
@@ -104,7 +109,7 @@ async function tryRefreshFromServer(st) {
     req.timeoutInterval = 2;
     const data = await req.loadJSON();
     if (data && Array.isArray(data.readings) && data.readings.length) {
-      st.readings = data.readings.slice(0, 8);
+      st.readings = data.readings.slice(0, 12);
       if (st.activeIdx >= st.readings.length) st.activeIdx = 0;
       if (Array.isArray(data.highlights)) {
         const seen = {};
@@ -119,12 +124,42 @@ async function tryRefreshFromServer(st) {
   return false;
 }
 
-function getCurrentItem(st) {
+function ensureReadings(st) {
   if (!st.readings || !st.readings.length) {
     st.readings = SEED_READINGS.slice();
   }
   if (st.activeIdx < 0 || st.activeIdx >= st.readings.length) st.activeIdx = 0;
-  return st.readings[st.activeIdx];
+}
+
+function resolveWidgetIndex(st, paramStr, explicitBidx) {
+  ensureReadings(st);
+  const len = st.readings.length;
+  if (typeof explicitBidx === "number" && !isNaN(explicitBidx) && explicitBidx >= 0 && explicitBidx < len) {
+    return explicitBidx;
+  }
+  const p = String(paramStr || "").trim();
+  if (p && !/^(next_book|prev_book|next_para|prev_para|highlight|open|pick_book|sync_clipboard)$/i.test(p)) {
+    if (/^\d+$/.test(p)) {
+      const n = parseInt(p, 10) - 1;
+      if (n >= 0 && n < len) return n;
+    }
+    const pl = p.toLowerCase();
+    const hit = st.readings.findIndex((r) =>
+      String(r.book_title || "").toLowerCase().indexOf(pl) !== -1 ||
+      String(r.chapter_title || "").toLowerCase().indexOf(pl) !== -1 ||
+      String(r.item_key || "").toLowerCase().indexOf(pl) !== -1
+    );
+    if (hit >= 0) return hit;
+  }
+  return st.activeIdx;
+}
+
+function getCurrentItem(st, explicitIdx) {
+  ensureReadings(st);
+  const idx = (typeof explicitIdx === "number" && explicitIdx >= 0 && explicitIdx < st.readings.length)
+    ? explicitIdx
+    : st.activeIdx;
+  return st.readings[idx];
 }
 
 function isParaHighlighted(st, itemKey, pidx) {
@@ -175,17 +210,19 @@ function toggleParaHighlight(st, item, pidx) {
   return true;
 }
 
-function actionUrl(action) {
-  return "scriptable:///run?scriptName=" + encodeURIComponent(SCRIPT_NAME) + "&action=" + encodeURIComponent(action);
+function actionUrl(action, bidx) {
+  let u = "scriptable:///run?scriptName=" + encodeURIComponent(SCRIPT_NAME) + "&action=" + encodeURIComponent(action);
+  if (typeof bidx === "number" && bidx >= 0) u += "&bidx=" + bidx;
+  return u;
 }
 
-function addActionPill(row, label, action, bgHex, txtHex) {
+function addActionPill(row, label, action, bgHex, txtHex, bidx) {
   const pill = row.addStack();
   pill.backgroundColor = new Color(bgHex);
   pill.cornerRadius = 7;
   pill.setPadding(4, 6, 4, 6);
   pill.centerAlignContent();
-  pill.url = actionUrl(action);
+  pill.url = actionUrl(action, bidx);
   const t = pill.addText(label);
   t.font = Font.semiboldSystemFont(10.5);
   t.textColor = new Color(txtHex);
@@ -198,7 +235,10 @@ function buildDesktopWidget(st) {
   w.backgroundColor = new Color("#FAF6EE");
   w.setPadding(9, 10, 9, 10);
 
-  const cur = getCurrentItem(st);
+  const wParam = String(args.widgetParameter || "").trim();
+  const wIdx = resolveWidgetIndex(st, wParam, -1);
+  const hasLockedParam = Boolean(wParam && !/^(next_book|prev_book|next_para|prev_para|highlight|open|pick_book|sync_clipboard)$/i.test(wParam));
+  const cur = getCurrentItem(st, wIdx);
   const paras = cur.paragraphs || [];
   const totalParas = Math.max(1, paras.length);
   const pidx = Math.max(0, Math.min(totalParas - 1, Number(cur.paragraph_index || 0)));
@@ -213,7 +253,7 @@ function buildDesktopWidget(st) {
   hdr.backgroundColor = new Color("#8B2635");
   hdr.cornerRadius = 9;
   hdr.setPadding(5, 8, 5, 8);
-  hdr.url = actionUrl("open");
+  hdr.url = actionUrl("open", wIdx);
 
   const titleCol = hdr.addStack();
   titleCol.layoutVertically();
@@ -233,8 +273,8 @@ function buildDesktopWidget(st) {
   cntPill.backgroundColor = new Color("#FFFFFF", 0.22);
   cntPill.cornerRadius = 6;
   cntPill.setPadding(3, 6, 3, 6);
-  cntPill.url = actionUrl("next_book");
-  const cntTxt = cntPill.addText((st.activeIdx + 1) + "/" + st.readings.length + " ▸");
+  cntPill.url = actionUrl(hasLockedParam ? "open" : "pick_book", wIdx);
+  const cntTxt = cntPill.addText((wIdx + 1) + "/" + st.readings.length + (hasLockedParam ? " 📌" : " ▾"));
   cntTxt.font = Font.semiboldSystemFont(10);
   cntTxt.textColor = new Color("#FFFFFF");
 
@@ -248,7 +288,7 @@ function buildDesktopWidget(st) {
   pInd.font = Font.mediumSystemFont(10);
   pInd.textColor = new Color("#7D756C");
   metaRow.addSpacer();
-  const hlInd = metaRow.addText(hlHit ? "🖍️ 本段已劃線" : "👆 點段內可單字劃線");
+  const hlInd = metaRow.addText(hlHit ? "🖍️ 本段已劃線" : "👆 點右上 ▾ 可選書");
   hlInd.font = Font.semiboldSystemFont(9.5);
   hlInd.textColor = new Color(hlHit ? "#8B2635" : "#9E9589");
 
@@ -260,7 +300,7 @@ function buildDesktopWidget(st) {
   bodyBox.backgroundColor = hlHit ? new Color("#FFF0C2") : new Color("#EFE8DA", 0.55);
   bodyBox.cornerRadius = 8;
   bodyBox.setPadding(6, 8, 6, 8);
-  bodyBox.url = actionUrl("open");
+  bodyBox.url = actionUrl("open", wIdx);
 
   const bodyTxt = bodyBox.addText(paraText);
   bodyTxt.font = Font.systemFont(family === "large" ? 13.5 : 12.5);
@@ -275,17 +315,17 @@ function buildDesktopWidget(st) {
   bar.layoutHorizontally();
   bar.centerAlignContent();
   if (family === "small") {
-    addActionPill(bar, "轉書 ▸", "next_book", "#EDE4D3", "#4E4840");
+    addActionPill(bar, "選書 ▾", "pick_book", "#EDE4D3", "#4E4840", wIdx);
     bar.addSpacer(4);
-    addActionPill(bar, "下段 ▼", "next_para", "#F7E3E5", "#8B2635");
+    addActionPill(bar, "下段 ▼", "next_para", "#F7E3E5", "#8B2635", wIdx);
   } else {
-    addActionPill(bar, "◀ 轉書 ▶", "next_book", "#EDE4D3", "#4E4840");
+    addActionPill(bar, "選書 ▾", "pick_book", "#EDE4D3", "#4E4840", wIdx);
     bar.addSpacer(4);
-    addActionPill(bar, "▲ 上段", "prev_para", "#EDE4D3", "#4E4840");
+    addActionPill(bar, "▲ 上段", "prev_para", "#EDE4D3", "#4E4840", wIdx);
     bar.addSpacer(4);
-    addActionPill(bar, "下一段 ▼", "next_para", "#F7E3E5", "#8B2635");
+    addActionPill(bar, "下一段 ▼", "next_para", "#F7E3E5", "#8B2635", wIdx);
     bar.addSpacer();
-    addActionPill(bar, hlHit ? "✅ 已劃線" : "🖍️ 劃線", "highlight", "#FAE7B8", "#6B3D08");
+    addActionPill(bar, hlHit ? "✅ 已劃線" : "🖍️ 劃線", "highlight", "#FAE7B8", "#6B3D08", wIdx);
   }
 
   return w;
@@ -573,17 +613,50 @@ if (${safeToast}) toast(${safeToast});
 async function main() {
   let state = loadState();
   const fullReaderPath = fm.joinPath(fm.documentsDirectory(), "full_reader_ios.html");
-  const action = (args.queryParameters && args.queryParameters.action) || (args.widgetParameter || "");
+  const qParams = args.queryParameters || {};
+  const action = qParams.action || "";
+  const rawBidx = qParams.bidx !== undefined ? parseInt(String(qParams.bidx), 10) : -1;
   let toastMsg = "";
 
   const clipImported = tryImportClipboard(state, action === "sync_clipboard");
   if (clipImported) {
-    toastMsg = "✅ 已同步在讀書單至 iPhone 小工具！";
+    toastMsg = "✅ 已同步小工具專屬書單至 iPhone 桌面！";
   }
   await tryRefreshFromServer(state);
 
-  const cur = getCurrentItem(state);
-  if (action === "next_book") {
+  const effIdx = resolveWidgetIndex(state, args.widgetParameter, rawBidx);
+  const cur = getCurrentItem(state, effIdx);
+  if (action === "open" && rawBidx >= 0 && rawBidx < state.readings.length) {
+    state.activeIdx = rawBidx;
+  } else if (action === "pick_book" && !config.runsInWidget) {
+    ensureReadings(state);
+    const picker = new Alert();
+    picker.title = "📱 選擇桌面小工具顯示的書報";
+    picker.message = "點選即切換（提示：長按桌面小工具 →「編輯小工具 → Parameter」輸入 1、2 或書名，可放多個小工具各自顯示不同書報！）";
+    state.readings.forEach((r, i) => {
+      const bk = r.book_title ? ("《" + r.book_title + "》") : "";
+      const ch = r.chapter_title || r.item_key;
+      const same = r.book_title && String(r.book_title).replace(/[\s\u3000]/g, "") === String(ch).replace(/[\s\u3000]/g, "");
+      const lbl = (i === state.activeIdx ? "✓ " : "") + (i + 1) + ". " + (same ? bk : (bk + ch));
+      picker.addAction(lbl);
+    });
+    picker.addAction("📚 開啟主閱讀器挑選更多書報");
+    picker.addCancelAction("取消");
+    const chosen = await picker.presentSheet();
+    if (chosen >= 0 && chosen < state.readings.length) {
+      state.activeIdx = chosen;
+      saveState(state);
+      Script.complete();
+      return;
+    } else if (chosen === state.readings.length) {
+      const base = (state.serverUrl && /^https?:\/\//i.test(state.serverUrl))
+        ? (state.serverUrl.replace(/\/+$/, "") + "/?drawer=reading")
+        : (PWA_BASE_URL + "?drawer=reading");
+      Safari.open(base);
+      Script.complete();
+      return;
+    }
+  } else if (action === "next_book") {
     state.activeIdx = (state.activeIdx + 1) % state.readings.length;
     saveState(state);
   } else if (action === "prev_book") {
