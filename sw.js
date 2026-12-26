@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'ministry-reader-v40';
+const CACHE_VERSION = 'ministry-reader-v41';
 const BASE = new URL('./', self.location.href).pathname;
 const SHELL_URLS = [
   './',
@@ -38,6 +38,13 @@ self.addEventListener('fetch', (event) => {
 
   const path = url.pathname;
   const rel = path.startsWith(BASE) ? path.slice(BASE.length) : path.replace(/^\/+/, '');
+
+  // Never duplicate large .json.gz offline packs or OTA patches in CacheStorage (~278 MB saved on iOS Safari;
+  // unpacked articles are already persisted permanently inside OfflineIDB!)
+  if ((rel.startsWith('static/packs/') && rel.endsWith('.json.gz')) || rel.startsWith('static/patches/')) {
+    return;
+  }
+
   const isShell = req.mode === 'navigate' || rel === '' || rel === 'index.html' || rel === 'manifest.json' || rel.startsWith('static/');
   const isCacheableApi = rel === 'api/catalog' || rel === 'api/packs' || rel === 'api/preload' ||
     rel.startsWith('api/bible/') || rel.startsWith('api/7cth/') || rel.startsWith('api/outline/');

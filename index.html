@@ -2776,13 +2776,20 @@
     <div id="offlineAndroidReadyCard" class="card" style="display:none;background:var(--green-soft);border-color:var(--green);margin-bottom:0;">
       <div style="font-weight:700;font-size:15px;color:var(--green);">✅ 全部書庫已內建於本 Android App（無需下載）</div>
       <div style="font-size:13px;color:var(--ink);margin-top:6px;line-height:1.7;">
-        • 內建 <strong>40,717 篇文章</strong>、<strong>5,634 首詩歌</strong>、<strong>1,189 章恢復本聖經＋註解</strong> 及 <strong>1997–2026 七次特會與晨興聖言</strong>。<br/>
-        • 初次開啟 App 已自動部署至手機本機資料庫，<strong>開飛航模式／無網路都可 100% 離線即開即讀</strong>。<br/>
-        • 只需打開左上角 <strong>「☰ 總覽 → 📚 書庫」</strong> 即可瀏覽全部內容，完全不用另外下載任何書庫包！<br/>
+        • 內建 <strong>35,332 篇純文字書報</strong>、<strong>5,634 首詩歌</strong>、<strong>1,189 章恢復本聖經＋註解</strong> 及 <strong>1997–2026 七次特會與晨興聖言</strong>。<br/>
+        • 初次開啟 App 已自動部署至手機本機資料庫，<strong>開飛航模式／無網路都可 100% 離線即開即讀與全文搜尋</strong>。<br/>
         • <strong>自動更新已啟用</strong>：連網時會自動靜默更新最新介面與新特會書庫，且 100% 保留劃線、筆記與在讀進度。
       </div>
+      <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);">
+        <div style="font-weight:700;font-size:13.5px;color:var(--ink);">📱 Android 桌面隨身續讀小工具</div>
+        <div style="font-size:12px;color:var(--ink-soft);margin:3px 0 8px;">免開 App 直接在手機／平板桌面上下翻段、切換「在讀」書單、一鍵劃線，點文字即直達該段。</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-primary" style="padding:6px 12px;font-size:12.5px;" onclick="requestPinAndroidWidget()">📌 一鍵加到手機桌面</button>
+          <button class="btn-outline" style="padding:6px 12px;font-size:12.5px;" onclick="manualSyncAndroidWidget()">🔄 立即同步在讀至小工具</button>
+        </div>
+      </div>
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--green);">
-        <span id="androidReadyVerInfo" style="font-size:12.5px;color:var(--ink-soft);">版本：v3.6.1（自動更新待命）</span>
+        <span id="androidReadyVerInfo" style="font-size:12.5px;color:var(--ink-soft);">版本：v4.3.0（自動更新待命）</span>
         <button class="btn-primary" id="btnCheckAndroidUpdCard" style="padding:6px 12px;font-size:12.5px;" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
       </div>
     </div>
@@ -2806,7 +2813,7 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn-primary" id="btnDownloadEssentialPacks" style="flex:1;min-width:170px;background:#0F766E;padding:10px 12px;font-size:13px;" onclick="downloadEssentialOfflinePacks()">⭐ 必裝基本包（約 89 MB）<div style="font-size:11px;font-weight:400;opacity:0.92;margin-top:2px;">聖經＋註解・全部特會晨興・詩歌</div></button>
-          <button class="btn-primary" id="btnDownloadAllPacks" style="flex:1;min-width:170px;padding:10px 12px;font-size:13px;" onclick="downloadAllOfflinePacks()">⬇️ 全部 18 包一次下載（約 290 MB）<div style="font-size:11px;font-weight:400;opacity:0.92;margin-top:2px;">含倪／李文集・生命讀經・單行本</div></button>
+          <button class="btn-primary" id="btnDownloadAllPacks" style="flex:1;min-width:170px;padding:10px 12px;font-size:13px;" onclick="downloadAllOfflinePacks()">⬇️ 全部 20 包一次下載／更新（約 278 MB）<div style="font-size:11px;font-weight:400;opacity:0.92;margin-top:2px;">含倪／李文集・生命讀經・單行本・精選資源</div></button>
         </div>
         <div id="packBatchProgWrap" style="display:none;margin-top:10px;">
           <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);margin-bottom:4px;">
@@ -2816,6 +2823,16 @@
           <div style="height:8px;background:var(--bg-muted);border-radius:999px;overflow:hidden;">
             <div id="packBatchProgFill" style="height:100%;width:0%;background:linear-gradient(90deg,#0F766E,#8B2635);transition:width 0.25s;"></div>
           </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;padding:10px 12px;border-color:var(--border);background:var(--bg-elevated);">
+        <div style="font-weight:700;font-size:13.5px;color:var(--ink);">📱 iPhone / iPad 桌面隨身續讀小工具（Scriptable）</div>
+        <div style="font-size:12px;color:var(--ink-soft);margin:3px 0 8px;">將「在讀」書單與晨興／綱目段落同步到 iOS 桌面小工具，免開 App 翻段與劃線，點開啟即直達本篇與該段。</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn-primary" style="padding:6px 11px;font-size:12px;background:#0F766E;" onclick="syncToIosScriptableWidget(this)">📲 同步書單至小工具</button>
+          <button class="btn-outline" style="padding:6px 11px;font-size:12px;" onclick="oneTapInstallIosScriptable(this)">🍎 安裝小工具</button>
+          <button class="btn-outline" style="padding:6px 11px;font-size:12px;" onclick="importWidgetHighlightsFromClipboard()">📥 匯入小工具劃線</button>
         </div>
       </div>
 
@@ -2837,7 +2854,7 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px;">
           <div class="card" style="background:var(--gold-soft);border-color:var(--gold);margin-bottom:0;">
             <div style="font-weight:700;font-size:13.5px;color:var(--ink);">🤖 Android 原生離線 APK（含桌面小工具）</div>
-            <div style="font-size:12px;color:var(--ink-soft);margin:4px 0 8px;">內建全部 40,717 篇繁體書報（含 5,634 首詩歌）與自動更新，安裝後免下載即全離線。</div>
+            <div style="font-size:12px;color:var(--ink-soft);margin:4px 0 8px;">內建全部 35,332 篇純文字書報（含 5,634 首詩歌）與自動更新，安裝後免下載即全離線。</div>
             <button class="btn-primary" id="modalAndroidApkBtn" onclick="downloadChunkedBundle('apk', this)">⬇️ 下載 Android APK</button>
           </div>
           <div class="card" style="background:var(--bg-elevated);margin-bottom:0;">
@@ -3059,7 +3076,7 @@
     </details>
     <div class="us-row" id="usAndroidUpdateRow" style="display:none;">
       <span class="us-lbl">更新</span>
-      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.2.0・自動更新</span>
+      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.3.0・自動更新</span>
       <button class="v10-btn" id="usAndroidCheckBtn" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
     </div>
   </div>
@@ -3340,7 +3357,12 @@ function applyUiScriptMode() {
     document.getElementById('canduSheet'),
     document.getElementById('enLinksSheet'),
     document.getElementById('androidUpdateSheet'),
+    document.getElementById('androidOtaBanner'),
     document.getElementById('mobileOfflineModal'),
+    document.getElementById('mainDrawer'),
+    document.getElementById('readingListModal'),
+    document.getElementById('macModal'),
+    document.getElementById('searchModal'),
     document.getElementById('v10HlBar'),
     document.getElementById('hlQuickBar'),
     document.getElementById('hlPopover')
@@ -3488,14 +3510,17 @@ function sortProgressList(arr) {
 }
 
 function mergeProgressLists(listA, listB) {
+  const hasReal = [...(listA || []), ...(listB || [])].some(r => r && r.item_key && !r.is_sample);
   const map = {};
   for (const src of [listA || [], listB || []]) {
     for (const raw of src) {
       if (!raw || !raw.item_key) continue;
+      if (raw.is_sample && hasReal) continue;
       const k = normalizeItemUrl(raw.item_key);
       if (!k) continue;
-      if (!raw.pinned && (k.startsWith('sg/') || k.startsWith('7cth/hymn/') || /index\d*\.html$/i.test(k))) continue;
-      const item = { ...raw, item_key: k, pinned: raw.pinned ? 1 : 0 };
+      const effPinned = (raw.pinned && !raw.is_sample) ? 1 : 0;
+      if (!effPinned && !raw.is_sample && (k.startsWith('sg/') || k.startsWith('7cth/hymn/') || /index\d*\.html$/i.test(k))) continue;
+      const item = { ...raw, item_key: k, pinned: effPinned };
       const gk = getProgressGroupKey(item);
       const ex = map[gk];
       if (!ex) {
@@ -3565,7 +3590,9 @@ function loadLocalUserState() {
   } catch (e) {}
   try {
     const pr = JSON.parse(localStorage.getItem('ministry_reading_progress') || 'null');
-    if (pr && pr.item_key) STATE.progress = { ...pr, item_key: normalizeItemUrl(pr.item_key) };
+    if (pr && pr.item_key) {
+      STATE.progress = { ...pr, item_key: normalizeItemUrl(pr.item_key), pinned: (pr.pinned && !pr.is_sample) ? 1 : 0 };
+    }
   } catch (e) {}
   try {
     const pl = JSON.parse(localStorage.getItem('ministry_reading_progress_list') || '[]');
@@ -3574,26 +3601,100 @@ function loadLocalUserState() {
     } else if (STATE.progress) {
       STATE.progressList = [STATE.progress];
     }
+    const realFirst = (STATE.progressList || []).find(x => x && !x.is_sample);
+    if (realFirst && (!STATE.progress || STATE.progress.is_sample)) {
+      STATE.progress = realFirst;
+    }
   } catch (e) {
     if (STATE.progress) STATE.progressList = [STATE.progress];
   }
 }
 
 function updateReadingCountBadges() {
-  const cnt = String((STATE.progressList || []).length);
+  const cnt = String((STATE.progressList || []).filter(p => p && p.item_key && !p.is_sample).length);
   const cntEl = document.getElementById('topReadingCount');
   if (cntEl) cntEl.textContent = cnt;
   const rEl = document.getElementById('readerReadingCount');
   if (rEl) rEl.textContent = cnt;
 }
 
-function syncAndroidWidgetBridge() {
+function _hydrateV10HighlightFromEntry(h) {
   try {
-    if (window.AndroidApp && typeof window.AndroidApp.syncWidgetReadings === 'function') {
-      const deck = getWidgetDeckList();
-      window.AndroidApp.syncWidgetReadings(JSON.stringify(deck.slice(0, 8)));
+    if (!h || !h.item_key || typeof V10 === 'undefined') return false;
+    const k = normalizeItemUrl(h.item_key);
+    if (!k.startsWith('7cth/v10/')) return false;
+    const hk = k.slice('7cth/v10/'.length);
+    if (!hk) return false;
+    V10.highlights = V10.highlights || {};
+    const list = V10.highlights[hk] || (V10.highlights[hk] = []);
+    if (list.some(x => x && x.id === h.id)) return false;
+    const q = String(h.quote || '');
+    list.push({
+      id: h.id,
+      src: Number(h.paragraph_index || 0),
+      start: Number(h.start_offset || 0),
+      end: Number(h.end_offset || q.length),
+      quote: q,
+      color: h.color || 'amber',
+      note: h.note || ''
+    });
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function syncAndroidWidgetBridge(activeKeyOverride = '') {
+  try {
+    if (!window.AndroidApp) return;
+    const deck = getWidgetDeckList().slice(0, 8);
+    let activeKey = normalizeItemUrl(activeKeyOverride || '');
+    if (!activeKey) {
+      if (typeof V10 !== 'undefined' && V10.isOpen) {
+        activeKey = V10.mode === '7cth' && V10.confId && V10.docId
+          ? `7cth/v10/${V10.confId}::${V10.msgNum}::${V10.docId}`
+          : normalizeItemUrl(STATE.currentItemKey || '');
+      } else if (STATE.progress && !STATE.progress.is_sample) {
+        activeKey = normalizeItemUrl(STATE.progress.item_key || '');
+      }
+    }
+    if (activeKey && !deck.some(x => normalizeItemUrl(x.item_key) === activeKey)) {
+      activeKey = '';
+    }
+    const deckKeys = new Set(deck.map(x => normalizeItemUrl(x.item_key)));
+    const hlMap = {};
+    for (const h of (STATE.highlights || [])) {
+      if (!h || !h.item_key) continue;
+      const hk = normalizeItemUrl(h.item_key);
+      if (deckKeys.has(hk)) {
+        hlMap[`${hk}#${h.paragraph_index || 0}`] = true;
+      }
+    }
+    if (typeof window.AndroidApp.syncWidgetState === 'function') {
+      window.AndroidApp.syncWidgetState(JSON.stringify(deck), activeKey, JSON.stringify(hlMap));
+    } else if (typeof window.AndroidApp.syncWidgetReadings === 'function') {
+      window.AndroidApp.syncWidgetReadings(JSON.stringify(deck));
     }
   } catch (e) {}
+}
+
+function requestPinAndroidWidget() {
+  try {
+    syncAndroidWidgetBridge();
+    if (window.AndroidApp && typeof window.AndroidApp.requestPinWidget === 'function') {
+      window.AndroidApp.requestPinWidget();
+    } else {
+      showToast('請回到手機桌面 → 長按空白處選「小工具 (Widgets)」→ 加入「主恢復書報」');
+    }
+  } catch (e) {
+    showToast('請長按手機桌面空白處 → 選「小工具」→ 加入「主恢復書報」');
+  }
+}
+
+function manualSyncAndroidWidget() {
+  pullAndroidWidgetUpdates();
+  syncAndroidWidgetBridge();
+  showToast('✅ 已同步最新「在讀」書單、段落進度與劃線至桌面小工具！');
 }
 
 function pullAndroidWidgetUpdates() {
@@ -3603,36 +3704,71 @@ function pullAndroidWidgetUpdates() {
     if (!raw || raw === '{}') return;
     const upd = JSON.parse(raw);
     let changed = false;
-    if (Array.isArray(upd.progressUpdates)) {
+    let v10HlChanged = false;
+    if (Array.isArray(upd.progressUpdates) && upd.progressUpdates.length) {
       for (const pu of upd.progressUpdates) {
         if (!pu || !pu.item_key) continue;
         const k = normalizeItemUrl(pu.item_key);
-        const found = (STATE.progressList || []).find(x => normalizeItemUrl(x.item_key) === k);
+        let found = (STATE.progressList || []).find(x => normalizeItemUrl(x.item_key) === k);
         if (found) {
+          delete found.is_sample;
           found.paragraph_index = pu.paragraph_index || 0;
+          found.scroll_top = 0;
+          if (typeof pu.scroll_percent === 'number') found.scroll_percent = pu.scroll_percent;
           if (pu.paragraph_preview) found.paragraph_preview = pu.paragraph_preview;
           found.updated_at = pu.updated_at || (Date.now() / 1000);
+          LastSpots.set({ ...found, item_key: k, scroll_top: 0 });
+          changed = true;
+        } else {
+          const entry = {
+            item_key: k,
+            collection: pu.collection || (k.startsWith('7cth/') ? '7cth' : 'widget'),
+            book_title: pu.book_title || '',
+            chapter_title: pu.chapter_title || k,
+            scroll_top: 0,
+            scroll_percent: pu.scroll_percent || 0,
+            paragraph_index: pu.paragraph_index || 0,
+            paragraph_preview: pu.paragraph_preview || '',
+            pinned: 0,
+            updated_at: pu.updated_at || (Date.now() / 1000)
+          };
+          STATE.progressList = mergeProgressLists([entry], STATE.progressList || []);
+          LastSpots.set(entry);
           changed = true;
         }
       }
       if (changed) {
-        STATE.progressList = sortProgressList(STATE.progressList);
-        localStorage.setItem('ministry_reading_progress_list', JSON.stringify(STATE.progressList));
+        STATE.progressList = sortProgressList((STATE.progressList || []).filter(x => !x.is_sample));
+        if (STATE.progressList[0]) {
+          STATE.progress = STATE.progressList[0];
+          try { localStorage.setItem('ministry_reading_progress', JSON.stringify(STATE.progress)); } catch (_) {}
+        }
+        try { localStorage.setItem('ministry_reading_progress_list', JSON.stringify(STATE.progressList)); } catch (_) {}
       }
     }
     if (Array.isArray(upd.highlights) && upd.highlights.length) {
-      const existingIds = new Set(STATE.highlights.map(h => h.id));
+      const existingIds = new Set((STATE.highlights || []).map(h => h.id));
       for (const h of upd.highlights) {
         if (h && h.id && !existingIds.has(h.id)) {
           STATE.highlights.unshift(h);
+          existingIds.add(h.id);
+          if (_hydrateV10HighlightFromEntry(h)) v10HlChanged = true;
           changed = true;
         }
+      }
+      if (v10HlChanged && typeof V10 !== 'undefined') {
+        V10.saveState();
+        if (V10.isOpen && V10.mode === '7cth') V10.renderPage(null, true);
       }
       syncLocalHighlights();
     }
     if (changed) {
       updateReadingCountBadges();
       renderResumeBanner();
+      syncAndroidWidgetBridge();
+      if (typeof V10 !== 'undefined' && document.getElementById('v10Drawer') && document.getElementById('v10Drawer').classList.contains('open')) {
+        V10.renderDrawer(V10.drawerTab);
+      }
       if (!STATE.inReader && STATE.tab === 'home') renderActiveTab();
     }
   } catch (e) {}
@@ -3641,6 +3777,7 @@ function pullAndroidWidgetUpdates() {
 function syncLocalHighlights() {
   try { localStorage.setItem('ministry_highlights', JSON.stringify(STATE.highlights)); } catch (e) {}
   updateNotesBadge();
+  syncAndroidWidgetBridge();
   if (typeof UserBackup !== 'undefined') UserBackup.scheduleMirror();
 }
 function syncLocalBookmarks() {
@@ -4384,18 +4521,18 @@ async function bootstrapApp() {
     MOBILE_PACKS_MANIFEST = window.EMBEDDED_PACKS_MANIFEST;
   }
 
-  // Seed initial sample widget reading if brand new user has zero progress yet so Swipe Widget is immediately usable!
+  // Seed unpinned starter reading ONLY when brand new user has zero progress so Home Screen Widget is never blank
   if ((!STATE.progressList || !STATE.progressList.length) && STATE.catalog) {
     const starter = {
-      item_key: '7cth/mr/2026-1-1-1',
+      item_key: '7cth/v10/2026-1::1::1',
       collection: '7cth',
       book_title: '2026 國際華語特會晨興聖言',
-      chapter_title: '第一篇　按照時代的異象生活並工作而轉移時代（週一）',
+      chapter_title: '第 1 篇・週一',
       scroll_top: 0,
       scroll_percent: 0,
       paragraph_index: 0,
       paragraph_preview: '壹 挪亞、但以理和約伯是榜樣，啟示我們如何能在生命線上過得勝的生活…',
-      pinned: 1,
+      pinned: 0,
       is_sample: true,
       updated_at: Date.now() / 1000
     };
@@ -4418,14 +4555,23 @@ async function bootstrapApp() {
     try { window.AndroidApp.confirmUiBootOk(); } catch (_) {}
   }
 
-  // Check if launched directly from Android Home-Screen Widget deep link (?open=...)
+  // Check if launched directly from Android or iOS Home-Screen Widget deep link (?open=...&pidx=...)
   let launchedKey = null;
+  let launchedPidx = -1;
   try {
     const sp = new URLSearchParams(window.location.search);
     launchedKey = sp.get('open');
+    if (sp.has('pidx')) {
+      const parsedP = parseInt(sp.get('pidx') || '-1', 10);
+      if (!isNaN(parsedP) && parsedP >= 0) launchedPidx = parsedP;
+    }
   } catch (e) {}
   if (launchedKey) {
-    await resumeSpecificReading(launchedKey);
+    try {
+      const cleanBar = window.location.pathname + (window.location.hash || '');
+      window.history.replaceState(null, '', cleanBar);
+    } catch (_) {}
+    await resumeSpecificReading(launchedKey, launchedPidx);
     return;
   }
 
@@ -4494,16 +4640,24 @@ async function resumeLastReading() {
   await resumeSpecificReading(STATE.progress.item_key);
 }
 
-async function resumeSpecificReading(rawKey) {
+async function resumeSpecificReading(rawKey, overridePidx = -1) {
   const clean = normalizeItemUrl(rawKey);
   if (!clean) return;
   closeReadingListModal();
   dismissResumeBar();
+  const hasExplicitPidx = typeof overridePidx === 'number' && !isNaN(overridePidx) && overridePidx >= 0;
   const found = (STATE.progressList || []).find(x => normalizeItemUrl(x.item_key) === clean)
     || LastSpots.get(clean)
     || (STATE.progress && normalizeItemUrl(STATE.progress.item_key) === clean ? STATE.progress : null);
   const p = found || { item_key: clean, collection: 'resume', scroll_top: 0, scroll_percent: 0, paragraph_index: 0 };
-  const ro = {
+  const ro = hasExplicitPidx ? {
+    restoreScrollTop: 0,
+    restoreScrollPercent: 0,
+    restoreParagraphIndex: overridePidx,
+    restorePageIndex: -1,
+    restorePageTotal: 0,
+    isResume: true
+  } : {
     restoreScrollTop: p.scroll_top || 0,
     restoreScrollPercent: p.scroll_percent || 0,
     restoreParagraphIndex: p.paragraph_index || 0,
@@ -4511,6 +4665,7 @@ async function resumeSpecificReading(rawKey) {
     restorePageTotal: p.page_total || 0,
     isResume: true
   };
+  syncAndroidWidgetBridge(clean);
   if (clean.startsWith('7cth/v10/') && typeof V10 !== 'undefined') {
     const parts = clean.slice('7cth/v10/'.length).split('::');
     await V10.open(parts[0] || '2026-5', parseInt(parts[1] || '1', 10) || 1, parts[2] || 'outline', ro);
@@ -4638,9 +4793,10 @@ function closeReadingListModal() {
 function renderReadingListModalBody() {
   const body = document.getElementById('readingListModalBody');
   if (!body) return;
-  const list = STATE.progressList || [];
+  const list = (STATE.progressList || []).filter(p => p && p.item_key && !p.is_sample);
   if (!list.length) {
     body.innerHTML = '<div class="empty-state">尚未開啟任何書報篇章；打開任一篇章即自動記錄並可在此同時切換多篇！</div>';
+    applyUiScriptMode();
     return;
   }
   body.innerHTML = list.map((p) => {
@@ -4675,6 +4831,7 @@ function renderReadingListModalBody() {
       </div>
     `;
   }).join('');
+  applyUiScriptMode();
 }
 
 function openWidgetFocus() {
@@ -4747,8 +4904,11 @@ function renderActiveTab() {
 // ---------------- Swipeable Continual-Reading Widget Deck (supports direct single-word highlight!) ----------------
 function getWidgetDeckList() {
   const list = STATE.progressList || [];
-  const pinned = list.filter(x => x.pinned);
-  return pinned.length ? pinned : list;
+  const real = list.filter(x => x && x.item_key && !x.is_sample);
+  if (real.length) {
+    return sortProgressList(real).slice(0, 8);
+  }
+  return list.slice(0, 1);
 }
 
 function buildSwipeWidgetShellHtml() {
@@ -5147,7 +5307,7 @@ function renderHome(el) {
       <div>
         <div style="font-weight:700;font-size:15px;">💾 離線資料庫狀態（供 iPhone / Android / PC / Mac 離線運行）</div>
         <div style="font-size:13px;color:var(--ink-soft);margin-top:3px;">
-          已快取 <strong>${off.articles_cached ?? '40,717'}</strong> 篇全文、<strong>${off.tocs_cached ?? '4,855'}</strong> 份目錄樹。
+          已快取 <strong>${off.articles_cached ?? '35,332'}</strong> 篇全文、<strong>${off.tocs_cached ?? '4,855'}</strong> 份目錄樹。
         </div>
       </div>
       <button class="btn-outline" onclick="openMobileOfflineModal()">開啟 iOS / Android / PC 離線安裝中心</button>
@@ -7449,6 +7609,14 @@ function runGlobalSearch(overrideQ = null) {
     if (hits.length >= MAX) break;
     if (hitText(cr.title, cr.title_simp)) hits.push({ tag: '結晶讀經', title: getField(cr, 'title'), sub: '單行本', url: cr.url, col: 'books' });
   }
+  for (const cm of cat.c7_messages || []) {
+    if (hits.length >= MAX) break;
+    if (hitText(cm.title, cm.sub)) hits.push({ tag: '七次特會', title: fmtScript(cm.title), sub: fmtScript(cm.sub || ''), url: cm.url, col: '7cth' });
+  }
+  for (const ni of (cat.notion && cat.notion.all_items) || []) {
+    if (hits.length >= MAX) break;
+    if (hitText(ni.title, ni.title_simp, ni.sub)) hits.push({ tag: '職事資源', title: getField(ni, 'title') || fmtScript(ni.title), sub: fmtScript(ni.sub || ''), url: ni.url, col: 'notion' });
+  }
   for (const np of (cat.notion && cat.notion.pages) || []) {
     if (hits.length >= MAX) break;
     if (hitText(np.title, np.title_simp, np.category)) hits.push({ tag: '特會晨興', title: getField(np, 'title'), sub: np.category || '', url: np.url, col: '7cth' });
@@ -7493,18 +7661,18 @@ function runGlobalSearch(overrideQ = null) {
         <span class="badge badge-green" style="flex-shrink:0;">開啟 →</span>
       </div>
     `).join('');
+    applyUiScriptMode();
   };
 
   renderSearchHits(hits, '正在檢索全書庫內文…');
 
-  // Enhance with full-DB search across all 38,488 articles when online
   const mySeq = (STATE._searchSeq = (STATE._searchSeq || 0) + 1);
-  fetch(`${API_PREFIX}api/search?q=${encodeURIComponent(rawQ)}&limit=60`)
-    .then(r => r.ok ? r.json() : null)
+  const colLabel = { '7cth': '七次特會', 'bible': '恢復本聖經', 'nee': '倪柝聲文集', 'lee': '李常受文集', 'lee8': '李常受文集', 'lifestudy': '生命讀經', 'books': '單行本', 'others': '詩歌/其他', 'notion': '職事資源' };
+  (IS_STATIC_PWA ? Promise.reject(new Error('STATIC_PWA')) : fetch(`${API_PREFIX}api/search?q=${encodeURIComponent(rawQ)}&limit=60`))
+    .then(r => _isJsonResp(r) ? r.json() : Promise.reject(new Error('NON_JSON')))
     .then(data => {
       if (!data || mySeq !== STATE._searchSeq) return;
       const merged = [];
-      const colLabel = { '7cth': '七次特會', 'bible': '恢復本聖經', 'nee': '倪柝聲文集', 'lee8': '李常受文集', 'lifestudy': '生命讀經', 'books': '單行本', 'others': '詩歌/其他', 'notion': '特會晨興' };
       for (const ch of (data.content_hits || [])) {
         merged.push({
           tag: colLabel[ch.collection] || ch.collection || '內文',
@@ -7518,13 +7686,32 @@ function runGlobalSearch(overrideQ = null) {
       for (const h of hits) merged.push(h);
       renderSearchHits(merged, `找到 ${(data.content_hits || []).length} 筆內文符合 ＋ ${hits.length} 筆篇名符合`);
     })
-    .catch(() => {
-      if (mySeq === STATE._searchSeq) renderSearchHits(hits, '離線模式：顯示快取與書目搜尋結果');
+    .catch(async () => {
+      if (mySeq !== STATE._searchSeq) return;
+      let idbHits = [];
+      try {
+        idbHits = await OfflineIDB.searchDownloadedArticles(rawQ, 'all', 25, new Set(hits.map(h => normalizeItemUrl(h.url))));
+      } catch (_) {}
+      if (mySeq !== STATE._searchSeq) return;
+      const merged = idbHits.map(ch => ({
+        tag: colLabel[ch.collection] || '離線內文',
+        title: ch.title || ch.url,
+        sub: ch.book_title || '',
+        snippet: ch.snippet || '',
+        url: ch.url,
+        col: ch.collection || ''
+      })).concat(hits);
+      renderSearchHits(merged, idbHits.length ? `離線全文檢索找到 ${idbHits.length} 筆內文 ＋ ${hits.length} 筆篇名` : `離線書目找到 ${hits.length} 筆篇名`);
     });
 }
 
 function openSearchHit(rawUrl, col) {
   const u = normalizeItemUrl(rawUrl);
+  if (u.startsWith('7cth/v10/') && typeof V10 !== 'undefined') {
+    const parts = u.slice('7cth/v10/'.length).split('::');
+    V10.open(parts[0] || '2026-5', parseInt(parts[1] || '1', 10) || 1, parts[2] || 'outline');
+    return;
+  }
   // Route structured 7cth conference hits directly into the V10 e-book reader!
   const m = u.match(/^7cth\/(mr|outline|transcript|zswz|hymn|banner)\/(\d{4}-\d+)(?:-(\d+))?(?:-(\d+))?/);
   if (m && typeof V10 !== 'undefined') {
@@ -7663,6 +7850,114 @@ const OfflineIDB = {
     const [articles, tocs] = await Promise.all([countStore('articles'), countStore('tocs')]);
     return { articles, tocs };
   },
+  async deleteByPrefix(storeName, prefix) {
+    if (!prefix) return 0;
+    const db = await this.open();
+    return new Promise((resolve) => {
+      let deleted = 0;
+      try {
+        const tx = db.transaction(storeName, 'readwrite');
+        const st = tx.objectStore(storeName);
+        const range = IDBKeyRange.bound(prefix, prefix + '\uffff');
+        const req = st.openCursor(range);
+        req.onsuccess = (ev) => {
+          const cur = ev.target.result;
+          if (!cur) return;
+          cur.delete();
+          deleted++;
+          cur.continue();
+        };
+        tx.oncomplete = () => resolve(deleted);
+        tx.onerror = () => resolve(deleted);
+      } catch (_) {
+        resolve(0);
+      }
+    });
+  },
+  async searchDownloadedArticles(rawQuery, scope = 'all', maxHits = 25, excludeSet = null) {
+    const q = String(rawQuery || '').trim();
+    if (q.length < 2) return [];
+    const qLow = q.toLowerCase();
+    const qsLow = toSimp(q).toLowerCase();
+    const db = await this.open().catch(() => null);
+    if (!db) return [];
+    const matchScope = (key) => {
+      if (!scope || scope === 'all') return true;
+      if (scope === '7cth') return key.startsWith('7cth/');
+      if (scope === 'bible') return key.startsWith('bible8/');
+      if (scope === 'hymns') return key.startsWith('sg/');
+      if (scope === 'nee') return key.startsWith('Nee/') || key.startsWith('nee/');
+      if (scope === 'lifestudy') return key.startsWith('ls/');
+      if (scope === 'lee') return key.startsWith('lee/') || key.startsWith('cwwl/') || key.startsWith('books/2') || key.startsWith('books/4');
+      if (scope === 'books') return key.startsWith('books/') || key.startsWith('ot/') || key.startsWith('notion/');
+      return true;
+    };
+    const inferCol = (key) => {
+      if (key.startsWith('7cth/')) return '7cth';
+      if (key.startsWith('bible8/')) return 'bible';
+      if (key.startsWith('sg/')) return 'hymns';
+      if (key.startsWith('Nee/') || key.startsWith('nee/')) return 'nee';
+      if (key.startsWith('ls/')) return 'lifestudy';
+      if (key.startsWith('notion/')) return 'notion';
+      if (key.startsWith('lee/') || key.startsWith('cwwl/')) return 'lee8';
+      return 'books';
+    };
+    return new Promise((resolve) => {
+      const out = [];
+      const deadline = Date.now() + 900;
+      let scanned = 0;
+      try {
+        const tx = db.transaction('articles', 'readonly');
+        const req = tx.objectStore('articles').openCursor();
+        req.onsuccess = (ev) => {
+          const cur = ev.target.result;
+          if (!cur || out.length >= maxHits || ((++scanned & 63) === 0 && Date.now() > deadline)) {
+            resolve(out);
+            return;
+          }
+          const key = normalizeItemUrl(String(cur.key || ''));
+          if (!key || (excludeSet && excludeSet.has(key)) || !matchScope(key)) {
+            cur.continue();
+            return;
+          }
+          const val = cur.value;
+          const blks = val && Array.isArray(val.blocks) ? val.blocks : null;
+          if (blks) {
+            for (let i = 0; i < blks.length; i++) {
+              const b = blks[i];
+              if (!b || typeof b !== 'object') continue;
+              const bt = String(b.twgbr || b.text || b.std || '');
+              if (!bt) continue;
+              const bs = String(b.simp || '');
+              let pos = bt.toLowerCase().indexOf(qLow);
+              if (pos < 0 && qsLow !== qLow) pos = bt.toLowerCase().indexOf(qsLow);
+              if (pos < 0 && bs) pos = bs.toLowerCase().indexOf(qsLow);
+              if (pos < 0 && !bs && qsLow) pos = toSimp(bt).toLowerCase().indexOf(qsLow);
+              if (pos >= 0) {
+                const s0 = Math.max(0, pos - 26);
+                const e0 = Math.min(bt.length, pos + q.length + 58);
+                const dispSnippet = fmtScript((s0 > 0 ? '…' : '') + bt.slice(s0, e0).replace(/\s+/g, ' ') + (e0 < bt.length ? '…' : ''));
+                const bk = _dedupeTitle(getField(val, 'book_title') || val.book_title || '');
+                const ti = _dedupeTitle(getField(val, 'title') || val.title || key);
+                out.push({
+                  url: key,
+                  collection: inferCol(key),
+                  book_title: bk,
+                  title: (bk && ti && !ti.includes(bk)) ? `${bk}・${ti}` : ti,
+                  snippet: dispSnippet
+                });
+                break;
+              }
+            }
+          }
+          cur.continue();
+        };
+        req.onerror = () => resolve(out);
+      } catch (_) {
+        resolve(out);
+      }
+    });
+  },
   async clearAll() {
     const db = await this.open();
     await new Promise((resolve, reject) => {
@@ -7736,7 +8031,7 @@ let PACK_DOWNLOAD_ACTIVE = false;
 async function updateMobileOfflineBadge() {
   try {
     if (window.IS_ANDROID_APK) {
-      let art = 40717, dbMb = '';
+      let art = 35332, dbMb = '';
       try {
         const r = await fetch(API_PREFIX + 'api/offline-status');
         if (r.ok) { const d = await r.json(); art = d.articles_cached || art; dbMb = d.db_size_mb ? `（約 ${d.db_size_mb} MB）` : ''; }
@@ -7792,10 +8087,10 @@ async function openMobileOfflineModal() {
       tipBody.innerHTML = '• 請先點右側 <strong>「📂 從檔案匯入 .json.gz」</strong> 載入離線書庫包。<br/>• <strong>更新提醒</strong>：更新新版 HTML 前，先按右側 <strong>「💾 備份劃線／筆記（iCloud）」</strong> 儲存 JSON 備份檔，開啟新版後再按 <strong>「📥 還原／合併備份」</strong> 即可完整還原！';
     } else if (isStandalone) {
       tipTitle.textContent = '✅ 已安裝至主畫面（PWA 永久離線模式）';
-      tipBody.innerHTML = '• 下方點 <strong>「⭐ 必裝基本包」</strong> 或 <strong>「⬇️ 全部 18 包」</strong> 即可飛航模式永久閱讀。<br/>• 以後有新版會<strong>自動更新</strong>，所有劃線、筆記、書籤與進度全部自動保留！';
+      tipBody.innerHTML = '• 下方點 <strong>「⭐ 必裝基本包」</strong> 或 <strong>「⬇️ 全部 20 包」</strong> 即可飛航模式永久閱讀與離線搜尋。<br/>• 以後有新版會<strong>自動更新</strong>，所有劃線、筆記、書籤與進度全部自動保留！';
     } else {
       tipTitle.textContent = '🍎 iPhone / iPad（iOS）最佳安裝步驟（2 步）';
-      tipBody.innerHTML = '• <strong>第 1 步</strong>：點 Safari 底部「分享 ⬆️」→「<strong>加入主畫面</strong>」變成獨立 App 圖示。<br/>• <strong>第 2 步</strong>：從主畫面打開後，點下方 <strong>「⭐ 必裝基本包」</strong> 或 <strong>「⬇️ 全部 18 包」</strong>，之後開啟飛航模式即可離線閱讀，更新自動保留筆記！';
+      tipBody.innerHTML = '• <strong>第 1 步</strong>：點 Safari 底部「分享 ⬆️」→「<strong>加入主畫面</strong>」變成獨立 App 圖示。<br/>• <strong>第 2 步</strong>：從主畫面打開後，點下方 <strong>「⭐ 必裝基本包」</strong> 或 <strong>「⬇️ 全部 20 包」</strong>，之後開啟飛航模式即可離線閱讀，更新自動保留筆記！';
     }
   }
   await updateMobileOfflineBadge();
@@ -7826,10 +8121,18 @@ async function openMobileOfflineModal() {
     MOBILE_PACKS_MANIFEST = window.EMBEDDED_PACKS_MANIFEST;
   }
   await renderMobilePacksList();
+  applyUiScriptMode();
 }
 
 function closeMobileOfflineModal() {
   document.getElementById('mobileOfflineModal').classList.remove('open');
+}
+
+function isOfflinePackOutdated(inst, pk) {
+  if (!inst || !pk) return false;
+  if (inst.size_bytes && pk.size_bytes && Number(inst.size_bytes) !== Number(pk.size_bytes)) return true;
+  if (!inst.meta_key && typeof inst.articles === 'number' && typeof pk.article_count === 'number' && pk.article_count > 0 && inst.articles !== pk.article_count) return true;
+  return false;
 }
 
 async function renderMobilePacksList() {
@@ -7838,23 +8141,29 @@ async function renderMobilePacksList() {
   const manifest = MOBILE_PACKS_MANIFEST;
   if (!manifest || !manifest.packs || !manifest.packs.length) {
     listEl.innerHTML = '<div class="empty-state" style="padding:16px;">目前尚無可下載的離線書庫包清單。</div>';
+    applyUiScriptMode();
     return;
   }
   const installedMap = (await OfflineIDB.getMeta('installed_packs').catch(() => null)) || {};
   listEl.innerHTML = manifest.packs.map((pk) => {
     const inst = installedMap[pk.id];
+    const outdated = isOfflinePackOutdated(inst, pk);
+    const ico = !inst ? '📦 ' : (outdated ? '🔄 ' : '✅ ');
+    const badgeCls = !inst ? 'badge-muted' : (outdated ? 'badge-gold' : 'badge-green');
+    const btnCls = (!inst || outdated) ? 'btn-primary' : 'btn-outline';
+    const btnLbl = !inst ? '⬇️ 下載至手機' : (outdated ? '🔄 更新此包' : '重新更新');
     return `
-      <div class="pack-card ${inst ? 'installed' : ''}" id="pack_card_${escHtml(pk.id)}">
+      <div class="pack-card ${inst && !outdated ? 'installed' : ''}" id="pack_card_${escHtml(pk.id)}">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <div style="min-width:0;flex:1;">
             <div style="font-weight:700;font-size:14px;">
-              ${inst ? '✅ ' : '📦 '}${escHtml(pk.title)}
-              <span class="badge ${inst ? 'badge-green' : 'badge-muted'}" style="margin-left:5px;">${pk.article_count} 篇・約 ${pk.size_mb} MB</span>
+              ${ico}${escHtml(pk.title)}
+              <span class="badge ${badgeCls}" style="margin-left:5px;">${pk.article_count} 篇・約 ${pk.size_mb} MB${outdated ? '・有新版內容' : ''}</span>
             </div>
             <div style="font-size:12px;color:var(--ink-soft);margin-top:2px;">${escHtml(pk.desc || '')}</div>
           </div>
-          <button class="${inst ? 'btn-outline' : 'btn-primary'}" style="padding:5px 11px;font-size:12px;" onclick="downloadOfflinePack('${escHtml(pk.id)}')">
-            ${inst ? '重新更新' : '⬇️ 下載至手機'}
+          <button class="${btnCls}" style="padding:5px 11px;font-size:12px;" onclick="downloadOfflinePack('${escHtml(pk.id)}')">
+            ${btnLbl}
           </button>
         </div>
         <div class="pack-progress-track" id="pack_track_${escHtml(pk.id)}" style="display:none;">
@@ -7864,6 +8173,7 @@ async function renderMobilePacksList() {
       </div>
     `;
   }).join('');
+  applyUiScriptMode();
 }
 
 async function downloadOfflinePack(packId, silent = false) {
@@ -7955,7 +8265,7 @@ async function downloadOfflinePack(packId, silent = false) {
     if (payload.meta_key && payload.meta_value !== undefined) {
       await OfflineIDB.putMeta(payload.meta_key, payload.meta_value);
       const installedMap = (await OfflineIDB.getMeta('installed_packs').catch(() => null)) || {};
-      installedMap[packId] = { saved_at: Date.now(), articles: pk.article_count || 0, tocs: 0, meta_key: payload.meta_key };
+      installedMap[packId] = { saved_at: Date.now(), articles: pk.article_count || 0, tocs: 0, size_bytes: pk.size_bytes || 0, meta_key: payload.meta_key };
       await OfflineIDB.putMeta('installed_packs', installedMap);
       if (bar) bar.style.width = '100%';
       if (stEl) stEl.textContent = `✅ 已完成！已存入離線索引（${pk.title}）`;
@@ -7967,6 +8277,10 @@ async function downloadOfflinePack(packId, silent = false) {
 
     const artEntries = Object.entries(payload.articles || {});
     const tocEntries = Object.entries(payload.tocs || {});
+    if (packId === 'notion') {
+      await OfflineIDB.deleteByPrefix('articles', 'notion/');
+      await OfflineIDB.deleteByPrefix('tocs', 'notion/');
+    }
     if (artEntries.length) {
       await OfflineIDB.putEntriesBatched('articles', artEntries, (done, total) => {
         const pct = 50 + Math.round((done / Math.max(1, total)) * 45);
@@ -7979,7 +8293,7 @@ async function downloadOfflinePack(packId, silent = false) {
     }
     if (bar) bar.style.width = '100%';
     const installedMap = (await OfflineIDB.getMeta('installed_packs').catch(() => null)) || {};
-    installedMap[packId] = { saved_at: Date.now(), articles: artEntries.length, tocs: tocEntries.length };
+    installedMap[packId] = { saved_at: Date.now(), articles: artEntries.length, tocs: tocEntries.length, size_bytes: pk.size_bytes || 0 };
     await OfflineIDB.putMeta('installed_packs', installedMap);
     if (STATE.catalog) await OfflineIDB.putMeta('catalog', STATE.catalog).catch(() => {});
 
@@ -8020,7 +8334,7 @@ async function _downloadPackBatch(targetPacks, label) {
       if (txt) txt.textContent = `[${label}] ${i + 1} / ${total}：${pk.title}`;
       if (pctEl) pctEl.textContent = `${basePct}%`;
       if (fill) fill.style.width = `${basePct}%`;
-      if (installedMap[pk.id]) { okCnt++; continue; }
+      if (installedMap[pk.id] && !isOfflinePackOutdated(installedMap[pk.id], pk)) { okCnt++; continue; }
       const ok = await downloadOfflinePack(pk.id, true);
       if (ok) okCnt++; else failCnt++;
     }
@@ -8084,6 +8398,10 @@ async function importLocalPackFiles(fileList) {
       }
       const artEntries = Object.entries(payload.articles || {});
       const tocEntries = Object.entries(payload.tocs || {});
+      if (packId === 'notion') {
+        await OfflineIDB.deleteByPrefix('articles', 'notion/');
+        await OfflineIDB.deleteByPrefix('tocs', 'notion/');
+      }
       if (artEntries.length) {
         await OfflineIDB.putEntriesBatched('articles', artEntries, (done, tot) => {
           if (st) st.textContent = `💾 (${i + 1}/${fileList.length}) 寫入 ${file.name}：${done} / ${tot} 篇…`;
@@ -8092,7 +8410,7 @@ async function importLocalPackFiles(fileList) {
       if (tocEntries.length) {
         await OfflineIDB.putEntriesBatched('tocs', tocEntries);
       }
-      installedMap[packId] = { saved_at: Date.now(), articles: artEntries.length, tocs: tocEntries.length };
+      installedMap[packId] = { saved_at: Date.now(), articles: artEntries.length, tocs: tocEntries.length, size_bytes: file.size || 0 };
       importedCount++;
       totalArticles += artEntries.length;
     } catch (err) {
@@ -8188,6 +8506,150 @@ async function copyIosScriptableCode(btnEl) {
   }
 }
 
+async function loadWidgetParagraphsForKey(rawKey) {
+  const k = normalizeItemUrl(rawKey);
+  if (!k) return [];
+  const extractBlocks = (blocks, isZswz = false) => {
+    if (!Array.isArray(blocks)) return [];
+    const src = (isZswz && typeof V10 !== 'undefined' && typeof V10._mergeBrokenParagraphs === 'function')
+      ? V10._mergeBrokenParagraphs(blocks)
+      : blocks;
+    const out = [];
+    for (const b of src) {
+      if (!b || typeof b !== 'object') continue;
+      if (b.type === 'verse_toggle') {
+        const vs = Array.isArray(b.verses) ? b.verses.slice(0, 4).map(v => fmtScript(String(v || '').trim())).filter(Boolean) : [];
+        if (vs.length) out.push(vs.join('\n'));
+      } else {
+        const t = (pickText(b) || b.text || b.en || '').trim();
+        if (t) out.push(t);
+      }
+      if (out.length >= 120) break;
+    }
+    return out;
+  };
+
+  let v10Conf = '', v10Msg = 1, v10Doc = '';
+  if (k.startsWith('7cth/v10/')) {
+    const parts = k.slice('7cth/v10/'.length).split('::');
+    v10Conf = parts[0] || '';
+    v10Msg = parseInt(parts[1] || '1', 10) || 1;
+    v10Doc = parts[2] || 'outline';
+  } else {
+    const m = k.match(/^7cth\/(mr|outline|transcript|zswz|hymn|banner)\/(\d{4}-\d+)(?:-(\d+))?(?:-(\d+))?/);
+    if (m) {
+      const kind = m[1];
+      v10Conf = m[2];
+      v10Msg = parseInt(m[3] || '1', 10) || 1;
+      const d4 = m[4];
+      v10Doc = kind === 'mr' ? (d4 || '1')
+        : kind === 'transcript' ? 'transcript'
+        : kind === 'hymn' ? 'hymn'
+        : kind === 'banner' ? 'banners'
+        : kind === 'zswz' ? ('zswz_' + Math.max(0, (parseInt(d4 || '1', 10) - 1)))
+        : 'outline';
+    }
+  }
+
+  if (v10Conf && typeof V10 !== 'undefined') {
+    const wKey = `${v10Conf}::${v10Msg}`;
+    let wkPayload = V10.weekCache && V10.weekCache[wKey];
+    if (!wkPayload && !IS_STATIC_PWA) {
+      try {
+        const r = await fetch(`${API_PREFIX}api/7cth/week?conf=${encodeURIComponent(v10Conf)}&msg=${v10Msg}`);
+        if (_isJsonResp(r)) {
+          wkPayload = await r.json();
+          V10.weekCache[wKey] = wkPayload;
+        }
+      } catch (_) {}
+    }
+    if (!wkPayload && typeof V10._buildWeekOffline === 'function') {
+      try {
+        wkPayload = await V10._buildWeekOffline(v10Conf, v10Msg);
+        if (wkPayload) V10.weekCache[wKey] = wkPayload;
+      } catch (_) {}
+    }
+    const wk = wkPayload && wkPayload.week;
+    if (wk) {
+      let blks = [];
+      if (wk.days && wk.days[v10Doc]) blks = wk.days[v10Doc].blocks || [];
+      else if (v10Doc === 'outline') blks = (wk.outline && wk.outline.length) ? wk.outline : (wk.legacy || []);
+      else if (v10Doc === 'legacy') blks = wk.legacy || [];
+      else if (v10Doc === 'transcript') blks = wk.transcript || [];
+      else if (v10Doc === 'hymn') blks = (wk.hymn && wk.hymn.blocks) || [];
+      else if (v10Doc === 'lsm_en') blks = (wk.lsm_en && wk.lsm_en.blocks) || [];
+      else if (v10Doc === 'banners') blks = wk.banners || [];
+      else if (v10Doc.startsWith('zswz_')) {
+        const zi = parseInt(v10Doc.slice(5), 10) || 0;
+        blks = ((wk.zswz_readings || [])[zi] || {}).blocks || [];
+      }
+      const paras = extractBlocks(blks, v10Doc.startsWith('zswz_'));
+      if (paras.length) return paras;
+    }
+  }
+
+  let art = (STATE.widgetArticles && STATE.widgetArticles[k]) || STATE.cache.articles[k] || null;
+  if (!art) {
+    try { art = await OfflineIDB.getItem(k); } catch (_) {}
+  }
+  if (!art && !IS_STATIC_PWA) {
+    try {
+      const resp = await fetch(`${API_PREFIX}api/read?url=${encodeReadParam(k)}`);
+      if (_isJsonResp(resp)) art = await resp.json();
+    } catch (_) {}
+  }
+  return art && Array.isArray(art.blocks) ? extractBlocks(art.blocks, false) : [];
+}
+
+async function importWidgetHighlightsFromClipboard() {
+  try {
+    let raw = '';
+    if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+      try { raw = (await navigator.clipboard.readText()) || ''; } catch (_) {}
+    }
+    if (!raw.trim()) {
+      const pasted = window.prompt('請貼上從 iOS Scriptable 桌面小工具匯出的劃線資料（JSON）：');
+      if (!pasted) return;
+      raw = pasted;
+    }
+    const obj = JSON.parse(raw.trim());
+    const incoming = Array.isArray(obj) ? obj : (Array.isArray(obj.highlights) ? obj.highlights : []);
+    if (!incoming.length) {
+      showToast('剪貼簿中尚未發現小工具劃線資料');
+      return;
+    }
+    const existingIds = new Set((STATE.highlights || []).map(h => h.id));
+    let added = 0;
+    let v10Changed = false;
+    for (const h of incoming) {
+      if (!h || !h.item_key || !h.quote) continue;
+      const entry = {
+        ...h,
+        id: h.id || ('hl_iosw_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        item_key: normalizeItemUrl(h.item_key),
+        color: h.color || 'amber',
+        updated_at: h.updated_at || (Date.now() / 1000)
+      };
+      if (existingIds.has(entry.id)) continue;
+      existingIds.add(entry.id);
+      STATE.highlights.unshift(entry);
+      if (_hydrateV10HighlightFromEntry(entry)) v10Changed = true;
+      added++;
+    }
+    if (v10Changed && typeof V10 !== 'undefined') {
+      V10.saveState();
+      if (V10.isOpen && V10.mode === '7cth') V10.renderPage(null, true);
+    }
+    syncLocalHighlights();
+    if (typeof V10 !== 'undefined' && document.getElementById('v10Drawer') && document.getElementById('v10Drawer').classList.contains('open')) {
+      V10.renderDrawer(V10.drawerTab);
+    }
+    showToast(added > 0 ? `✅ 已匯入 ${added} 筆桌面小工具劃線！` : '小工具劃線已全部在筆記庫中，無重複項目');
+  } catch (err) {
+    showToast('剪貼簿內容不是小工具劃線格式，請先在 Scriptable 點「匯出小工具劃線」');
+  }
+}
+
 async function syncToIosScriptableWidget(btnEl) {
   const orig = btnEl ? btnEl.textContent : '';
   try {
@@ -8201,28 +8663,11 @@ async function syncToIosScriptableWidget(btnEl) {
       const k = normalizeItemUrl(cur.item_key);
       if (!k) continue;
       keySet.add(k);
-      let art = STATE.widgetArticles[k] || STATE.cache.articles[k] || null;
-      if (!art) {
-        try { art = await OfflineIDB.getItem(k); } catch (e) {}
-      }
-      if (!art) {
-        try {
-          const resp = await fetch(`${API_PREFIX}api/read?url=${encodeReadParam(k)}`);
-          if (resp.ok) art = await resp.json();
-        } catch (e) {}
-      }
-      const paras = [];
-      if (art && Array.isArray(art.blocks)) {
-        for (const b of art.blocks) {
-          const t = (pickText(b) || '').trim();
-          if (t) paras.push(t);
-          if (paras.length >= 40) break;
-        }
-      }
+      const paras = await loadWidgetParagraphsForKey(k);
       if (!paras.length && cur.paragraph_preview) paras.push(cur.paragraph_preview);
       readings.push({
         item_key: k,
-        collection: cur.collection || '',
+        collection: cur.collection || (k.startsWith('7cth/') ? '7cth' : ''),
         book_title: cur.book_title || '',
         chapter_title: cur.chapter_title || k,
         paragraph_index: cur.paragraph_index || 0,
@@ -8233,11 +8678,12 @@ async function syncToIosScriptableWidget(btnEl) {
     }
 
     const hls = (STATE.highlights || []).filter(h => keySet.has(normalizeItemUrl(h.item_key))).slice(0, 80);
-    const srvUrl = (window.location.protocol === 'http:' || window.location.protocol === 'https:') ? window.location.origin : '';
+    const srvUrl = (window.location.protocol === 'http:' || window.location.protocol === 'https:') ? (window.location.origin + window.location.pathname).replace(/\/+$/, '') : '';
     const payload = {
       type: 'ministry_widget_sync_v1',
       ts: Date.now(),
       serverUrl: srvUrl,
+      pwaUrl: 'https://calebcc96.github.io/ministry-reader-pro/',
       readings,
       highlights: hls
     };
@@ -8344,7 +8790,7 @@ const AndroidUpdater = {
 
   refreshVersionUI(infoOverride) {
     const info = infoOverride || this.getVersionInfo();
-    const webVer = info.web_version || info.apk_version || '3.6.0';
+    const webVer = info.web_version || info.apk_version || '4.3.0';
     const patchCnt = Number(info.patch_count || 0);
     const otaTag = info.using_ota_ui ? '・熱更新' : '';
     const patchTag = patchCnt > 0 ? `・+${patchCnt} 筆書庫補丁` : '';
@@ -8386,6 +8832,7 @@ const AndroidUpdater = {
     msgEl.textContent = msg || '';
     actEl.textContent = actLabel || '立即套用';
     el.classList.add('show');
+    applyUiScriptMode();
   },
 
   hideBanner() {
@@ -11956,7 +12403,10 @@ const V10 = {
         this._pendingPagedPct = effResume.restoreScrollPercent;
       }
     }
-    await this.loadWeek(this.confId, this.msgNum, docId, null, false, -1, true);
+    const initJumpBlock = (effResume && effResume.restoreParagraphIndex > 0 && !(effResume.restoreScrollTop > 0))
+      ? effResume.restoreParagraphIndex
+      : -1;
+    await this.loadWeek(this.confId, this.msgNum, docId, null, false, initJumpBlock, true);
     const actualKey = `7cth/v10/${this.confId}::${this.msgNum}::${this.docId}`;
     const postResume = (resumeOpts !== null) ? resumeOpts : (docId ? effResume : lookupSavedResumeOpts(actualKey));
     if (postResume) {
@@ -12299,7 +12749,7 @@ const V10 = {
           contentEl.innerHTML = `<div style="max-width:440px;margin:28px auto;padding:24px 20px;border-radius:16px;background:var(--p-quote-bg);border:1px solid var(--p-border);text-align:center;font-family:var(--font-sans);">
             <div style="font-size:32px;margin-bottom:8px;">📖</div>
             <div style="font-weight:700;font-size:17px;color:var(--ink);margin-bottom:8px;">歡迎使用《主恢復書報繁體閱讀器》</div>
-            <div style="font-size:13.5px;line-height:1.65;color:var(--p-muted);margin-bottom:18px;">首次開啟尚未下載離線書庫。請先點選下方按鈕下載（可選擇「⭐ 必裝基本包」約 89 MB 或「全部 18 包」約 290 MB），之後開啟飛航模式即可永久離線閱讀。</div>
+            <div style="font-size:13.5px;line-height:1.65;color:var(--p-muted);margin-bottom:18px;">首次開啟尚未下載離線書庫。請先點選下方按鈕下載（可選擇「⭐ 必裝基本包」約 89 MB 或「全部 20 包」約 278 MB），之後開啟飛航模式即可永久離線閱讀。</div>
             <button type="button" class="btn-primary" style="width:100%;padding:12px 16px;font-size:15px;font-weight:700;border-radius:12px;margin-bottom:10px;background:#0F766E;color:#fff;border:none;cursor:pointer;" onclick="openMobileOfflineModal()">⬇️ 立即下載離線書庫</button>
             <div style="display:flex;gap:8px;justify-content:center;">
               <button type="button" class="v10-btn" style="flex:1;justify-content:center;padding:9px 12px;" onclick="V10.openDrawer('lib')">☰ 瀏覽書庫</button>
@@ -12336,7 +12786,8 @@ const V10 = {
     this.pageIdx = toLastPage ? Math.max(0, this.pages.length - 1) : 0;
     if (this.isPagedMode()) this._pendingPagedLast = !!toLastPage;
     if (scrollToBlock >= 0) {
-      const ri = this.renderBlocks.findIndex(b => b._src === scrollToBlock);
+      let ri = this.renderBlocks.findIndex(b => b._src === scrollToBlock);
+      if (ri < 0 && scrollToBlock < this.renderBlocks.length) ri = scrollToBlock;
       if (ri >= 0 && this.renderBlocks[ri].type === 'verse_toggle') this.openToggles[ri] = true;
       if ((STATE.flipMode || 'scroll') !== 'scroll' && ri >= 0) this.computePages(ri);
       this.renderPage(animDir);
@@ -12918,16 +13369,16 @@ const V10 = {
     const msgLbl = document.getElementById('v10TabMsgsLbl');
     const readLbl = document.getElementById('v10TabReadingLbl');
     if (this.mode === 'article' && ctx) {
-      if (subEl) subEl.textContent = ctx.sub || '目前書冊';
-      if (titleEl) titleEl.textContent = ctx.title || '總覽';
-      if (msgLbl) msgLbl.textContent = ctx.kind === 'hymns' ? '跳號' : (ctx.kind === 'bible' ? '各章' : '本冊');
+      if (subEl) subEl.textContent = fmtScript(ctx.sub || '目前書冊');
+      if (titleEl) titleEl.textContent = fmtScript(ctx.title || '總覽');
+      if (msgLbl) msgLbl.textContent = fmtScript(ctx.kind === 'hymns' ? '跳號' : (ctx.kind === 'bible' ? '各章' : '本冊'));
     } else {
-      if (subEl) subEl.textContent = '七次特會・篇目總覽';
-      if (titleEl) titleEl.textContent = (this.confMeta && this.confMeta.title) || this.confId;
-      if (msgLbl) msgLbl.textContent = '各篇';
+      if (subEl) subEl.textContent = fmtScript('七次特會・篇目總覽');
+      if (titleEl) titleEl.textContent = fmtScript((this.confMeta && this.confMeta.title) || this.confId);
+      if (msgLbl) msgLbl.textContent = fmtScript('各篇');
     }
-    const rCnt = (STATE.progressList || []).length;
-    if (readLbl) readLbl.innerHTML = rCnt > 0 ? `在讀<span class="dt-cnt">${rCnt}</span>` : '在讀';
+    const rCnt = (STATE.progressList || []).filter(p => p && !p.is_sample).length;
+    if (readLbl) readLbl.innerHTML = rCnt > 0 ? `${fmtScript('在讀')}<span class="dt-cnt">${rCnt}</span>` : fmtScript('在讀');
     _syncScriptUI(STATE.scriptMode || 'twgbr');
     document.getElementById('v10DrawerBackdrop').classList.add('open');
     document.getElementById('v10Drawer').classList.add('open');
@@ -12950,8 +13401,8 @@ const V10 = {
     const tNotes = document.getElementById('v10TabNotes');
     const tSearch = document.getElementById('v10TabSearch');
     const readLbl = document.getElementById('v10TabReadingLbl');
-    const rCnt = (STATE.progressList || []).length;
-    if (readLbl) readLbl.innerHTML = rCnt > 0 ? `在讀<span class="dt-cnt">${rCnt}</span>` : '在讀';
+    const rCnt = (STATE.progressList || []).filter(p => p && !p.is_sample).length;
+    if (readLbl) readLbl.innerHTML = rCnt > 0 ? `${fmtScript('在讀')}<span class="dt-cnt">${rCnt}</span>` : fmtScript('在讀');
     if (tLib) tLib.classList.toggle('active', tab === 'lib');
     if (tMsgs) tMsgs.classList.toggle('active', tab === 'msgs');
     if (tReading) tReading.classList.toggle('active', tab === 'reading');
@@ -13378,16 +13829,35 @@ const V10 = {
     const curKey = this.mode === '7cth' && this.confId && this.docId
       ? `7cth/v10/${this.confId}::${this.msgNum}::${this.docId}`
       : normalizeItemUrl(STATE.currentItemKey || '');
-    const progs = sortProgressList((STATE.progressList || []).slice());
+    const widgetCard = window.IS_ANDROID_APK
+      ? `<div class="v10-drawer-item" style="cursor:default;margin-bottom:8px;border:1px dashed var(--panel-accent);">
+          <div style="font-size:0.96em;font-weight:700;color:var(--panel-accent);">📱 Android 桌面隨身續讀小工具</div>
+          <div style="font-size:0.84em;opacity:0.84;margin:3px 0 8px;line-height:1.45;">免開 App 直接在手機／平板桌面翻段續讀、切換在讀書單與一鍵劃線，點文字即直達該段。</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="v10-btn active" style="padding:4px 10px;font-size:0.88em;" onclick="requestPinAndroidWidget()">📌 一鍵加到手機桌面</button>
+            <button class="v10-btn" style="padding:4px 10px;font-size:0.88em;" onclick="manualSyncAndroidWidget()">🔄 立即同步</button>
+          </div>
+        </div>`
+      : `<div class="v10-drawer-item" style="cursor:default;margin-bottom:8px;border:1px dashed var(--panel-accent);">
+          <div style="font-size:0.96em;font-weight:700;color:var(--panel-accent);">📱 iPhone / iPad 桌面隨身續讀小工具</div>
+          <div style="font-size:0.84em;opacity:0.84;margin:3px 0 8px;line-height:1.45;">配合免費 Scriptable App，將「在讀」書單與段落同步到桌面翻段與劃線，點開啟即直達本篇與該段。</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="v10-btn active" style="padding:4px 9px;font-size:0.86em;" onclick="syncToIosScriptableWidget(this)">📲 同步書單至小工具</button>
+            <button class="v10-btn" style="padding:4px 9px;font-size:0.86em;" onclick="oneTapInstallIosScriptable(this)">🍎 安裝小工具</button>
+            <button class="v10-btn" style="padding:4px 9px;font-size:0.86em;" onclick="importWidgetHighlightsFromClipboard()">📥 匯入小工具劃線</button>
+          </div>
+        </div>`;
+    const progs = sortProgressList((STATE.progressList || []).filter(p => p && p.item_key && !p.is_sample));
     if (!progs.length) {
-      body.innerHTML = `<div style="padding:26px 14px;text-align:center;color:var(--panel-muted);font-size:1em;line-height:1.7;">
+      body.innerHTML = widgetCard + `<div style="padding:22px 14px;text-align:center;color:var(--panel-muted);font-size:1em;line-height:1.7;">
         <div style="font-size:28px;margin-bottom:6px;">📖</div>
         目前尚未有在讀紀錄。<br>真正開始閱讀（翻頁、捲動達 15% 或停留 25 秒）即會收錄；同一本書會自動合併為最新進度，未釘選最多保留最近 5 本（按「📌 釘選」可永久置頂）。
         <div style="margin-top:14px;"><button class="v10-btn active" onclick="V10.renderDrawer('lib')">📚 前往書庫選書</button></div>
       </div>`;
+      applyUiScriptMode();
       return;
     }
-    const head = `<div class="v10-sub-head" style="padding-bottom:6px;border-bottom:1px solid var(--panel-border);">
+    const head = widgetCard + `<div class="v10-sub-head" style="padding-bottom:6px;border-bottom:1px solid var(--panel-border);">
       <span>共 ${progs.length} 本在讀（同書自動合併・未釘選上限 5 本）</span>
       <button class="v10-btn" style="padding:4px 9px;font-size:0.86em;color:#DC2626;" onclick="clearAllReadingProgress()">🗑️ 清空全部</button>
     </div>`;
@@ -13396,13 +13866,15 @@ const V10 = {
       const isCur = !!curKey && pKey === curKey;
       const pct = Math.min(100, Math.max(0, Math.round(p.scroll_percent || 0)));
       const pgTxt = (p.page_total && p.page_total > 1) ? `第 ${(p.page_index || 0) + 1} / ${p.page_total} 頁` : '';
-      const bk = p.book_title ? `《${String(p.book_title).split('・')[0]}》` : '';
-      const ch = p.chapter_title || p.item_key;
+      const rawBk = _dedupeTitle(String(p.book_title || '').split('・')[0].trim());
+      const rawCh = _dedupeTitle(String(p.chapter_title || p.item_key || '').trim());
+      const sameTitle = rawBk && rawCh && rawBk.replace(/[\s\u3000]/g, '') === rawCh.replace(/[\s\u3000]/g, '');
+      const cardHeading = sameTitle ? `《${rawBk}》` : `${rawBk ? `《${rawBk}》` : ''}${rawCh}`;
       const tStr = p.updated_at ? new Date(p.updated_at * (p.updated_at > 1e12 ? 1 : 1000)).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
       return `<div class="v10-drawer-item ${isCur ? 'active' : ''}" style="cursor:default;">
         <div style="cursor:pointer;" onclick="V10.closeDrawer();resumeSpecificReading('${escHtml(p.item_key)}');">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-            <span style="font-size:1em;font-weight:700;line-height:1.35;min-width:0;overflow:hidden;text-overflow:ellipsis;">${p.pinned ? '📌 ' : '📖 '}${escHtml(bk + ch)}</span>
+            <span style="font-size:1em;font-weight:700;line-height:1.35;min-width:0;overflow:hidden;text-overflow:ellipsis;">${p.pinned ? '📌 ' : '📖 '}${escHtml(cardHeading)}</span>
             ${isCur ? `<span style="flex-shrink:0;font-size:0.78em;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.4);">目前閱讀</span>` : ''}
           </div>
           <div class="v10-prog-track"><div class="v10-prog-fill" style="width:${pct}%"></div></div>
@@ -13420,6 +13892,7 @@ const V10 = {
       </div>`;
     }).join('');
     body.innerHTML = head + cards;
+    applyUiScriptMode();
   },
 
   _renderNotesBody(body) {
@@ -13432,7 +13905,7 @@ const V10 = {
     </div>`;
     const subTabs = backupRow + `<div class="v10-year-pills">${[
       ['cur', '本篇劃線'], ['all', `全部 (${(STATE.highlights || []).length})`],
-      ['bm', `書籤 (${(STATE.bookmarks || []).length})`], ['prog', `在讀 (${(STATE.progressList || []).length})`]
+      ['bm', `書籤 (${(STATE.bookmarks || []).length})`], ['prog', `在讀 (${(STATE.progressList || []).filter(p => p && !p.is_sample).length})`]
     ].map(([k, lbl]) => `<button class="v10-yr-btn ${nt === k ? 'active' : ''}" onclick="V10.notesTab='${k}';V10.renderDrawer('notes');">${lbl}</button>`).join('')}</div>`;
 
     if (nt === 'cur' || nt === 'all') {
@@ -13465,7 +13938,7 @@ const V10 = {
       return;
     }
 
-    const progs = STATE.progressList || [];
+    const progs = (STATE.progressList || []).filter(p => p && p.item_key && !p.is_sample);
     body.innerHTML = subTabs + (progs.length ? progs.map(p => `
       <div class="v10-drawer-item" style="cursor:default;">
         <div style="cursor:pointer;" onclick="V10.closeDrawer();resumeSpecificReading('${escHtml(p.item_key)}');">
@@ -13477,6 +13950,7 @@ const V10 = {
           <button class="v10-btn" style="padding:4px 8px;font-size:0.86em;color:#DC2626;" onclick="removeReadingProgressItem('${escHtml(p.item_key)}',event);V10.renderDrawer('notes');">移除</button>
         </div>
       </div>`).join('') : '<div style="padding:18px;text-align:center;color:var(--panel-muted);font-size:1em;">尚未有在讀紀錄。</div>');
+    applyUiScriptMode();
   },
 
   async runSearch(q) {
@@ -13497,36 +13971,60 @@ const V10 = {
       </div>` : '';
     box.innerHTML = directCardHtml + '<div style="padding:10px;color:var(--panel-muted);font-size:0.96em;">搜尋中…</div>';
     const scope = this.searchScope || 'all';
+    const mySeq = (this._searchSeq = (this._searchSeq || 0) + 1);
+    const escReStr = [q, fmtScript(q)].filter((v, i, a) => v && a.indexOf(v) === i).map(v => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    const hlRe = escReStr ? new RegExp(escReStr, 'gi') : null;
     try {
-      if (IS_STATIC_PWA || window.IS_ANDROID_APK) throw new Error('LOCAL_SEARCH');
+      if (IS_STATIC_PWA) throw new Error('LOCAL_SEARCH');
       const colParam = scope !== 'all' ? `&collection=${encodeURIComponent(scope)}` : '';
       const r = await fetch(`${API_PREFIX}api/search?q=${encodeURIComponent(q)}${colParam}&limit=40`);
       if (!_isJsonResp(r)) throw new Error('search failed');
       const d = await r.json();
-      const hits = [...(d.title_hits || []).slice(0, 15), ...(d.content_hits || []).slice(0, 35)].filter(x => x.url);
+      if (mySeq !== this._searchSeq) return;
+      const seenU = new Set();
+      const hits = [];
+      for (const x of [...(d.title_hits || []).slice(0, 18), ...(d.content_hits || []).slice(0, 35)]) {
+        if (!x || !x.url) continue;
+        const ku = normalizeItemUrl(x.url);
+        if (seenU.has(ku)) continue;
+        seenU.add(ku);
+        hits.push(x);
+      }
       if (!hits.length) {
         box.innerHTML = directCardHtml || `<div style="padding:12px;color:var(--panel-muted);font-size:1em;text-align:center;">找不到「${escHtml(q)}」</div>`;
+        applyUiScriptMode();
         return;
       }
-      const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
       box.innerHTML = directCardHtml + `<div style="font-size:0.86em;font-weight:700;color:var(--panel-accent);">找到 ${hits.length} 處</div>` +
-        hits.map(h => `
+        hits.map(h => {
+          const dispTitle = fmtScript(h.title || h.url);
+          const dispSub = fmtScript(h.snippet || h.subtitle || h.book_title || '');
+          const markedSub = hlRe ? escHtml(dispSub).replace(hlRe, m => `<mark class="search-hit">${m}</mark>`) : escHtml(dispSub);
+          return `
           <button class="v10-drawer-item" onclick="V10.closeDrawer();NavTrail.pushCurrent();openSearchHit('${escHtml(h.url)}','${escHtml(h.collection || scope)}');">
-            <div style="font-size:0.92em;color:var(--panel-accent);font-weight:700;">${escHtml(h.title || h.url)}</div>
-            <div style="font-size:0.96em;margin-top:3px;line-height:1.5;font-family:var(--font-serif);">${escHtml(h.snippet || h.subtitle || h.book_title || '').replace(re, m => `<mark class="search-hit">${m}</mark>`)}</div>
-          </button>`).join('');
+            <div style="font-size:0.92em;color:var(--panel-accent);font-weight:700;">${escHtml(dispTitle)}</div>
+            <div style="font-size:0.96em;margin-top:3px;line-height:1.5;font-family:var(--font-serif);">${markedSub}</div>
+          </button>`;
+        }).join('');
+      applyUiScriptMode();
     } catch (e) {
-      // Offline fallback: search catalog titles + book codes + hymn numbers (supports multi-token & ch/1190, 大本1190, 1001)
+      // 100% Offline Search: Catalog (incl. 1,768 7cth messages & 690 Notion articles) + IndexedDB downloaded full-text!
       const qNorm = q.toLowerCase().replace(/^ch\s*\/?\s*(\d+)$/i, '大本 $1').replace(/^ts\s*\/?\s*(\d+)$/i, '補充本 $1').replace(/^h\s*\/?\s*(\d+)$/i, '英文 $1');
       const tokens = qNorm.split(/[\s　/#]+/).filter(Boolean);
       const tokensSimp = tokens.map(t => toSimp(t));
       const offHits = [];
+      const seenOff = new Set();
       const push = (url, title, sub, col, extra = '') => {
-        if (!url || offHits.length >= 40) return;
+        if (!url || offHits.length >= 35) return;
+        const ku = normalizeItemUrl(url);
+        if (seenOff.has(ku)) return;
         const hay = `${title || ''} ${sub || ''} ${extra || ''}`.toLowerCase();
         const hayS = toSimp(hay);
         const ok = tokens.every((tk, ti) => hay.includes(tk) || hayS.includes(tokensSimp[ti]));
-        if (ok) offHits.push({ url: normalizeItemUrl(url), title: _dedupeTitle(title), sub, col });
+        if (ok) {
+          seenOff.add(ku);
+          offHits.push({ url: ku, title: fmtScript(_dedupeTitle(title)), sub: fmtScript(sub || ''), col });
+        }
       };
       const cat = STATE.catalog || {};
       if (scope === 'all' || scope === 'hymns') {
@@ -13546,9 +14044,10 @@ const V10 = {
         ((cat.bible && cat.bible.books) || []).forEach(b => (b.chapters || []).forEach(ch => push(ch.url, getField(ch, 'title'), getField(b, 'title'), 'bible', `${ch.title || ''} ${b.title || ''}`)));
       }
       if (scope === 'all' || scope === '7cth') {
+        (cat.c7_messages || []).forEach(cm => push(cm.url, cm.title, cm.sub, '7cth', `${cm.title || ''} ${cm.sub || ''}`));
         const yrs = (STATE.liveConfs && STATE.liveConfs.years) || [];
         yrs.forEach(y => (y.conferences || []).forEach(c => {
-          if (c.weeks_count > 0) push(`7cth/outline/${c.id}-1`, fmtScript(c.title), fmtScript(`七次特會・${y.year}`), '7cth', `${c.title || ''} ${y.year}`);
+          if (c.weeks_count > 0) push(`7cth/outline/${c.id}-1`, c.title, `七次特會・${y.year}`, '7cth', `${c.title || ''} ${y.year}`);
         }));
       }
       if (scope === 'all' || scope === 'lee') {
@@ -13557,15 +14056,38 @@ const V10 = {
         })));
         (cat.lee8_volumes || []).forEach(v => (v.sections || []).forEach(sec => (sec.chapters || []).forEach(ch => push(ch.url, getField(ch, 'title'), getField(v, 'title'), 'lee8', `${ch.title || ''} ${v.title || ''}`))));
       }
-      if (scope === 'all') {
-        ((cat.notion && cat.notion.categories) || []).forEach(c => (c.children || []).forEach(it => push(it.url, getField(it, 'title'), getField(c, 'title'), 'notion', `${it.title || ''} ${c.title || ''}`)));
+      if (scope === 'all' || scope === 'books') {
+        const nAll = (cat.notion && cat.notion.all_items) || [];
+        if (nAll.length) {
+          nAll.forEach(it => push(it.url, getField(it, 'title') || it.title, it.sub || '職事資源', 'notion', `${it.title || ''} ${it.title_simp || ''} ${it.sub || ''}`));
+        } else {
+          ((cat.notion && cat.notion.categories) || []).forEach(c => (c.children || []).forEach(it => push(it.url, getField(it, 'title'), getField(c, 'title'), 'notion', `${it.title || ''} ${c.title || ''}`)));
+        }
       }
-      if (!offHits.length) {
-        box.innerHTML = directCardHtml || `<div style="padding:12px;color:var(--panel-muted);font-size:0.96em;">離線書目搜尋找不到「${escHtml(q)}」</div>`;
+      let idbHits = [];
+      try {
+        idbHits = await OfflineIDB.searchDownloadedArticles(q, scope, 25, seenOff);
+      } catch (_) {}
+      if (mySeq !== this._searchSeq) return;
+      const allOff = offHits.concat(idbHits.map(ch => ({
+        url: ch.url,
+        title: fmtScript(ch.title || ch.url),
+        sub: ch.snippet || fmtScript(ch.book_title || ''),
+        col: ch.collection || scope,
+        isBody: true
+      })));
+      if (!allOff.length) {
+        box.innerHTML = directCardHtml || `<div style="padding:12px;color:var(--panel-muted);font-size:0.96em;">離線搜尋找不到「${escHtml(q)}」（可至「📲 離線」下載更多書庫包以檢索內文）</div>`;
+        applyUiScriptMode();
         return;
       }
-      box.innerHTML = directCardHtml + `<div style="font-size:0.86em;font-weight:700;color:var(--panel-accent);">離線書目找到 ${offHits.length} 筆</div>` +
-        offHits.map(h => `<button class="v10-drawer-item" onclick="V10.closeDrawer();NavTrail.pushCurrent();openSearchHit('${escHtml(h.url)}','${escHtml(h.col)}');"><div style="font-size:0.96em;font-weight:700;">${escHtml(h.title)}</div><div style="font-size:0.86em;opacity:0.75;margin-top:2px;">${escHtml(h.sub)}</div></button>`).join('');
+      const statTxt = idbHits.length ? `離線找到 ${offHits.length} 筆篇名 ＋ ${idbHits.length} 筆已下載內文` : `離線書目找到 ${offHits.length} 筆`;
+      box.innerHTML = directCardHtml + `<div style="font-size:0.86em;font-weight:700;color:var(--panel-accent);">${statTxt}</div>` +
+        allOff.map(h => {
+          const subHtml = (h.isBody && hlRe) ? escHtml(h.sub).replace(hlRe, m => `<mark class="search-hit">${m}</mark>`) : escHtml(h.sub);
+          return `<button class="v10-drawer-item" onclick="V10.closeDrawer();NavTrail.pushCurrent();openSearchHit('${escHtml(h.url)}','${escHtml(h.col)}');"><div style="font-size:0.96em;font-weight:700;">${escHtml(h.title)}</div><div style="font-size:0.88em;opacity:0.82;margin-top:2px;line-height:1.45;">${subHtml}</div></button>`;
+        }).join('');
+      applyUiScriptMode();
     }
   },
 
@@ -14299,8 +14821,20 @@ const MainDrawer = {
           <small>${escHtml(h.subtitle || h.book_title || h.collection || '')}</small>
         </button>
       `).join('');
+      applyUiScriptMode();
     } catch (e) {
-      box.innerHTML = '離線模式無法連線搜尋。';
+      const idbHits = await OfflineIDB.searchDownloadedArticles(q, 'all', 20).catch(() => []);
+      if (!idbHits.length) {
+        box.innerHTML = fmtScript('離線搜尋找不到符合的已下載內文，可點左上角「☰ 總覽 → 🔍 搜尋」檢索完整書目。');
+        return;
+      }
+      box.innerHTML = idbHits.map(h => `
+        <button class="md-item" onclick="MainDrawer.close();openSearchHit('${escHtml(h.url)}','${escHtml(h.collection || '')}')">
+          <div>${escHtml(fmtScript(h.title || h.url))}</div>
+          <small>${escHtml(h.snippet || fmtScript(h.book_title || ''))}</small>
+        </button>
+      `).join('');
+      applyUiScriptMode();
     }
   }
 };

@@ -1,26 +1,27 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T02:34:12Z",
+  "updated_at": "2026-12-26T04:22:23Z",
   "apk": {
-    "version_code": 28,
-    "version_name": "4.2.0",
+    "version_code": 29,
+    "min_recommended_code": 29,
+    "version_name": "4.3.0",
     "url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "fallback_url": "https://drive.google.com/file/d/1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc/view?usp=drivesdk",
-    "size_bytes": 427341426,
-    "sha256": "33e84e1d8ecd6f5b525783cc812b3aa2bede36ca9d5fc6e1b4f7c1a485f8d747",
-    "notes": "v4.2.0 全面體驗升級：支援開啟即自動無感熱更新、修復溯源返回定位、強化綱目大中小點層級、全域離線簡體中文、沉浸閱讀滑頁與劃線不退出、單行本官方書號與去重標題、詩歌跨詩本跳號（含 #1190）並補齊文字資源全文（升級 100% 保留劃線、筆記與進度）"
+    "size_bytes": 433739378,
+    "sha256": "359f7f5481a892304f4ec6e83a596c085bdc731c0e5fa60aefb88c1dd38a5a99",
+    "notes": "v4.3.0 深度完美版：升級原生桌面小工具（支援晨興／綱目／聽抄全文逐段續讀、雙向劃線、精準跳段、平板自適應行數與一鍵加到桌面）＋原生極速離線全文搜尋＋免打擾靜默自動更新（升級 100% 保留所有劃線、筆記與進度）"
   },
   "web": {
-    "version": "4.2.0",
-    "build": 4200,
+    "version": "4.3.0",
+    "build": 4300,
     "min_apk_code": 23,
     "html_url": "https://calebcc96.github.io/ministry-reader-pro/index.html",
-    "html_sha256": "a3a27bbf11bc84c492e3c7a444e8fa990d9e6a00edc1df55966bef123cc05548",
-    "html_size": 908157,
+    "html_sha256": "6709363b44783db08e704151faf1e7a6c6bfb5018f23e07a4376965984ae4d87",
+    "html_size": 934273,
     "catalog_url": "https://calebcc96.github.io/ministry-reader-pro/static/catalog.json.gz",
-    "catalog_sha256": "f92c96596bb40e767b40b06816c21447f48f97f6420e953a2ff9fe47da1a7089",
-    "catalog_size": 1303242,
-    "notes": "v4.2.0 全面體驗升級：打開即無感自動更新；修復溯源返回跳至頁底；強化綱目大點（壹貳參）／中點（一二三）／小點（123）層級；真正全域離線簡體中文；沉浸閱讀滑頁與劃線不退出；單行本補上官方書號（1001 等）並清除重複標題；詩歌跨詩本跳號搜尋（含大本 #1190）；精選文字資源去除影片空殼並補齊全文"
+    "catalog_sha256": "8b764b234c0e191aa1ae28124c967475f6ec148c34cbc1225cf38404b54a1474",
+    "catalog_size": 1382896,
+    "notes": "v4.3.0 深度完美版：全面升級手機桌面小工具（支援晨興／特會逐段續讀、雙向劃線同步、點開精準跳段與一鍵加到桌面）；新增 Android 與 iOS 離線全文＋單篇搜尋；優化 iPhone 離線包更新偵測並節省 ~278 MB 重複快取空間；完善全域簡體中文動態彈窗"
   },
   "patches": [
     {
