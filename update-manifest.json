@@ -1,26 +1,26 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-25T17:39:38Z",
+  "updated_at": "2026-12-26T01:22:06Z",
   "apk": {
-    "version_code": 26,
-    "version_name": "4.1.0",
+    "version_code": 27,
+    "version_name": "4.1.1",
     "url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "fallback_url": "https://drive.google.com/file/d/1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc/view?usp=drivesdk",
     "size_bytes": 452290096,
-    "sha256": "49026252f1cd8a4e7231658e26299ab9288b863be1b4477ba1294fbfc9210343",
-    "notes": "v4.1.0 綜合綱目多源溯源＋直達段落大升級：離線內建全 30 年特會綱目綜合多源段落圖譜與經文解經精準段落定位，並精簡講稿籃、設置面板與「在讀」按書合併（升級 100% 保留劃線、筆記與進度）"
+    "sha256": "2263c11082a7745f600b2d4bf4950fd0f775bceedf7168813e577c19734e68b4",
+    "notes": "v4.1.1 統一精簡為「🔍 溯源」＋3 處細節優化：全線整合原職事出處為「🔍 溯源」並預設摺起次要引經延伸，同時修正詩歌續讀括號、目錄標題與手機提示條位置（升級 100% 保留劃線、筆記與進度）"
   },
   "web": {
-    "version": "4.1.0",
-    "build": 4100,
+    "version": "4.1.1",
+    "build": 4110,
     "min_apk_code": 23,
     "html_url": "https://calebcc96.github.io/ministry-reader-pro/index.html",
-    "html_sha256": "6fc19e0d80f8b3c31684c4a4d201dd7a0b3af6327256609e7c6ebad36805f2e3",
-    "html_size": 866635,
+    "html_sha256": "676998d1af1cdeeb1415857fb39792030bc067caecb2e7bdb15137b6fac458a5",
+    "html_size": 868509,
     "catalog_url": "https://calebcc96.github.io/ministry-reader-pro/static/catalog.json.gz",
     "catalog_sha256": "e48d9e2db2814bb9fbdd265ef62dcdd649121fa704cab7d59cb4b931d33be83d",
     "catalog_size": 2010446,
-    "notes": "v4.1.0 綜合綱目多源溯源＋直達段落大升級：點擊任何特會綱目或晨興要點「🔍 溯源」即可拆解跨書報綜合出處與恢復本註解，點擊出處直接捲動並金框標亮原段；同時精簡講稿籃、設置面板、移除「本週」預設並將「在讀」改為按書合併上限 5 本"
+    "notes": "v4.1.1 統一精簡為「🔍 溯源」＋3 處細節優化：全線整合原職事出處為「🔍 溯源」（多源原段精準優先，共同引經延伸預設摺起）；修正詩歌續讀括號截斷、書報目錄頁標題顯示與手機提示條位置"
   },
   "patches": []
 }

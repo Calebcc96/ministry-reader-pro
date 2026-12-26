@@ -2044,6 +2044,20 @@
       background: var(--panel-solid); border: 1px solid var(--panel-border);
       font-size: 11.5px; color: var(--panel-fg); line-height: 1.45;
     }
+    .osrc-more-details {
+      margin-top: 12px; border: 1px dashed var(--panel-border);
+      border-radius: 10px; background: var(--panel-bg); padding: 2px 10px;
+      font-family: var(--font-sans);
+    }
+    .osrc-more-details > summary {
+      cursor: pointer; list-style: none; padding: 7px 2px;
+      font-size: 12px; font-weight: 700; color: var(--panel-muted);
+      display: flex; align-items: center; justify-content: space-between; user-select: none;
+    }
+    .osrc-more-details > summary::-webkit-details-marker { display: none; }
+    .osrc-more-details > summary::after { content: '▾'; font-size: 12px; transition: transform 0.16s ease; }
+    .osrc-more-details[open] > summary::after { transform: rotate(180deg); }
+    .osrc-more-body { padding: 4px 0 6px; border-top: 1px solid var(--panel-border); }
     .vs-note-item { margin-top: 5px; padding: 4px 6px; border-radius: 6px; }
 
     /* v4.1.0 Collapsible Advanced Settings Accordion & Basket More-Tray */
@@ -2301,9 +2315,15 @@
       display: none !important;
     }
     body.unified-shell .modal-backdrop { z-index: 350; }
-    body.unified-shell .toast { z-index: 9998; }
-    @media (max-width: 760px) {
-      body.unified-shell .toast { bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+    body.unified-shell .toast {
+      z-index: 9998;
+      bottom: auto;
+      top: calc(56px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      max-width: min(92vw, 420px);
+      text-align: center;
     }
     body.unified-shell #v10Overlay { display: flex; }
 
@@ -3016,7 +3036,7 @@
   </div>
 </div>
 
-<!-- Shared Recovery Version Study Workbench (3 Tabs: 經文／解經, 原職事出處, 講稿籃) -->
+<!-- Shared Recovery Version Study Workbench (3 Tabs: 經文／解經, 溯源, 講稿籃) -->
 <div id="verseSheetBackdrop" onclick="closeVerseSheet()"></div>
 <div id="verseSheet" role="dialog" aria-label="研讀工作臺">
   <div class="vs-head">
@@ -3028,7 +3048,7 @@
   </div>
   <div class="vs-tabs" id="vsTabsRow">
     <button type="button" class="vs-tab active" id="vsTabVerse" onclick="StudyWorkbench.switchTab('verse')">📖 經文／解經</button>
-    <button type="button" class="vs-tab" id="vsTabSources" onclick="StudyWorkbench.switchTab('sources')">📚 原職事出處</button>
+    <button type="button" class="vs-tab" id="vsTabSources" onclick="StudyWorkbench.switchTab('sources')">🔍 溯源</button>
     <button type="button" class="vs-tab" id="vsTabBasket" onclick="StudyWorkbench.switchTab('basket')">🧺 講稿籃 <span id="vsBasketTabCnt"></span></button>
   </div>
   <div class="vs-body" id="verseSheetBody"></div>
@@ -3260,6 +3280,31 @@ function decodeBase64ToUint8(b64) {
 // ---------------- Persistence (localStorage + Server SQLite + Multi-Reading) ----------------
 const MAX_UNPINNED_READINGS = 5;
 
+function _shortBookTitle(raw) {
+  let s = String(raw || '').trim();
+  if (!s) return '';
+  s = s.replace(/[（(][^）)]*・[^）)]*[）)]/g, '').trim();
+  s = s.split('・')[0].trim();
+  if (/[（(][^）)]*$/.test(s)) s = s.replace(/[（(][^）)]*$/, '').trim();
+  return s || String(raw || '').trim();
+}
+
+function _resolveDocTitles(data) {
+  const isToc = !!(data && data.kind === 'toc');
+  const bookTitle = getField(data, 'book_title') || pickText(data && data.book_title) || '';
+  const rawTitle = getField(data, 'title') || pickText(data && data.title) || '';
+  const cleanRaw = rawTitle && !/^(?:[a-z0-9_-]+\/)+[a-z0-9_.-]+\.html?$/i.test(rawTitle.trim()) ? rawTitle.trim() : '';
+  const title = cleanRaw || bookTitle || (isToc ? '書目總覽' : '內文');
+  const cleanKey = normalizeItemUrl((data && data.url) || STATE.currentItemKey || '');
+  let topTitle = title;
+  if (isToc) {
+    topTitle = bookTitle ? (cleanRaw && cleanRaw !== bookTitle ? `${bookTitle}・${cleanRaw}` : `${bookTitle}・目錄`) : title;
+  } else if (bookTitle && !cleanKey.startsWith('sg/')) {
+    topTitle = (title && title !== bookTitle) ? `${bookTitle}・${title}` : bookTitle;
+  }
+  return { title, bookTitle, topTitle, isToc };
+}
+
 function getProgressGroupKey(item) {
   if (!item || !item.item_key) return '';
   const k = normalizeItemUrl(item.item_key);
@@ -3268,7 +3313,7 @@ function getProgressGroupKey(item) {
   if (mV10) return 'grp:conf:' + mV10[1];
   const m7 = k.match(/^7cth\/(?:mr|outline|transcript|zswz)\/(\d{4}-\d+)/);
   if (m7) return 'grp:conf:' + m7[1];
-  const bt = String(item.book_title || '').split('・')[0].replace(/[\s\u3000《》]/g, '').trim();
+  const bt = _shortBookTitle(item.book_title).replace(/[\s\u3000《》]/g, '').trim();
   if (bt && bt.length >= 2) return 'grp:book:' + bt.slice(0, 28);
   return k;
 }
@@ -3878,7 +3923,8 @@ function showResumeBar(p = null) {
   const pct = Math.round(p.scroll_percent || 0);
   const titleEl = document.getElementById('v10ResumeBarTitle');
   const subEl = document.getElementById('v10ResumeBarSub');
-  const bk = p.book_title ? `《${String(p.book_title).split('・')[0]}》` : '';
+  const shortBk = _shortBookTitle(p.book_title);
+  const bk = shortBk ? `《${shortBk}》` : '';
   const ch = p.chapter_title || p.item_key;
   const pgInfo = (p.page_total && p.page_total > 1) ? `・第 ${(p.page_index || 0) + 1}/${p.page_total} 頁` : '';
   if (titleEl) titleEl.textContent = `📖 上次停在：${bk}${ch}（${pct}%${pgInfo}）`;
@@ -6096,9 +6142,7 @@ function renderReader(data, resumeOpts = null) {
     return;
   }
   const el = document.getElementById('mainContainer');
-  const title = getField(data, 'title') || pickText(data.title) || data.url || '';
-  const bookTitle = getField(data, 'book_title') || pickText(data.book_title) || '';
-  const isToc = data.kind === 'toc';
+  const { title, bookTitle, isToc } = _resolveDocTitles(data);
 
   // Determine prev / next
   let prevUrl = data.prev_url ? normalizeItemUrl(data.prev_url) : null;
@@ -9508,7 +9552,7 @@ const StudyWorkbench = {
 
   _renderSourcesTab(titleEl, bodyEl) {
     const st = this.sourcesState;
-    titleEl.textContent = '📚 綜合原職事出處';
+    titleEl.textContent = '🔍 溯源';
     if (!st) {
       bodyEl.innerHTML = '<div style="padding:20px 6px;text-align:center;color:var(--panel-muted);font-size:13.5px;font-family:var(--font-sans);line-height:1.7;">閱讀特會綱目或晨興聖言時，點選要點旁的 <strong>「🔍 溯源」</strong>，系統會 100% 離線拆解該點所綜合的<strong>多處職事原書段落與恢復本註解</strong>，點選即可直接捲動並標亮原段！</div>';
       return;
@@ -9552,7 +9596,7 @@ const StudyWorkbench = {
           </div>
           <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0;">
             <span style="color:var(--panel-accent);font-size:12px;font-weight:700;">📖 直達註${escHtml(fn)} →</span>
-            <button type="button" class="bv-bask-btn" onclick="event.stopPropagation();SpeakingBasket.addItem({type:'source',ref:'恢復本註解出處',text:'${safeT}${terms.length ? '：' + escHtml(terms.join('／')).replace(/'/g, "\\'") : ''}'});" title="加入講稿籃">🧺</button>
+            <button type="button" class="bv-bask-btn" onclick="event.stopPropagation();SpeakingBasket.addItem({type:'source',ref:'恢復本註解溯源',text:'${safeT}${terms.length ? '：' + escHtml(terms.join('／')).replace(/'/g, "\\'") : ''}'});" title="加入講稿籃">🧺</button>
           </div>
         </div>`;
       }
@@ -9571,39 +9615,43 @@ const StudyWorkbench = {
         </div>
         <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0;">
           <span style="color:var(--panel-accent);font-size:12px;font-weight:700;">📍 第${pIdx + 1}段 →</span>
-          <button type="button" class="bv-bask-btn" onclick="event.stopPropagation();SpeakingBasket.addItem({type:'source',ref:'原職事出處',text:'${safeTitle}（第${pIdx + 1}段）',sourceUrl:'${escHtml(it.url)}',sourceTitle:'${safeTitle}'});" title="加入講稿籃">🧺</button>
+          <button type="button" class="bv-bask-btn" onclick="event.stopPropagation();SpeakingBasket.addItem({type:'source',ref:'溯源出處',text:'${safeTitle}（第${pIdx + 1}段）',sourceUrl:'${escHtml(it.url)}',sourceTitle:'${safeTitle}'});" title="加入講稿籃">🧺</button>
         </div>
       </div>`;
     }).join('') : '';
 
-    // Secondary verse-co-occurrence section (deduplicated against deepHits!)
+    // Secondary verse-co-occurrence section (deduplicated against deepHits; collapsed when >= 2 deepHits already found)
     const seenDeep = new Set(deepHits.filter(x => x.url).map(x => normalizeItemUrl(x.url)));
     const extraVerse = verseSources.filter(x => !seenDeep.has(normalizeItemUrl(x.url))).slice(0, deepHits.length ? 5 : 10);
-    const verseHtml = extraVerse.length ? `
-      <div style="margin-top:${deepHits.length ? '12px' : '0'};${deepHits.length ? 'padding-top:10px;border-top:1px dashed var(--panel-border);' : ''}">
-        <div style="font-size:12px;font-weight:700;color:var(--panel-muted);margin-bottom:6px;font-family:var(--font-sans);">🔗 共同引經延伸出處（${st.data ? st.data.verses_queried : 0} 節經文比對）</div>
-        ${extraVerse.map((it) => {
-          const pIdx = (typeof it.p === 'number' && it.p >= 0) ? it.p : -1;
-          const firstV = (it.shared_verses && it.shared_verses[0]) ? XrefEngine.fmtVerseCode(it.shared_verses[0]) : '';
-          const safeLbl = escHtml(firstV).replace(/'/g, "\\'");
-          const safeTitle = escHtml(it.title).replace(/'/g, "\\'");
-          return `<div class="vs-xref-card" onclick="StudyWorkbench.jumpToArticle('${escHtml(it.url)}', ${it.col}, ${pIdx}, null, '${safeLbl}')">
-            <div style="min-width:0;flex:1;">
-              <div style="font-size:13px;font-weight:700;line-height:1.45;">
-                <span class="vs-col-tag vs-col-${it.col}">${XrefEngine.COL_SHORT[it.col] || '書報'}</span>
-                ${escHtml(it.title)}
-              </div>
-              <div style="font-size:11.5px;color:var(--panel-muted);margin-top:3px;line-height:1.4;">
-                共同引用 <strong>${it.shared_count}</strong> 節：${(it.shared_verses || []).map(v => XrefEngine.fmtVerseCode(v)).join('、')}
-              </div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0;">
-              <span style="color:var(--panel-accent);font-size:12px;font-weight:700;">${pIdx >= 0 ? `📍 第${pIdx + 1}段 →` : '開啟 →'}</span>
-              <button type="button" class="bv-bask-btn" onclick="event.stopPropagation();SpeakingBasket.addItem({type:'source',ref:'原職事出處',text:'${safeTitle}',sourceUrl:'${escHtml(it.url)}',sourceTitle:'${safeTitle}'});" title="加入講稿籃">🧺</button>
-            </div>
-          </div>`;
-        }).join('')}
-      </div>` : '';
+    const verseCardsHtml = extraVerse.map((it) => {
+      const pIdx = (typeof it.p === 'number' && it.p >= 0) ? it.p : -1;
+      const firstV = (it.shared_verses && it.shared_verses[0]) ? XrefEngine.fmtVerseCode(it.shared_verses[0]) : '';
+      const safeLbl = escHtml(firstV).replace(/'/g, "\\'");
+      const safeTitle = escHtml(it.title).replace(/'/g, "\\'");
+      return `<div class="vs-xref-card" onclick="StudyWorkbench.jumpToArticle('${escHtml(it.url)}', ${it.col}, ${pIdx}, null, '${safeLbl}')">
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:13px;font-weight:700;line-height:1.45;">
+            <span class="vs-col-tag vs-col-${it.col}">${XrefEngine.COL_SHORT[it.col] || '書報'}</span>
+            ${escHtml(it.title)}
+          </div>
+          <div style="font-size:11.5px;color:var(--panel-muted);margin-top:3px;line-height:1.4;">
+            共同引用 <strong>${it.shared_count}</strong> 節：${(it.shared_verses || []).map(v => XrefEngine.fmtVerseCode(v)).join('、')}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0;">
+          <span style="color:var(--panel-accent);font-size:12px;font-weight:700;">${pIdx >= 0 ? `📍 第${pIdx + 1}段 →` : '開啟 →'}</span>
+          <button type="button" class="bv-bask-btn" onclick="event.stopPropagation();SpeakingBasket.addItem({type:'source',ref:'溯源出處',text:'${safeTitle}',sourceUrl:'${escHtml(it.url)}',sourceTitle:'${safeTitle}'});" title="加入講稿籃">🧺</button>
+        </div>
+      </div>`;
+    }).join('');
+    const verseHtml = extraVerse.length
+      ? (deepHits.length >= 2
+        ? `<details class="osrc-more-details"><summary>🔗 更多共同引經延伸閱讀（${extraVerse.length} 篇）</summary><div class="osrc-more-body">${verseCardsHtml}</div></details>`
+        : `<div style="margin-top:${deepHits.length ? '12px' : '0'};${deepHits.length ? 'padding-top:10px;border-top:1px dashed var(--panel-border);' : ''}">
+            <div style="font-size:12px;font-weight:700;color:var(--panel-muted);margin-bottom:6px;font-family:var(--font-sans);">🔗 共同引經出處（${st.data ? st.data.verses_queried : 0} 節經文比對）</div>
+            ${verseCardsHtml}
+          </div>`)
+      : '';
 
     if (!deepHtml && !verseHtml) {
       bodyEl.innerHTML = header + '<div style="padding:14px;text-align:center;color:var(--panel-muted);font-size:13px;font-family:var(--font-sans);">尚未找到此點的高信心對應原書段落（若為 iPhone 離線版，請確認已下載「特會綱目・多源原句溯源圖譜」）。</div>';
@@ -9896,9 +9944,9 @@ async function enhanceOutlineDeepBadges(mode, ctxUrl, blocks) {
     const hostEl = mode === 'article'
       ? root.querySelector(`.reader-block[data-pidx="${idx}"]`)
       : root.querySelector(`[data-bidx="${idx}"]`);
-    if (!hostEl || hostEl.querySelector('.ol-deep-btn')) return;
+    if (!hostEl || hostEl.querySelector('.ol-deep-btn:not(.ol-src-btn)')) return;
 
-    // Remove older verse-only button if we have richer multi-source hits on this exact point
+    // Upgrade fallback verse-only button when richer multi-source hits exist on this exact point
     const oldBtn = hostEl.querySelector('.ol-src-btn');
     if (oldBtn) oldBtn.remove();
 
@@ -11718,8 +11766,7 @@ const V10 = {
 
   renderArticleTopBar(data) {
     data = data || STATE.currentArticle || {};
-    const title = getField(data, 'title') || pickText(data.title) || data.url || '';
-    const bookTitle = getField(data, 'book_title') || pickText(data.book_title) || '';
+    const { title, bookTitle, topTitle, isToc } = _resolveDocTitles(data);
     const cleanKey = normalizeItemUrl(STATE.currentItemKey || '');
 
     let prevUrl = data.prev_url ? normalizeItemUrl(data.prev_url) : null;
@@ -11737,7 +11784,7 @@ const V10 = {
     STATE._readerPrevUrl = prevUrl;
     STATE._readerNextUrl = nextUrl;
 
-    document.getElementById('v10TopTitle').textContent = (bookTitle && !cleanKey.startsWith('sg/')) ? `${bookTitle}・${title}` : title;
+    document.getElementById('v10TopTitle').textContent = topTitle;
     const pb = document.getElementById('v10PrevArtBtn');
     const nb = document.getElementById('v10NextArtBtn');
     if (pb) { pb.disabled = !prevUrl; pb.style.opacity = prevUrl ? '1' : '0.35'; }
@@ -11745,7 +11792,6 @@ const V10 = {
     const pt = document.getElementById('v10ArtPosText');
     if (pt) pt.textContent = posText;
 
-    const isToc = data.kind === 'toc';
     const isBm = STATE.bookmarks.some(b => normalizeItemUrl(b.item_key) === cleanKey);
     const curProg = (STATE.progressList || []).find(x => normalizeItemUrl(x.item_key) === cleanKey);
     const isPin = !!(curProg && curProg.pinned);
@@ -11767,9 +11813,7 @@ const V10 = {
     if (!data) return;
     const contentEl = document.getElementById('v10Content');
     const vp = document.getElementById('v10Viewport');
-    const title = getField(data, 'title') || pickText(data.title) || data.url || '';
-    const bookTitle = getField(data, 'book_title') || pickText(data.book_title) || '';
-    const isToc = data.kind === 'toc';
+    const { title, bookTitle, isToc } = _resolveDocTitles(data);
     const articleHighlights = (STATE.highlights || []).filter(h => normalizeItemUrl(h.item_key) === normalizeItemUrl(STATE.currentItemKey || ''));
     const hasToggles = !isToc && (data.blocks || []).some(b => b.type === 'toggle_header' || b.type === 'verse_toggle');
 
@@ -12335,7 +12379,7 @@ const V10 = {
           }
         }
         if (hasRefs) {
-          srcBtn = `<button type="button" class="ol-src-btn" onclick="StudyWorkbench.openOutlineSources(${idx}, event)" title="離線查找共同經文對應之生命讀經與文集出處">📚 原職事出處</button>`;
+          srcBtn = `<button type="button" class="ol-deep-btn ol-src-btn" onclick="StudyWorkbench.openOutlineSources(${idx}, event)" title="離線溯源此點之原書段落、恢復本註解與共同引經出處">🔍 溯源</button>`;
         }
       }
       return `<div data-bidx="${idx}" class="${cls}" style="${baseStyle}">${bodyHtml}${srcBtn}</div>`;
