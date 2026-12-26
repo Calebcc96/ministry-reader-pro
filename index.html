@@ -4774,7 +4774,7 @@ body.paper-dark .gdiag-dot { fill: #f0b865; }
         </div>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--green);">
-        <span id="androidReadyVerInfo" style="font-size:12.5px;color:var(--ink-soft);">版本：v4.5.1（自動更新待命）</span>
+        <span id="androidReadyVerInfo" style="font-size:12.5px;color:var(--ink-soft);">版本：v4.5.2（自動更新待命）</span>
         <button class="btn-primary" id="btnCheckAndroidUpdCard" style="padding:6px 12px;font-size:12.5px;" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
       </div>
     </div>
@@ -5061,7 +5061,7 @@ body.paper-dark .gdiag-dot { fill: #f0b865; }
     </details>
     <div class="us-row" id="usAndroidUpdateRow" style="display:none;">
       <span class="us-lbl">更新</span>
-      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.5.1・自動更新</span>
+      <span id="usAndroidVerBadge" style="flex:1;font-size:12px;color:var(--panel-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">v4.5.2・自動更新</span>
       <button class="v10-btn" id="usAndroidCheckBtn" onclick="AndroidUpdater.checkNow()">🔄 檢查更新</button>
     </div>
   </div>
@@ -5678,11 +5678,11 @@ function requestPinAndroidHymnWidget() {
     if (window.AndroidApp && typeof window.AndroidApp.requestPinHymnWidget === 'function') {
       window.AndroidApp.requestPinHymnWidget();
     } else if (window.IS_ANDROID_APK && typeof AndroidUpdater !== 'undefined') {
-      showToast('「詩歌點播小工具」需升級至新版 App v4.5.1（100% 保留筆記與進度）');
+      showToast('「詩歌點播小工具」需升級至新版 App v4.5.2（100% 保留筆記與進度）');
       if (AndroidUpdater._latestApk) AndroidUpdater.openSheet();
       else AndroidUpdater.checkNow();
     } else {
-      showToast('請升級至 v4.5.1 APK 或長按手機桌面空白處 → 選「小工具 (Widgets)」→ 加入「主恢復書報・詩歌點播小工具」');
+      showToast('請升級至 v4.5.2 APK 或長按手機桌面空白處 → 選「小工具 (Widgets)」→ 加入「主恢復書報・詩歌點播小工具」');
     }
   } catch (e) {
     showToast('請長按手機桌面空白處 → 選「小工具」→ 加入「主恢復書報・詩歌點播小工具」');
@@ -10998,7 +10998,7 @@ const AndroidUpdater = {
   refreshVersionUI(infoOverride) {
     const info = infoOverride || this.getVersionInfo();
     const apkVer = info.apk_version || '';
-    const webVer = info.web_version || apkVer || '4.5.1';
+    const webVer = info.web_version || apkVer || '4.5.2';
     const patchCnt = Number(info.patch_count || 0);
     const patchTag = patchCnt > 0 ? `・+${patchCnt} 筆書庫補丁` : '';
     const summary = (apkVer && apkVer !== webVer)

@@ -1,27 +1,27 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T08:05:50Z",
+  "updated_at": "2026-12-26T08:25:29Z",
   "apk": {
-    "version_code": 32,
-    "min_recommended_code": 32,
-    "version_name": "4.5.1",
+    "version_code": 33,
+    "min_recommended_code": 33,
+    "version_name": "4.5.2",
     "url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "fallback_url": "https://drive.google.com/file/d/1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc/view?usp=drivesdk",
-    "size_bytes": 446138438,
-    "sha256": "77aaed094125429f6350d400f6b2b976af6162e28ec7507329d6cc368c045e93",
-    "notes": "v4.5.1 穩定性與雙桌面小工具升級版：徹底修復更新記憶體溢位閃退並啟用大記憶體保護（largeHeap）＋新增第二款原生桌面小工具「🎵 主恢復書報・詩歌點播小工具」（免開 App 直接喺桌面撳 0–9 及「附」數字鍵即時預覽 5,634 首詩歌、切換全 11 本詩歌，一鍵直達歌詞／五線琴譜／離線伴奏！）＋隨身續讀多小工具自選書單（升級 100% 保留所有劃線、筆記與進度）"
+    "size_bytes": 448706928,
+    "sha256": "b06ad225d1240866f39288b5a894201e8425fa17d055d50e3bb29955f6680448",
+    "notes": "v4.5.2 桌面詩歌小工具原位歌詞升級版：「🎵 主恢復書報・詩歌點播小工具」撳完首數點「📖 睇歌詞」直接喺手機／平板桌面小工具內上下捲動睇晒全首各節＋副歌歌詞（完全唔使跳入 App！內建 🔢 換首數、◀ 上首／下首 ▶、A-/A+ 字體放大縮小及繁／中英／簡切換）＋隨身續讀多小工具自選書單（直接覆蓋升級 100% 保留所有劃線、筆記與進度）"
   },
   "web": {
-    "version": "4.5.1",
-    "build": 4510,
+    "version": "4.5.2",
+    "build": 4520,
     "min_apk_code": 23,
     "html_url": "https://calebcc96.github.io/ministry-reader-pro/index.html",
-    "html_sha256": "bbf623186864c89b28c9c73e810a436ca3c57978c4d0552134f8fb7882d5663c",
+    "html_sha256": "670bf5f185c43d600853d21356a122fe585262d7dba86dcd3845c3387f031885",
     "html_size": 1286951,
     "catalog_url": "https://calebcc96.github.io/ministry-reader-pro/static/catalog.json.gz",
     "catalog_sha256": "b968ede8be17c827ab83b87ad272ec67742b31c51ec658e309727a8f73b3b20b",
     "catalog_size": 1582528,
-    "notes": "v4.5.1 穩定性與雙桌面小工具升級版：修復舊版 Android 點擊更新時因大型詩歌補丁解壓縮記憶體溢位（OOM）導致閃退嘅問題；新增第二款桌面小工具「🎵 詩歌點播數字鍵盤小工具」連同「隨身續讀自選書單小工具」與專業電子詩歌本 Pro"
+    "notes": "v4.5.2 桌面詩歌小工具原位歌詞升級版：詩歌點播小工具撳完首數後直接喺桌面小工具內上下捲動睇晒全首歌詞（免跳入 App！支援 🔢 換首數、◀ 上首／下首 ▶、A-/A+ 字體縮放及繁／中英／簡切換），連同更新防閃退加固"
   },
   "patches": [
     {

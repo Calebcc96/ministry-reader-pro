@@ -3,34 +3,61 @@
 // icon-color: deep-red; icon-glyph: music;
 
 /**
- * 主恢復書報繁體閱讀器 — iPhone / iPad 「詩歌點播數字鍵盤」桌面小工具 (Scriptable)
+ * 主恢復書報繁體閱讀器 — iPhone / iPad 「詩歌點播＋原位歌詞」桌面小工具 (Scriptable)
  * 支援：
- *  1) 桌面大號 (Large) / 中號 (Medium) / 小號 (Small) 詩歌數字點播盤
- *  2) 點擊數字鍵直達離線閱讀器「詩歌點播鍵盤」並自動預填該數字（零中轉延遲）
- *  3) 點擊「⌨️ 輸入首數」彈出原生數字輸入框，一鍵直達「📖 歌詞」、「🎹 五線鋼琴譜」或「▶ 13種樂器伴奏」
- *  4) 支援全 11 本詩歌（5,634 首），並支援長按小工具 → Parameter 填「大本」「補充」「英文」「新歌」鎖定不同詩本
+ *  1) 桌面直接顯示詩歌數字點播盤 或 當前點選詩歌嘅完整分節歌詞（免開主閱讀器 App！）
+ *  2) 點擊數字鍵即開小工具專屬輕量選詩＋歌詞卡，撳完號碼即刻原位睇晒全首歌詞（繁體／中英對照／字體放大縮小），並同步到桌面小工具
+ *  3) 支援全 11 本詩歌（5,634 首）自動快取至本機離線閱讀；只有主動點「🎹 琴譜／伴奏↗」先會開啟主閱讀器
  */
 
 const SCRIPT_NAME = Script.name() || "主恢復書報詩歌小工具";
-const STATE_FILE = "ministry_hymn_widget_state.json";
+const STATE_FILE = "ministry_hymn_widget_state_v2.json";
 const PWA_BASE_URL = "https://calebcc96.github.io/ministry-reader-pro/";
 
 const BOOKS = [
-  { id: "da",  short: "大本", full: "大本詩歌 (786首)",   sampleUrl: "sg/da/da447.htm",     sampleCode: "447",  sampleTitle: "何等奧妙，父、子、靈乃是一神" },
-  { id: "bu",  short: "補充", full: "補充本詩歌 (638首)", sampleUrl: "sg/bu/bu25.htm",      sampleCode: "25",   sampleTitle: "神聖三一的神聖分賜" },
-  { id: "en",  short: "英文", full: "英文 Hymns (1348首)",sampleUrl: "sg/en/hymns/608.htm", sampleCode: "608",  sampleTitle: "What mystery, the Father, Son, and Spirit" },
-  { id: "xin", short: "新歌", full: "新歌頌詠 (166首)",   sampleUrl: "sg/xin/xin1.htm",     sampleCode: "1",    sampleTitle: "新歌頌詠" },
-  { id: "er",  short: "兒童", full: "兒童詩歌 (169首)",   sampleUrl: "sg/er/er1.htm",       sampleCode: "1",    sampleTitle: "兒童詩歌" },
-  { id: "csr", short: "新詩", full: "新詩歌本 (434首)",   sampleUrl: "sg/csr/csr1.htm",     sampleCode: "1",    sampleTitle: "新詩歌本" },
-  { id: "ns",  short: "NS",   full: "New Songs (797首)",  sampleUrl: "sg/ns/ns1.htm",       sampleCode: "1",    sampleTitle: "English New Songs" },
-  { id: "nt",  short: "NT",   full: "New Tunes (604首)",  sampleUrl: "sg/nt/nt1.htm",       sampleCode: "1",    sampleTitle: "English New Tunes" },
-  { id: "lb",  short: "YP",   full: "Young People (195首)",sampleUrl:"sg/lb/lb1.htm",       sampleCode: "1",    sampleTitle: "Young People Songs" },
-  { id: "ec",  short: "Child",full: "Children (149首)",   sampleUrl: "sg/ec/ec1.htm",       sampleCode: "1",    sampleTitle: "Children Songs" },
-  { id: "by",  short: "標語", full: "標語詩歌 (348首)",   sampleUrl: "sg/by/by1.htm",       sampleCode: "1",    sampleTitle: "特會標語詩歌" }
+  { id: "da",  short: "大本", full: "大本詩歌 (786首)",    sampleCode: "447" },
+  { id: "bu",  short: "補充", full: "補充本詩歌 (638首)",  sampleCode: "25" },
+  { id: "en",  short: "英文", full: "英文 Hymns (1348首)", sampleCode: "608" },
+  { id: "xin", short: "新歌", full: "新歌頌詠 (166首)",    sampleCode: "1" },
+  { id: "er",  short: "兒童", full: "兒童詩歌 (169首)",    sampleCode: "1" },
+  { id: "csr", short: "新詩", full: "新詩歌本 (434首)",    sampleCode: "1" },
+  { id: "ns",  short: "NS",   full: "New Songs (797首)",   sampleCode: "1" },
+  { id: "nt",  short: "NT",   full: "New Tunes (604首)",   sampleCode: "1" },
+  { id: "lb",  short: "YP",   full: "Young People (195首)",sampleCode: "1" },
+  { id: "ec",  short: "Child",full: "Children (149首)",    sampleCode: "1" },
+  { id: "by",  short: "標語", full: "標語詩歌 (348首)",    sampleCode: "1" }
 ];
+
+const SEED_HYMN_447 = {
+  t: "何等奧妙，父、子、靈乃是一神",
+  m: "經歷神・藉三身位 · Bb Major 4/4 · 對照 英#608",
+  u: "sg/da/da447.htm",
+  s: [
+    ["一", 0, "何等奧妙，父、子、靈乃是一神，\n身位雖三，本質卻是一靈；\n何等榮耀，這位神進我裏面，\n在子裏面，藉靈作我生命！", "What mystery, the Father, Son, and Spirit,\nIn person three, in substance all are one.\nHow glorious, this God our being enters\nTo be our all, thru Spirit in the Son!"],
+    ["副", 1, "三一之神今已成我一切！\n何等奇妙！何等榮耀！\n神聖恩賜，我永不能盡說！", "The Triune God has now become our all!\nHow wonderful! How glorious!\nThis Gift divine we never can exhaust!"],
+    ["二", 0, "何等豐富，父所有全歸於子，\n豐滿神性具體在子裏面；\n子作一切，今全由聖靈揭示，\n使我嘗到神聖豐富甘甜。", "How rich the source, the Father as the fountain,\nAnd all this wealth He wants man to enjoy!\nO blessed fact, this vast exhaustless portion\nIs now for us forever to employ!"],
+    ["三", 0, "何等實際，子今已化為聖靈，\n無所不在，竟然住我靈裏；\n作我生命，並作我一切供應，\n使我享受神聖所有實際。", "How wonderful, the Son is God’s expression\nCome in the flesh to dwell with all mankind!\nRedemption’s work He’s fully, richly finished,\nThat thru His blood God’s life we now may find."]
+  ]
+};
 
 const fm = FileManager.local();
 const statePath = fm.joinPath(fm.documentsDirectory(), STATE_FILE);
+
+function defaultState() {
+  return {
+    bookId: "da",
+    viewMode: "pad", // "pad" | "lyrics"
+    code: "447",
+    title: SEED_HYMN_447.t,
+    meta: SEED_HYMN_447.m,
+    url: SEED_HYMN_447.u,
+    stanzas: SEED_HYMN_447.s,
+    stanzaIdx: 0,
+    fontPx: 17,
+    showEn: false,
+    serverUrl: ""
+  };
+}
 
 function loadState() {
   try {
@@ -38,17 +65,18 @@ function loadState() {
       const raw = fm.readString(statePath);
       if (raw) {
         const st = JSON.parse(raw);
-        if (st && typeof st === "object") return st;
+        if (st && typeof st === "object") {
+          if (!Array.isArray(st.stanzas) || !st.stanzas.length) st.stanzas = SEED_HYMN_447.s;
+          if (!st.bookId) st.bookId = "da";
+          if (!st.code) st.code = "447";
+          if (!st.viewMode) st.viewMode = "pad";
+          if (typeof st.stanzaIdx !== "number") st.stanzaIdx = 0;
+          return st;
+        }
       }
     }
   } catch (e) {}
-  return {
-    bookId: "da",
-    lastCode: "447",
-    lastTitle: "何等奧妙，父、子、靈乃是一神",
-    lastUrl: "sg/da/da447.htm",
-    serverUrl: ""
-  };
+  return defaultState();
 }
 
 function saveState(st) {
@@ -67,39 +95,42 @@ function resolveBook(paramStr, fallbackId) {
   return BOOKS.find((b) => b.id === fallbackId) || BOOKS[0];
 }
 
-function buildSgUrl(bookId, rawCode) {
-  const c = String(rawCode || "").trim();
-  if (!c) return "";
-  if (bookId === "da") {
-    const mApp = c.match(/^(?:附|A)(\d+)$/i);
-    if (mApp) return "sg/da/da" + (1000 + parseInt(mApp[1], 10)) + ".htm";
-    return "sg/da/da" + c + ".htm";
-  }
-  if (bookId === "en") return "sg/en/hymns/" + c + ".htm";
-  return "sg/" + bookId + "/" + bookId + c + ".htm";
+function bookCachePath(bookId) {
+  return fm.joinPath(fm.documentsDirectory(), "ministry_hymn_book_" + bookId + ".json");
+}
+
+function loadCachedBook(bookId) {
+  try {
+    const p = bookCachePath(bookId);
+    if (fm.fileExists(p)) {
+      const obj = JSON.parse(fm.readString(p));
+      if (obj && typeof obj === "object") return obj;
+    }
+  } catch (e) {}
+  return null;
 }
 
 function baseReaderUrl(st) {
-  const base = (st && st.serverUrl && /^https?:\/\//i.test(st.serverUrl))
+  return (st && st.serverUrl && /^https?:\/\//i.test(st.serverUrl))
     ? st.serverUrl.replace(/\/+$/, "") + "/"
     : PWA_BASE_URL;
-  return base;
 }
 
-function buildPadDeepLink(st, bookId, prefillNum, subtab) {
-  const base = baseReaderUrl(st);
-  const qs = ["hymnpad=1", "book=" + encodeURIComponent(bookId || "da")];
-  if (prefillNum) qs.push("num=" + encodeURIComponent(prefillNum));
-  if (subtab) qs.push("hsub=" + encodeURIComponent(subtab));
-  return base + "?" + qs.join("&");
-}
-
-function buildOpenHymnDeepLink(st, sgUrl, viewMode, autoPlay) {
-  const base = baseReaderUrl(st);
-  const qs = ["open=" + encodeURIComponent(sgUrl)];
-  if (viewMode) qs.push("hview=" + encodeURIComponent(viewMode));
-  if (autoPlay) qs.push("hplay=1");
-  return base + "?" + qs.join("&");
+async function ensureBookLyrics(st, bookId) {
+  const cached = loadCachedBook(bookId);
+  if (cached) return cached;
+  try {
+    const req = new Request(baseReaderUrl(st) + "static/hymn_lyrics/" + encodeURIComponent(bookId) + ".json");
+    req.timeoutInterval = 15;
+    const raw = await req.loadString();
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      fm.writeString(bookCachePath(bookId), raw);
+      return parsed;
+    }
+  } catch (e) {}
+  if (bookId === "da") return { "447": SEED_HYMN_447 };
+  return {};
 }
 
 function scriptRunUrl(paramsObj) {
@@ -110,49 +141,65 @@ function scriptRunUrl(paramsObj) {
   return "scriptable:///run?" + pairs.join("&");
 }
 
+function buildOpenHymnDeepLink(st, sgUrl, viewMode, autoPlay) {
+  const base = baseReaderUrl(st);
+  const qs = ["open=" + encodeURIComponent(sgUrl)];
+  if (viewMode) qs.push("hview=" + encodeURIComponent(viewMode));
+  if (autoPlay) qs.push("hplay=1");
+  return base + "?" + qs.join("&");
+}
+
+function formatStanzaTitle(lbl, isChorus) {
+  if (isChorus || lbl === "副" || lbl === "副歌") return "（副歌）";
+  if (!lbl) return "";
+  if (/^\d+$/.test(lbl)) return "Stanza " + lbl;
+  return lbl.indexOf("第") === 0 ? lbl : ("第 " + lbl + " 節");
+}
+
 function buildWidget(st) {
   const book = resolveBook(args.widgetParameter, st.bookId || "da");
   const fam = config.widgetFamily || "large";
+  const inLyrics = st.viewMode === "lyrics" && Array.isArray(st.stanzas) && st.stanzas.length > 0;
 
   const w = new ListWidget();
   w.backgroundColor = new Color("#FAF6EE");
   w.setPadding(0, 0, 0, 0);
 
-  // Small widget: compact 1-tap Hymn Keypad tile
   if (fam === "small") {
-    w.url = buildPadDeepLink(st, book.id, "", "dial");
+    w.url = scriptRunUrl({ action: "open_card", book: book.id });
     const hdr = w.addStack();
     hdr.layoutHorizontally();
     hdr.centerAlignContent();
     hdr.backgroundColor = new Color("#8B2635");
-    hdr.setPadding(8, 10, 8, 10);
-    const ht = hdr.addText("🎵 詩歌點播");
-    ht.font = Font.boldSystemFont(12);
-    ht.textColor = new Color("#FFFFFF");
-    hdr.addSpacer();
-    const hb = hdr.addText(book.short);
-    hb.font = Font.boldSystemFont(10.5);
-    hb.textColor = new Color("#F6DFB0");
+    hdr.setPadding(7, 9, 7, 9);
+    const ht = hdr.addText("🎵 " + book.short + (inLyrics ? (" #" + st.code) : ""));
+    ht.font = Font.boldSystemFont(11.5);
+    ht.textColor = Color.white();
 
     const body = w.addStack();
     body.layoutVertically();
-    body.setPadding(10, 11, 10, 11);
-    const numT = body.addText("🔢 點號選詩");
-    numT.font = Font.boldSystemFont(15);
-    numT.textColor = new Color("#8B2635");
-    body.addSpacer(4);
-    const subT = body.addText("全 11 冊・5,634 首\n歌詞・琴譜・13樂器伴奏");
-    subT.font = Font.systemFont(11);
-    subT.textColor = new Color("#5E564C");
-    subT.lineLimit = 2;
-    body.addSpacer();
-    const btn = body.addStack();
-    btn.backgroundColor = new Color("#8B2635");
-    btn.cornerRadius = 8;
-    btn.setPadding(5, 9, 5, 9);
-    const bt = btn.addText("開啟點播盤 →");
-    bt.font = Font.boldSystemFont(11);
-    bt.textColor = Color.white();
+    body.setPadding(8, 10, 8, 10);
+    if (inLyrics) {
+      const idx = Math.max(0, Math.min(st.stanzas.length - 1, st.stanzaIdx || 0));
+      const curS = st.stanzas[idx];
+      const stT = body.addText(curS[2] || st.title || "");
+      stT.font = Font.systemFont(11.5);
+      stT.textColor = new Color("#1F1D1A");
+      stT.lineLimit = 4;
+      body.addSpacer();
+      const ft = body.addText("點此看全首／換首數");
+      ft.font = Font.boldSystemFont(10);
+      ft.textColor = new Color("#8B2635");
+    } else {
+      const numT = body.addText("🔢 點號睇歌詞");
+      numT.font = Font.boldSystemFont(14);
+      numT.textColor = new Color("#8B2635");
+      body.addSpacer(4);
+      const subT = body.addText("免開 App 直接喺小工具睇全首詩歌歌詞");
+      subT.font = Font.systemFont(10.5);
+      subT.textColor = new Color("#5E564C");
+      subT.lineLimit = 2;
+    }
     return w;
   }
 
@@ -161,14 +208,14 @@ function buildWidget(st) {
   header.layoutHorizontally();
   header.centerAlignContent();
   header.backgroundColor = new Color("#8B2635");
-  header.setPadding(8, 11, 8, 10);
+  header.setPadding(7, 10, 7, 9);
 
   const titleBox = header.addStack();
   titleBox.layoutHorizontally();
   titleBox.centerAlignContent();
-  titleBox.url = buildPadDeepLink(st, book.id, "", "dial");
-  const hTitle = titleBox.addText("🎵 詩歌點播");
-  hTitle.font = Font.boldSystemFont(13);
+  titleBox.url = scriptRunUrl({ action: inLyrics ? "show_pad" : "show_lyrics" });
+  const hTitle = titleBox.addText(inLyrics ? "🔢 換首數" : "🎵 詩歌");
+  hTitle.font = Font.boldSystemFont(12.5);
   hTitle.textColor = Color.white();
 
   header.addSpacer();
@@ -200,9 +247,81 @@ function buildWidget(st) {
 
   const content = w.addStack();
   content.layoutVertically();
-  content.setPadding(8, 10, 8, 10);
+  content.setPadding(7, 10, 8, 10);
 
-  // Display Screen
+  // ==================== IN-WIDGET LYRICS MODE (NO APP LAUNCH!) ====================
+  if (inLyrics) {
+    const totalS = st.stanzas.length;
+    const sIdx = Math.max(0, Math.min(totalS - 1, Number(st.stanzaIdx || 0)));
+    const curS = st.stanzas[sIdx];
+    const sBadge = formatStanzaTitle(curS[0], curS[1] === 1);
+    const activeBookObj = BOOKS.find((x) => x.id === (st.bookId || "da")) || book;
+
+    const topBar = content.addStack();
+    topBar.layoutHorizontally();
+    topBar.centerAlignContent();
+    const hLbl = topBar.addText(activeBookObj.short + " #" + st.code + " · " + (st.title || ""));
+    hLbl.font = Font.boldSystemFont(12.5);
+    hLbl.textColor = new Color("#8B2635");
+    hLbl.lineLimit = 1;
+    topBar.addSpacer();
+    const pCnt = topBar.addText((sBadge ? (sBadge + " · ") : "") + (sIdx + 1) + "/" + totalS);
+    pCnt.font = Font.semiboldSystemFont(10);
+    pCnt.textColor = new Color("#7A7064");
+
+    content.addSpacer(4);
+
+    // Lyrics Paper Card (tapping opens full scrollable widget card, NEVER Safari/App!)
+    const card = content.addStack();
+    card.layoutVertically();
+    card.backgroundColor = curS[1] === 1 ? new Color("#FCF4DF") : new Color("#FFFDF8");
+    card.borderColor = curS[1] === 1 ? new Color("#DEC07A") : new Color("#E7DEC9");
+    card.borderWidth = 1;
+    card.cornerRadius = 9;
+    card.setPadding(7, 9, 7, 9);
+    card.url = scriptRunUrl({ action: "open_card", book: st.bookId || book.id, code: st.code });
+
+    let displayBody = curS[2] || "";
+    if (fam === "large" && sIdx + 1 < totalS) {
+      const nextS = st.stanzas[sIdx + 1];
+      const nextBadge = formatStanzaTitle(nextS[0], nextS[1] === 1);
+      displayBody += "\n\n" + (nextBadge ? (nextBadge + "\n") : "") + (nextS[2] || "");
+    }
+    const lTxt = card.addText(displayBody);
+    lTxt.font = Font.systemFont(fam === "large" ? 13.5 : 12);
+    lTxt.textColor = new Color("#1F1D1A");
+    lTxt.lineLimit = fam === "large" ? 12 : 4;
+    lTxt.minimumScaleFactor = 0.85;
+
+    content.addSpacer();
+
+    // Bottom In-Widget Stanza & Pad Controls
+    const bar = content.addStack();
+    bar.layoutHorizontally();
+    bar.centerAlignContent();
+
+    const btns = [
+      { lbl: "🔢 換首數", bg: "#FAE7B8", fg: "#6E1D29", url: scriptRunUrl({ action: "show_pad" }) },
+      { lbl: "▲ 上節", bg: "#EFE9DD", fg: "#4E4840", url: scriptRunUrl({ action: "prev_stanza" }) },
+      { lbl: "下一節 ▼", bg: "#8B2635", fg: "#FFFFFF", url: scriptRunUrl({ action: "next_stanza" }) },
+      { lbl: "全首展開", bg: "#EFE9DD", fg: "#4E4840", url: scriptRunUrl({ action: "open_card", book: st.bookId || book.id, code: st.code }) }
+    ];
+    for (let i = 0; i < btns.length; i++) {
+      const b = btns[i];
+      const pill = bar.addStack();
+      pill.backgroundColor = new Color(b.bg);
+      pill.cornerRadius = 7;
+      pill.setPadding(4, 7, 4, 7);
+      pill.url = b.url;
+      const t = pill.addText(b.lbl);
+      t.font = Font.boldSystemFont(10.5);
+      t.textColor = new Color(b.fg);
+      if (i < btns.length - 1) bar.addSpacer(4);
+    }
+    return w;
+  }
+
+  // ==================== NUMBER PAD DIALER MODE ====================
   const screen = content.addStack();
   screen.layoutHorizontally();
   screen.centerAlignContent();
@@ -210,39 +329,36 @@ function buildWidget(st) {
   screen.borderColor = new Color("#DFD1B8");
   screen.borderWidth = 1;
   screen.cornerRadius = 10;
-  screen.setPadding(6, 9, 6, 9);
-  screen.url = scriptRunUrl({ action: "prompt_dial", book: book.id });
+  screen.setPadding(5, 9, 5, 9);
+  screen.url = scriptRunUrl({ action: "open_card", book: book.id });
 
   const scLeft = screen.addStack();
   scLeft.layoutVertically();
-  const scTop = scLeft.addText(book.full + " · 點數字即選詩");
+  const scTop = scLeft.addText(book.full + " · 免開 App 直接睇歌詞");
   scTop.font = Font.boldSystemFont(10.5);
   scTop.textColor = new Color("#8B2635");
-  const lastLbl = (st.lastBookId === book.id && st.lastCode)
-    ? ("上次：#" + st.lastCode + " " + (st.lastTitle || ""))
-    : ("範例：#" + book.sampleCode + " " + book.sampleTitle);
-  const scSub = scLeft.addText(lastLbl);
+  const curPreview = (st.bookId === book.id && st.code)
+    ? ("#" + st.code + " " + (st.title || ""))
+    : ("點數字鍵輸入首數（如 #" + book.sampleCode + "）");
+  const scSub = scLeft.addText(curPreview);
   scSub.font = Font.systemFont(11);
   scSub.textColor = new Color("#2D2823");
   scSub.lineLimit = 1;
 
   screen.addSpacer();
 
-  const promptBtn = screen.addStack();
-  promptBtn.backgroundColor = new Color("#FAE7B8");
-  promptBtn.borderColor = new Color("#D9AC54");
-  promptBtn.borderWidth = 1;
-  promptBtn.cornerRadius = 8;
-  promptBtn.setPadding(4, 8, 4, 8);
-  promptBtn.url = scriptRunUrl({ action: "prompt_dial", book: book.id });
-  const pbt = promptBtn.addText("⌨️ 輸入首數");
+  const viewBtn = screen.addStack();
+  viewBtn.backgroundColor = new Color("#8B2635");
+  viewBtn.cornerRadius = 8;
+  viewBtn.setPadding(4, 8, 4, 8);
+  viewBtn.url = scriptRunUrl({ action: "show_lyrics" });
+  const pbt = viewBtn.addText("📖 睇歌詞");
   pbt.font = Font.boldSystemFont(10.5);
-  pbt.textColor = new Color("#6B3D08");
+  pbt.textColor = Color.white();
 
-  content.addSpacer(6);
+  content.addSpacer(5);
 
   if (fam === "medium") {
-    // Medium widget: 2 compact digit rows (1-5, 6-0+附) + 3 launch actions
     const rows = [
       ["1", "2", "3", "4", "5"],
       ["6", "7", "8", "9", "附"]
@@ -260,10 +376,9 @@ function buildWidget(st) {
         kBox.borderColor = new Color("#DFD6C5");
         kBox.borderWidth = 1;
         kBox.cornerRadius = 7;
-        kBox.setPadding(4, 0, 4, 0);
         kBox.size = new Size(0, 24);
         kBox.addSpacer();
-        kBox.url = buildPadDeepLink(st, k === "附" ? "da" : book.id, k, "dial");
+        kBox.url = scriptRunUrl({ action: "open_card", book: k === "附" ? "da" : book.id, prefill: k });
         const kt = kBox.addText(k);
         kt.font = Font.boldSystemFont(12.5);
         kt.textColor = k === "附" ? new Color("#6E1D29") : new Color("#1F1D1A");
@@ -275,92 +390,261 @@ function buildWidget(st) {
     return w;
   }
 
-  // Large widget: Full 4x3 Tactile Number Pad + 3 Footer Buttons (Lyrics | Piano Sheet | Accompaniment)
+  // Large widget: Full 4x3 Tactile Number Pad + In-Widget Lyrics action
   const padRows = [
     ["1", "2", "3"],
     ["4", "5", "6"],
     ["7", "8", "9"],
-    ["附", "0", "📂 目錄"]
+    ["附", "0", "📖 睇歌詞"]
   ];
-
   for (let r = 0; r < padRows.length; r++) {
     const rowStack = content.addStack();
     rowStack.layoutHorizontally();
     const cols = padRows[r];
     for (let c = 0; c < cols.length; c++) {
       const key = cols[c];
-      const isSub = key === "附" || key === "📂 目錄";
+      const isLyricsBtn = key === "📖 睇歌詞";
+      const isSub = key === "附";
       const keyBtn = rowStack.addStack();
       keyBtn.layoutHorizontally();
       keyBtn.centerAlignContent();
-      keyBtn.backgroundColor = isSub ? new Color("#EFE8D8") : Color.white();
-      keyBtn.borderColor = new Color("#DFD6C5");
+      keyBtn.backgroundColor = isLyricsBtn ? new Color("#8B2635") : (isSub ? new Color("#EFE8D8") : Color.white());
+      keyBtn.borderColor = new Color(isLyricsBtn ? "#8B2635" : "#DFD6C5");
       keyBtn.borderWidth = 1;
       keyBtn.cornerRadius = 9;
-      keyBtn.size = new Size(0, 38);
+      keyBtn.size = new Size(0, 40);
       keyBtn.addSpacer();
-      if (key === "📂 目錄") {
-        keyBtn.url = buildPadDeepLink(st, book.id, "", "dir");
+      if (isLyricsBtn) {
+        keyBtn.url = scriptRunUrl({ action: "show_lyrics" });
       } else {
-        keyBtn.url = buildPadDeepLink(st, key === "附" ? "da" : book.id, key === "0" ? "" : key, "dial");
+        keyBtn.url = scriptRunUrl({ action: "open_card", book: key === "附" ? "da" : book.id, prefill: key === "0" ? "" : key });
       }
       const kt = keyBtn.addText(key);
-      kt.font = Font.boldSystemFont(key === "📂 目錄" ? 12 : 16);
-      kt.textColor = isSub ? new Color("#6E1D29") : new Color("#1F1D1A");
+      kt.font = Font.boldSystemFont(isLyricsBtn ? 12 : 16);
+      kt.textColor = isLyricsBtn ? Color.white() : (isSub ? new Color("#6E1D29") : new Color("#1F1D1A"));
       keyBtn.addSpacer();
       if (c < cols.length - 1) rowStack.addSpacer(6);
     }
-    content.addSpacer(5);
-  }
-
-  // Footer Row: Lyrics | Piano Sheet | Accompaniment (for last/sample hymn or dialer)
-  const targetSgUrl = (st.lastBookId === book.id && st.lastUrl) ? st.lastUrl : book.sampleUrl;
-  const footer = content.addStack();
-  footer.layoutHorizontally();
-
-  const fBtns = [
-    { lbl: "📖 點播歌詞", bg: "#8B2635", fg: "#FFFFFF", url: buildPadDeepLink(st, book.id, "", "dial") },
-    { lbl: "🎹 五線琴譜", bg: "#EFE9DD", fg: "#4E4840", url: buildOpenHymnDeepLink(st, targetSgUrl, "piano", false) },
-    { lbl: "▶ 樂器伴奏", bg: "#FAE7B8", fg: "#6B3D08", url: buildOpenHymnDeepLink(st, targetSgUrl, "text", true) }
-  ];
-
-  for (let i = 0; i < fBtns.length; i++) {
-    const fb = fBtns[i];
-    const bStack = footer.addStack();
-    bStack.layoutHorizontally();
-    bStack.centerAlignContent();
-    bStack.backgroundColor = new Color(fb.bg);
-    bStack.cornerRadius = 8;
-    bStack.size = new Size(0, 30);
-    bStack.url = fb.url;
-    bStack.addSpacer();
-    const bt = bStack.addText(fb.lbl);
-    bt.font = Font.boldSystemFont(11);
-    bt.textColor = new Color(fb.fg);
-    bStack.addSpacer();
-    if (i < fBtns.length - 1) footer.addSpacer(5);
+    if (r < padRows.length - 1) content.addSpacer(5);
   }
 
   return w;
 }
 
+function buildMiniCardHtml(st, bookMap, prefillCode) {
+  const safeState = JSON.stringify(st).replace(/<\/script/gi, "<\\/script");
+  const safeBookMap = JSON.stringify(bookMap || {}).replace(/<\/script/gi, "<\\/script");
+  const safeBooks = JSON.stringify(BOOKS).replace(/<\/script/gi, "<\\/script");
+  const safePrefill = JSON.stringify(prefillCode || "");
+  return `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+<title>詩歌小工具・原位點歌與歌詞</title>
+<style>
+  :root { --bg:#FAF6EE; --card:#FFFDF8; --ink:#1F1D1A; --muted:#7A7064; --acc:#8B2635; --gold:#FAE7B8; --border:#E5DCCA; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family:-apple-system,"PingFang TC",sans-serif; background:var(--bg); color:var(--ink); padding:10px 12px 26px; }
+  .hdr { background:var(--acc); color:#fff; border-radius:14px; padding:10px 12px; margin-bottom:10px; }
+  .books { display:flex; gap:5px; overflow-x:auto; padding-bottom:4px; }
+  .bpill { border:none; border-radius:8px; padding:5px 10px; font-size:12px; font-weight:700; background:rgba(255,255,255,.2); color:#fff; white-space:nowrap; }
+  .bpill.act { background:var(--gold); color:#6E1D29; }
+  .screen { background:#F3ECE0; border:1px solid #DFD1B8; border-radius:12px; padding:8px 11px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .num { font-size:21px; font-weight:800; color:var(--acc); }
+  .ti { font-size:14px; font-weight:700; margin-top:2px; }
+  .me { font-size:11.5px; color:var(--muted); margin-top:1px; }
+  .pad { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
+  .kbtn { border:1px solid var(--border); background:#fff; border-radius:10px; height:44px; font-size:18px; font-weight:700; color:var(--ink); }
+  .kbtn.sub { background:#EFE8D8; color:#6E1D29; font-size:14px; }
+  .kbtn.go { background:var(--acc); color:#fff; border-color:var(--acc); font-size:14px; }
+  .toolbar { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .tbtn { border:1px solid var(--border); background:var(--card); border-radius:9px; padding:6px 10px; font-size:12.5px; font-weight:700; color:var(--ink); }
+  .tbtn.pri { background:var(--gold); border-color:#DEC07A; color:#6E1D29; }
+  .stanza { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:8px; }
+  .stanza.chorus { background:#FCF4DF; border-color:#DEC07A; }
+  .slbl { font-size:12.5px; font-weight:800; color:var(--acc); margin-bottom:4px; }
+  .stanza.chorus .slbl { color:#8A4B08; }
+  .stxt { white-space:pre-line; line-height:1.78; font-family:"Songti TC","PingFang TC",serif; }
+  .sen { white-space:pre-line; line-height:1.55; color:#4A5568; margin-top:6px; font-size:0.9em; }
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+    <strong style="font-size:14px;">🎵 詩歌小工具（原位睇歌詞・免開 App）</strong>
+    <button class="bpill act" id="togglePadBtn" onclick="togglePad()">收起鍵盤</button>
+  </div>
+  <div class="books" id="bookBar"></div>
+</div>
+
+<div class="screen" onclick="togglePad(true)">
+  <div style="min-width:0;flex:1;">
+    <div class="num" id="dispNum">#447</div>
+    <div class="ti" id="dispTitle"></div>
+    <div class="me" id="dispMeta"></div>
+  </div>
+  <button class="tbtn" onclick="event.stopPropagation();tapKey('clear')">✕ 清除</button>
+</div>
+
+<div id="padWrap">
+  <div class="pad">
+    <button class="kbtn" onclick="tapKey('1')">1</button>
+    <button class="kbtn" onclick="tapKey('2')">2</button>
+    <button class="kbtn" onclick="tapKey('3')">3</button>
+    <button class="kbtn" onclick="tapKey('4')">4</button>
+    <button class="kbtn" onclick="tapKey('5')">5</button>
+    <button class="kbtn" onclick="tapKey('6')">6</button>
+    <button class="kbtn" onclick="tapKey('7')">7</button>
+    <button class="kbtn" onclick="tapKey('8')">8</button>
+    <button class="kbtn" onclick="tapKey('9')">9</button>
+    <button class="kbtn sub" onclick="tapKey('附')">附</button>
+    <button class="kbtn" onclick="tapKey('0')">0</button>
+    <button class="kbtn sub" onclick="tapKey('del')">⌫</button>
+  </div>
+</div>
+
+<div class="toolbar">
+  <button class="tbtn pri" onclick="togglePad()">🔢 撳號換詩</button>
+  <button class="tbtn" onclick="chgFont(-2)">A-</button>
+  <button class="tbtn" onclick="chgFont(2)">A+</button>
+  <button class="tbtn" id="enBtn" onclick="toggleEn()">中英對照</button>
+  <button class="tbtn" onclick="openAppSheet()" style="margin-left:auto;">🎹 琴譜/伴奏↗</button>
+</div>
+
+<div id="lyricsWrap"></div>
+
+<script>
+const ST = ${safeState};
+let BOOK_MAP = ${safeBookMap};
+const BOOKS = ${safeBooks};
+let curCode = ${safePrefill} || ST.code || "447";
+let padOpen = !!(${safePrefill}) || ST.viewMode !== "lyrics";
+let freshStart = !(${safePrefill});
+
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function fmtLbl(l,c){
+  if(c||l==="副"||l==="副歌") return "（副歌）";
+  if(!l) return "";
+  if(/^\\d+$/.test(l)) return "Stanza "+l;
+  return l.indexOf("第")===0 ? l : ("第 "+l+" 節");
+}
+function saveToWidget(h) {
+  if (h) {
+    ST.code = curCode;
+    ST.title = h.t || "";
+    ST.meta = h.m || "";
+    ST.url = h.u || "";
+    ST.stanzas = h.s || [];
+    ST.stanzaIdx = 0;
+    ST.viewMode = "lyrics";
+  }
+  window.location.href = "ministryhymn://save?data=" + encodeURIComponent(JSON.stringify(ST));
+}
+function switchBook(bid) {
+  window.location.href = "ministryhymn://loadbook?book=" + encodeURIComponent(bid);
+}
+function tapKey(k) {
+  if (k === "clear") { curCode = ""; freshStart = false; }
+  else if (k === "del") { curCode = freshStart ? "" : curCode.slice(0, -1); freshStart = false; }
+  else if (k === "附") {
+    if (freshStart) { curCode = "附"; freshStart = false; }
+    else curCode = curCode.indexOf("附") === 0 ? curCode.slice(1) : ("附" + curCode);
+  } else {
+    if (freshStart) { curCode = ""; freshStart = false; }
+    if (!curCode && k === "0") return;
+    if (curCode.replace("附","").length < 4) curCode += k;
+  }
+  render();
+}
+function togglePad(forceOpen) {
+  padOpen = typeof forceOpen === "boolean" ? forceOpen : !padOpen;
+  if (padOpen) freshStart = true;
+  render();
+}
+function chgFont(d) {
+  ST.fontPx = Math.max(13, Math.min(30, (ST.fontPx || 17) + d));
+  saveToWidget(null);
+  render();
+}
+function toggleEn() {
+  ST.showEn = !ST.showEn;
+  saveToWidget(null);
+  render();
+}
+function openAppSheet() {
+  if (ST.url) window.location.href = "ministryhymn://openapp?url=" + encodeURIComponent(ST.url);
+}
+function render() {
+  document.getElementById("bookBar").innerHTML = BOOKS.map(b =>
+    '<button class="bpill '+(b.id===ST.bookId?'act':'')+'" onclick="switchBook(\\''+b.id+'\\')">'+esc(b.short)+'</button>'
+  ).join("");
+  document.getElementById("padWrap").style.display = padOpen ? "block" : "none";
+  document.getElementById("togglePadBtn").textContent = padOpen ? "收起鍵盤" : "展開鍵盤";
+  document.getElementById("dispNum").textContent = curCode ? ("#" + curCode) : "輸入首數…";
+
+  const hit = curCode ? BOOK_MAP[curCode] : null;
+  if (hit) {
+    document.getElementById("dispTitle").textContent = hit.t;
+    document.getElementById("dispMeta").textContent = hit.m || "已同步顯示於桌面小工具";
+    saveToWidget(hit);
+    const fz = ST.fontPx || 17;
+    document.getElementById("lyricsWrap").innerHTML = (hit.s || []).map(s => {
+      const lbl = fmtLbl(s[0], s[1] === 1);
+      const enHtml = (ST.showEn && s[3]) ? '<div class="sen">'+esc(s[3])+'</div>' : '';
+      return '<div class="stanza '+(s[1]===1?'chorus':'')+'">'
+        + (lbl ? '<div class="slbl">'+esc(lbl)+'</div>' : '')
+        + '<div class="stxt" style="font-size:'+fz+'px;">'+esc(s[2]||"")+'</div>'
+        + enHtml + '</div>';
+    }).join("");
+  } else {
+    const keys = curCode ? Object.keys(BOOK_MAP).filter(k => k.indexOf(curCode) === 0).slice(0, 4) : [];
+    document.getElementById("dispTitle").textContent = curCode
+      ? (keys.length ? ("繼續輸入… 建議：" + keys.map(k=>"#"+k).join("、")) : ("此冊無 #" + curCode))
+      : "點上方數字鍵即時顯示全首歌詞";
+    document.getElementById("dispMeta").textContent = "桌面小工具將自動同步顯示此首歌詞（免開主閱讀器）";
+    document.getElementById("lyricsWrap").innerHTML = "";
+  }
+}
+render();
+</script>
+</body>
+</html>`;
+}
+
 async function runInteractive() {
-  const st = loadState();
+  let st = loadState();
   const q = args.queryParameters || {};
   const action = q.action || "";
 
   if (action === "set_book" && q.book) {
     st.bookId = String(q.book);
+    st.viewMode = "pad";
     saveState(st);
-    const b = resolveBook(st.bookId, "da");
-    Safari.open(buildPadDeepLink(st, b.id, "", "dial"));
+  } else if (action === "show_pad") {
+    st.viewMode = "pad";
+    saveState(st);
+  } else if (action === "show_lyrics") {
+    st.viewMode = "lyrics";
+    saveState(st);
     return;
-  }
-
-  if (action === "pick_book") {
+  } else if (action === "next_stanza") {
+    if (Array.isArray(st.stanzas) && st.stanzas.length) {
+      st.stanzaIdx = ((st.stanzaIdx || 0) + 1) % st.stanzas.length;
+      st.viewMode = "lyrics";
+      saveState(st);
+    }
+    return;
+  } else if (action === "prev_stanza") {
+    if (Array.isArray(st.stanzas) && st.stanzas.length) {
+      st.stanzaIdx = ((st.stanzaIdx || 0) - 1 + st.stanzas.length) % st.stanzas.length;
+      st.viewMode = "lyrics";
+      saveState(st);
+    }
+    return;
+  } else if (action === "pick_book") {
     const al = new Alert();
     al.title = "🎵 選擇桌面點播詩歌本";
-    al.message = "選取後將更新小工具預設詩本（您亦可長按桌面小工具 → 編輯 → Parameter 填「大本」「補充」「英文」鎖定不同小工具）";
     for (const b of BOOKS) {
       al.addAction((b.id === st.bookId ? "✓ " : "") + b.full);
     }
@@ -368,49 +652,50 @@ async function runInteractive() {
     const idx = await al.presentSheet();
     if (idx >= 0 && idx < BOOKS.length) {
       st.bookId = BOOKS[idx].id;
+      st.viewMode = "pad";
       saveState(st);
     }
-    return;
+    if (!q.open_after) return;
   }
 
-  // Default interactive dial dialog ("prompt_dial" or tapping script inside Scriptable)
-  const book = resolveBook(q.book || args.widgetParameter, st.bookId || "da");
-  const dial = new Alert();
-  dial.title = "🎵 " + book.full + " — 快速點歌";
-  dial.message = "輸入詩歌首數（例如 447、1190、附1），一鍵開啟歌詞、五線鋼琴譜或 13 種離線樂器伴奏：";
-  const tf = dial.addTextField("輸入首數（如 447 或 附1）", "");
-  if (tf && typeof tf.setNumberPadKeyboard === "function") {
-    // Allow numbers; users can also switch or type 附1
-  }
-  dial.addAction("📖 開啟歌詞／和弦");
-  dial.addAction("🎹 開啟五線鋼琴譜");
-  dial.addAction("▶ 開啟並自動播放伴奏");
-  dial.addAction("🔄 切換其他詩歌本（全 11 冊）");
-  dial.addCancelAction("取消");
+  if (q.book) st.bookId = String(q.book);
+  let bookMap = await ensureBookLyrics(st, st.bookId);
 
-  const choice = await dial.presentAlert();
-  if (choice === -1) return;
-  if (choice === 3) {
-    q.action = "pick_book";
-    await runInteractive();
-    return;
-  }
-  const rawNum = (dial.textFieldValue(0) || "").trim();
-  if (!rawNum) {
-    Safari.open(buildPadDeepLink(st, book.id, "", "dial"));
-    return;
-  }
-  const sgUrl = buildSgUrl(book.id, rawNum);
-  st.bookId = book.id;
-  st.lastBookId = book.id;
-  st.lastCode = rawNum;
-  st.lastTitle = "";
-  st.lastUrl = sgUrl;
-  saveState(st);
+  const wv = new WebView();
+  wv.shouldAllowRequest = (req) => {
+    const u = req && req.url ? String(req.url) : "";
+    if (u.startsWith("ministryhymn://save?data=")) {
+      try {
+        const nextSt = JSON.parse(decodeURIComponent(u.slice("ministryhymn://save?data=".length)));
+        if (nextSt && typeof nextSt === "object") {
+          st = nextSt;
+          saveState(st);
+        }
+      } catch (e) {}
+      return false;
+    }
+    if (u.startsWith("ministryhymn://loadbook?book=")) {
+      const bid = decodeURIComponent(u.slice("ministryhymn://loadbook?book=".length));
+      (async () => {
+        st.bookId = bid;
+        const bObj = resolveBook(bid, "da");
+        st.code = bObj.sampleCode;
+        saveState(st);
+        bookMap = await ensureBookLyrics(st, bid);
+        await wv.loadHTML(buildMiniCardHtml(st, bookMap, ""), "https://ministry-hymn-widget.local");
+      })();
+      return false;
+    }
+    if (u.startsWith("ministryhymn://openapp?url=")) {
+      const sgUrl = decodeURIComponent(u.slice("ministryhymn://openapp?url=".length));
+      Safari.open(buildOpenHymnDeepLink(st, sgUrl, "piano", false));
+      return false;
+    }
+    return true;
+  };
 
-  const viewMode = choice === 1 ? "piano" : "text";
-  const autoPlay = choice === 2;
-  Safari.open(buildOpenHymnDeepLink(st, sgUrl, viewMode, autoPlay));
+  await wv.loadHTML(buildMiniCardHtml(st, bookMap, q.prefill || q.code || ""), "https://ministry-hymn-widget.local");
+  await wv.present(false);
 }
 
 const st = loadState();
