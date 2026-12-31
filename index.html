@@ -109,7 +109,7 @@
     if (!('caches' in window)) return false;
     try {
       const keys = await caches.keys();
-      if (keys.some((k) => /^ministry-reader-v\d+/i.test(k) || (k.indexOf('ministry-reader-') === 0 && k !== 'ministry-reader-bridge-v75'))) {
+      if (keys.some((k) => /^ministry-reader-v\d+/i.test(k) || (k.indexOf('ministry-reader-') === 0 && k.indexOf('ministry-reader-bridge-') !== 0))) {
         return true;
       }
       const sc = await caches.open(SHELL_CACHE);
@@ -353,6 +353,11 @@
     let tok = savedToken;
 
     if (!navigator.onLine && cachedHtml) {
+      mountBundle(cachedHtml, tok);
+      return;
+    }
+    if (cachedHtml && cachedHtml.length > 100000 && tok) {
+      try { sessionStorage.setItem('mr_hot_shell_ready_v1', '1'); } catch (_) {}
       mountBundle(cachedHtml, tok);
       return;
     }

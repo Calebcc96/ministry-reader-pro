@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_VERSION = 'ministry-reader-bridge-v75';
+const CACHE_VERSION = 'ministry-reader-bridge-v76';
 const SHELL_CACHE = 'mr_private_shell_v1';
 const LEGACY_SEEN_KEY = './__legacy_sw_cache_seen';
 const SHELL_ASSETS = [
@@ -27,7 +27,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     try {
       const keys = await caches.keys();
-      const hasLegacy = keys.some((k) => /^ministry-reader-v\d+/i.test(k) || (k.startsWith('ministry-reader-') && k !== CACHE_VERSION));
+      const hasLegacy = keys.some((k) => /^ministry-reader-v\d+/i.test(k) || (k.startsWith('ministry-reader-') && !k.startsWith('ministry-reader-bridge-') && k !== CACHE_VERSION));
       if (hasLegacy) {
         const sc = await caches.open(SHELL_CACHE);
         await sc.put(LEGACY_SEEN_KEY, new Response('1', { headers: { 'Content-Type': 'text/plain' } }));
