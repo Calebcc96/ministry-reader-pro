@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-31T13:39:06Z",
+  "updated_at": "2026-12-31T15:52:41Z",
   "apk": {
     "version_code": 59,
     "min_recommended_code": 53,
@@ -16,16 +16,16 @@
     "notes": "v6.0.0：新增詩歌頁底 CD 原唱與真人鋼琴影音播放器（2,121 首配對，頁底播放唔阻歌詞）"
   },
   "web": {
-    "version": "6.0.5",
-    "build": 6005,
+    "version": "6.0.6",
+    "build": 6006,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "f28d3ce050b86e0b5a5f6d4990fee49aad934f730af48c2b5433ae0a0bd449ef",
-    "html_size": 2100213,
+    "html_sha256": "6b32bf2474ba666bf8be59b31ba31d86a6658f1d9766b203e23c52a863d3804c",
+    "html_size": 2121320,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "v6.0.5：搜尋與跳轉極速順暢升級（秒出結果、速成輸入零卡頓、切換新舊約與顯示更多零閃爍）"
+    "notes": "v6.0.6：全方位極致品質與穩定度升級（聖經上下節解經、晨興跨日引經、詩歌伴奏即時跳秒、福音原圖縮放分享、離線自動重連與零錯誤防禦）"
   },
   "patches": [
     {
@@ -365,7 +365,7 @@
         "others_1",
         "others_6"
       ],
-      "settles_since_ms": 0,
+      "settles_since_ms": 1700000000000,
       "url": "https://ministry-library.cloud.run/static/patches/patch_v598-blank-pages_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
       "sha256": "1f66ab625752dd4a79d0ea7a53497f1979a13a2959842bfaa33e48003c39e806",
       "size_bytes": 934909,
