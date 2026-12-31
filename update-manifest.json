@@ -1,0 +1,366 @@
+{
+  "schema": 2,
+  "updated_at": "2026-12-31T03:25:07Z",
+  "apk": {
+    "version_code": 56,
+    "min_recommended_code": 53,
+    "version_name": "5.9.1",
+    "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
+    "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
+    "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
+    "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
+    "full_offline_size_bytes": 624249331,
+    "full_offline_sha256": "3cda13cca1742258cecd625f729e129d8e64cb4ae70b43cb302f88eebb5c8f93",
+    "size_bytes": 5122484,
+    "sha256": "8dfd56374833a9bee5a55a8eb2dc1413db8e03434f8ce2c5f55d0e99ad34231b",
+    "notes": "v5.9.1：回報裝置型號至管理員後台（無任何彈窗干擾）並支援後台專屬改名備註",
+    "admin_url": "https://ministry-library.cloud.run/api/admin/download-admin-apk",
+    "admin_size_bytes": 5122555,
+    "admin_sha256": "ae592e3320668ec274377edacbb7056e0e66641ddda7e237b58d5bcb42ebc78d"
+  },
+  "web": {
+    "version": "5.9.2",
+    "build": 5920,
+    "min_apk_code": 23,
+    "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
+    "html_sha256": "f6f8bcc8122d00ecd2b38821b020c28aa6745e4f7f31874f02d89fb8fd85506c",
+    "html_size": 1901134,
+    "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
+    "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
+    "catalog_size": 1613312,
+    "notes": "v5.9.2：後台新增城市／電訊商／同Wi-Fi識別、成員重新整理掣與封鎖後刪除功能"
+  },
+  "patches": [
+    {
+      "id": "v420-notion",
+      "version": 1,
+      "title": "精選職事資源 (690篇)",
+      "file": "patch_v420-notion_v1.json.gz",
+      "packs": [
+        "notion"
+      ],
+      "settles_since_ms": 0,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v420-notion_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "ed55a4fbb0254de2aaca743f5446cc8f25d074f93ef180d3a29023bd57a44261",
+      "size_bytes": 2029255,
+      "min_apk_code": 23,
+      "max_apk_code": 27
+    },
+    {
+      "id": "v460-shelf-new",
+      "version": 1,
+      "title": "書架新增書目",
+      "file": "patch_v460-shelf-new_v1.json.gz",
+      "packs": [
+        "books_1",
+        "books_13",
+        "coworkers_1"
+      ],
+      "settles_since_ms": 0,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v460-shelf-new_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "ea496ad5af38c5988d9d5cd60ca820b8afec77a6c3671e1216bd37b2235bcb9f",
+      "size_bytes": 1510972,
+      "min_apk_code": 23,
+      "max_apk_code": 34
+    },
+    {
+      "id": "v474-notion-clean",
+      "version": 1,
+      "title": "文字資源排版優化",
+      "file": "patch_v474-notion-clean_v1.json.gz",
+      "packs": [
+        "notion"
+      ],
+      "settles_since_ms": 1798559400000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v474-notion-clean_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "4ca0c5c0b240ec1d033628b677ff86aae434a4c0cc22eead1cd38da29e71172a",
+      "size_bytes": 56264,
+      "min_apk_code": 23,
+      "max_apk_code": 38
+    },
+    {
+      "id": "v480-hymns-2026",
+      "version": 1,
+      "title": "詩歌樂譜與冬訓標語",
+      "file": "patch_v480-hymns-2026_v1.json.gz",
+      "packs": [
+        "7cth_1",
+        "7cth_index",
+        "others_1"
+      ],
+      "settles_since_ms": 0,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v480-hymns-2026_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "c9b83b0e0073c9a9562d08edcaf7c8d725e54b25bad93c21891b80e9ee56475c",
+      "size_bytes": 641148,
+      "min_apk_code": 23,
+      "max_apk_code": 38
+    },
+    {
+      "id": "v493-gospel-orig",
+      "version": 1,
+      "title": "福音單張與原圖包",
+      "file": "patch_v493-gospel-orig_v1.json.gz",
+      "packs": [
+        "books_1"
+      ],
+      "settles_since_ms": 1798559400000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v493-gospel-orig_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "3e89d954ed671d31391093c69425fb73148a91b1c90e26c012c8be59f49c5612",
+      "size_bytes": 2620576,
+      "min_apk_code": 23,
+      "max_apk_code": 42
+    },
+    {
+      "id": "v494-hymn-lang-zh",
+      "version": 1,
+      "title": "中文詩歌中英對照",
+      "file": "patch_v494-hymn-lang-zh_v1.json.gz",
+      "packs": [
+        "others_1"
+      ],
+      "settles_since_ms": 1798559400000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v494-hymn-lang-zh_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "2e971af6b3d65f30357aba7d0085f8b830cf7f9d1e4792750765a08df83476c7",
+      "size_bytes": 793168,
+      "min_apk_code": 23,
+      "max_apk_code": 43
+    },
+    {
+      "id": "v494-hymn-lang-en",
+      "version": 1,
+      "title": "英文詩歌中英對照",
+      "file": "patch_v494-hymn-lang-en_v1.json.gz",
+      "packs": [
+        "others_1"
+      ],
+      "settles_since_ms": 1798559400000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v494-hymn-lang-en_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "b44241eccb7c271e5e450eac4aea280f356e1e27f062ce253ce8f1d970cfc055",
+      "size_bytes": 1270650,
+      "min_apk_code": 23,
+      "max_apk_code": 43
+    },
+    {
+      "id": "v520-bible-intro",
+      "version": 1,
+      "title": "聖經66卷背景與綱目",
+      "file": "patch_v520-bible-intro_v1.json.gz",
+      "packs": [
+        "bible",
+        "ministry_xref"
+      ],
+      "settles_since_ms": 1798627139000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v520-bible-intro_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "74e2bbfae44c5532c19eb2a1747738f1b1447c35fa57c06d74d4b8a508da5969",
+      "size_bytes": 301588,
+      "min_apk_code": 23,
+      "max_apk_code": 48
+    },
+    {
+      "id": "v520-bible-p1",
+      "version": 1,
+      "title": "聖經串珠與綱目 (1/4)",
+      "file": "patch_v520-bible-p1_v1.json.gz",
+      "packs": [
+        "bible"
+      ],
+      "settles_since_ms": 1798627139000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v520-bible-p1_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "8712e9ef5f7807d50329e0cc700db7779c2d2b882c69a10c101933967dc39136",
+      "size_bytes": 2262458,
+      "min_apk_code": 23,
+      "max_apk_code": 48
+    },
+    {
+      "id": "v520-bible-p2",
+      "version": 1,
+      "title": "聖經串珠與綱目 (2/4)",
+      "file": "patch_v520-bible-p2_v1.json.gz",
+      "packs": [
+        "bible"
+      ],
+      "settles_since_ms": 1798627139000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v520-bible-p2_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "c7df41aa13f6a193e56dcd7a1a1fcd3cbe34bd2988e896e9093005ce38808d8f",
+      "size_bytes": 2327560,
+      "min_apk_code": 23,
+      "max_apk_code": 48
+    },
+    {
+      "id": "v520-bible-p3",
+      "version": 1,
+      "title": "聖經串珠與綱目 (3/4)",
+      "file": "patch_v520-bible-p3_v1.json.gz",
+      "packs": [
+        "bible"
+      ],
+      "settles_since_ms": 1798627139000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v520-bible-p3_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "82e82b4cc847e651fd4e8c0e2d2ca29a15867b8480b3e8feed5a7bf71c8a6845",
+      "size_bytes": 2351151,
+      "min_apk_code": 23,
+      "max_apk_code": 48
+    },
+    {
+      "id": "v520-bible-p4",
+      "version": 1,
+      "title": "聖經串珠與綱目 (4/4)",
+      "file": "patch_v520-bible-p4_v1.json.gz",
+      "packs": [
+        "bible"
+      ],
+      "settles_since_ms": 1798627139000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v520-bible-p4_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "2cd8e9c00f871b8728403952ebe41a2a2609e0a826add17d5c0e11adb5b37744",
+      "size_bytes": 1856933,
+      "min_apk_code": 23,
+      "max_apk_code": 48
+    },
+    {
+      "id": "v530-bible-maps",
+      "version": 1,
+      "title": "聖經附錄圖表與地圖",
+      "file": "patch_v530-bible-maps_v1.json.gz",
+      "packs": [
+        "bible"
+      ],
+      "settles_since_ms": 1798627139000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v530-bible-maps_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "2fb16ce451302e0d302374f4e8ca1f3570cabd305aada901df3e379512f03a4b",
+      "size_bytes": 1243709,
+      "min_apk_code": 23,
+      "max_apk_code": 49
+    },
+    {
+      "id": "v560-bible-en-p1",
+      "version": 1,
+      "title": "英文恢復本聖經 (1/7)",
+      "file": "patch_v560-bible-en-p1_v1.json.gz",
+      "packs": [
+        "bible",
+        "ministry_xref"
+      ],
+      "settles_since_ms": 1700000000000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v560-bible-en-p1_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "739f70c67f8f91c754b01fdcc37c2066a5ae58425ad9edd34725750fe81801b5",
+      "size_bytes": 1524263,
+      "min_apk_code": 23,
+      "max_apk_code": 52
+    },
+    {
+      "id": "v560-bible-en-p2",
+      "version": 1,
+      "title": "英文恢復本聖經 (2/7)",
+      "file": "patch_v560-bible-en-p2_v1.json.gz",
+      "packs": [
+        "bible"
+      ],
+      "settles_since_ms": 1700000000000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v560-bible-en-p2_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "469a2b1ebaeb8dd9a564d7d33a4fa1ae52a934819454d50fe17111ab433a0ae9",
+      "size_bytes": 1579793,
+      "min_apk_code": 23,
+      "max_apk_code": 52
+    },
+    {
+      "id": "v560-bible-en-p3",
+      "version": 1,
+      "title": "英文恢復本聖經 (3/7)",
+      "file": "patch_v560-bible-en-p3_v1.json.gz",
+      "packs": [
+        "bible"
+      ],
+      "settles_since_ms": 1700000000000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v560-bible-en-p3_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "85b876c3af71c3ec791d637d4b32da170930717087c110c4b4749dc742676cfb",
+      "size_bytes": 1555264,
+      "min_apk_code": 23,
+      "max_apk_code": 52
+    },
+    {
+      "id": "v560-bible-en-p4",
+      "version": 1,
+      "title": "英文恢復本聖經 (4/7)",
+      "file": "patch_v560-bible-en-p4_v1.json.gz",
+      "packs": [
+        "bible"
+      ],
+      "settles_since_ms": 1700000000000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v560-bible-en-p4_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "d032a203a9b3d761972197b6a117383daaf14d821e1803435f44b1ed3eb6143a",
+      "size_bytes": 1657267,
+      "min_apk_code": 23,
+      "max_apk_code": 52
+    },
+    {
+      "id": "v560-bible-en-p5",
+      "version": 1,
+      "title": "英文恢復本聖經 (5/7)",
+      "file": "patch_v560-bible-en-p5_v1.json.gz",
+      "packs": [
+        "bible"
+      ],
+      "settles_since_ms": 1700000000000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v560-bible-en-p5_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "67490737c9135e7b1da23c81907039da2a2d50bfb99c4f6a767fd49f8174ed6c",
+      "size_bytes": 1618236,
+      "min_apk_code": 23,
+      "max_apk_code": 52
+    },
+    {
+      "id": "v560-bible-en-p6",
+      "version": 1,
+      "title": "英文恢復本聖經 (6/7)",
+      "file": "patch_v560-bible-en-p6_v1.json.gz",
+      "packs": [
+        "bible"
+      ],
+      "settles_since_ms": 1700000000000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v560-bible-en-p6_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "2807db1bc3ae32852db6d26147a3792e1f2ce49d22cbb5b9a319e87e2954ab8a",
+      "size_bytes": 1653986,
+      "min_apk_code": 23,
+      "max_apk_code": 52
+    },
+    {
+      "id": "v560-bible-en-p7",
+      "version": 1,
+      "title": "英文恢復本聖經 (7/7)",
+      "file": "patch_v560-bible-en-p7_v1.json.gz",
+      "packs": [
+        "bible"
+      ],
+      "settles_since_ms": 1700000000000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v560-bible-en-p7_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "f75c05793eb28a4c1c7a2e8252877d418f0a84e9027a98fbdb6cce6f603d0f27",
+      "size_bytes": 1431929,
+      "min_apk_code": 23,
+      "max_apk_code": 52
+    },
+    {
+      "id": "v590-bible-maps-en",
+      "version": 1,
+      "title": "聖經英文圖表與地圖",
+      "file": "patch_v590-bible-maps-en_v1.json.gz",
+      "packs": [
+        "bible"
+      ],
+      "settles_since_ms": 1700000000000,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v590-bible-maps-en_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "c675fbacae29e819fe757bdddec4b81207644e69af1376bae34fbc3435a30dee",
+      "size_bytes": 2391027,
+      "min_apk_code": 23,
+      "max_apk_code": 54
+    }
+  ],
+  "lite_db": {
+    "url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
+    "format": "raw_range",
+    "base_code": 49,
+    "range_start": 4927796,
+    "range_end": 620585267,
+    "size_bytes": 615657472,
+    "raw_bytes": 615657472,
+    "sha256": "839d094abca8c3a498f4f03d91760040750109eb031d301a2a141f4dd387e2a7"
+  }
+}

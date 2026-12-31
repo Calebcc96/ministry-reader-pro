@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai" />
+  <meta name="theme-color" content="#FAF6EE" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>主恢復書報閱讀器</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./static/apple-touch-icon.png" />
+  <style>
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: #FAF6EE; color: #3D2E22;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card {
+      width: min(88vw, 360px);
+      background: #fff;
+      border: 1px solid #E6DAC6;
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(61, 46, 34, 0.08);
+    }
+    .icon {
+      width: 64px; height: 64px; border-radius: 16px;
+      margin: 0 auto 14px; display: block;
+    }
+    h1 { font-size: 18px; margin: 0 0 8px; color: #7C2D12; }
+    p { font-size: 14px; line-height: 1.55; margin: 0; color: #6E5D4F; }
+    .spin {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 3px solid #E8DCCB; border-top-color: #7C2D12;
+      margin: 18px auto 0; animation: s 0.9s linear infinite;
+    }
+    @keyframes s { to { transform: rotate(360deg); } }
+    .btn {
+      display: inline-block; margin-top: 16px;
+      padding: 11px 18px; border-radius: 12px; border: none;
+      background: #7C2D12; color: #fff; font-weight: 700; font-size: 14px;
+      text-decoration: none; cursor: pointer;
+    }
+    .hide { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="icon" src="./static/icon-192.png" alt="" />
+    <h1 id="title">主恢復書報閱讀器</h1>
+    <p id="msg">正在檢查並安全升級至最新版…</p>
+    <div id="spin" class="spin"></div>
+    <button id="retryBtn" class="btn hide" type="button">重試</button>
+    <a id="gateLink" class="btn hide" href="https://ministry-library.cloud.run/">前往登入頁面</a>
+  </div>
+<script>
+(function () {
+  'use strict';
+  const API_BASE = 'https://ministry-library.cloud.run';
+  const SHELL_CACHE = 'mr_private_shell_v1';
+  const BUNDLE_KEY = './__mr_reader_bundle_v1';
+  const LEGACY_SEEN_KEY = './__legacy_sw_cache_seen';
+  const LS_TOKEN = 'mr_legacy_device_token_v1';
+  const LS_INSTALL_ID = 'mr_legacy_install_id_v1';
+
+  const setStatus = (t, m, opts) => {
+    const o = opts || {};
+    document.getElementById('title').textContent = t;
+    document.getElementById('msg').textContent = m;
+    document.getElementById('spin').classList.toggle('hide', Boolean(o.stop));
+    const rb = document.getElementById('retryBtn');
+    const gl = document.getElementById('gateLink');
+    rb.classList.toggle('hide', !o.retry);
+    gl.classList.toggle('hide', !o.gate);
+  };
+
+  function getOrCreateInstallId() {
+    try {
+      let id = localStorage.getItem(LS_INSTALL_ID) || '';
+      if (/^[a-z0-9_-]{12,64}$/i.test(id)) return id;
+      const bytes = new Uint8Array(16);
+      if (window.crypto && crypto.getRandomValues) {
+        crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      id = Array.from(bytes).map((b) => b.toString(16).padStart(2, '0')).join('');
+      localStorage.setItem(LS_INSTALL_ID, id);
+      return id;
+    } catch (_) {
+      return 'legacy-' + Date.now().toString(16) + '-' + Math.random().toString(16).slice(2, 14);
+    }
+  }
+
+  function hasLocalStorageLegacy() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        if (k.indexOf('ministry_') === 0 || k === 'v10_reader_state_v1') return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  async function hasLegacyCacheStorage() {
+    if (!('caches' in window)) return false;
+    try {
+      const keys = await caches.keys();
+      if (keys.some((k) => /^ministry-reader-v\d+/i.test(k) || (k.indexOf('ministry-reader-') === 0 && k !== 'ministry-reader-bridge-v75'))) {
+        return true;
+      }
+      const sc = await caches.open(SHELL_CACHE);
+      const seen = await sc.match(LEGACY_SEEN_KEY);
+      return Boolean(seen);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function inspectExistingOfflineDb() {
+    return new Promise((resolve) => {
+      if (!('indexedDB' in window)) {
+        resolve({ exists: false, articlesCount: 0, packsCount: 0 });
+        return;
+      }
+      let settled = false;
+      const done = (val) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(val);
+      };
+      const timer = setTimeout(() => done({ exists: false, articlesCount: 0, packsCount: 0 }), 2500);
+      let req;
+      try {
+        req = indexedDB.open('MinistryOfflineDB');
+      } catch (_) {
+        done({ exists: false, articlesCount: 0, packsCount: 0 });
+        return;
+      }
+      // CRITICAL: Never leave an empty MinistryOfflineDB created for strangers!
+      req.onupgradeneeded = (ev) => {
+        if (ev.oldVersion === 0) {
+          try { ev.target.transaction.abort(); } catch (_) {}
+          try { indexedDB.deleteDatabase('MinistryOfflineDB'); } catch (_) {}
+          done({ exists: false, articlesCount: 0, packsCount: 0 });
+        }
+      };
+      req.onerror = () => done({ exists: false, articlesCount: 0, packsCount: 0 });
+      req.onblocked = () => done({ exists: false, articlesCount: 0, packsCount: 0 });
+      req.onsuccess = () => {
+        const db = req.result;
+        if (!db || db.version < 1) {
+          try { db && db.close(); } catch (_) {}
+          done({ exists: false, articlesCount: 0, packsCount: 0 });
+          return;
+        }
+        const names = Array.from(db.objectStoreNames || []);
+        const readable = names.filter((n) => n === 'articles' || n === 'meta' || n === 'tocs');
+        if (!readable.length) {
+          try { db.close(); } catch (_) {}
+          done({ exists: true, articlesCount: 0, packsCount: 0 });
+          return;
+        }
+        let articlesCount = 0;
+        let packsCount = 0;
+        let pending = readable.length;
+        try {
+          const tx = db.transaction(readable, 'readonly');
+          const finishOne = () => {
+            pending -= 1;
+            if (pending <= 0) {
+              try { db.close(); } catch (_) {}
+              done({ exists: true, articlesCount, packsCount });
+            }
+          };
+          readable.forEach((storeName) => {
+            try {
+              const cr = tx.objectStore(storeName).count();
+              cr.onsuccess = () => {
+                const n = Number(cr.result) || 0;
+                if (storeName === 'articles' || storeName === 'tocs') articlesCount += n;
+                if (storeName === 'meta') packsCount += n;
+                finishOne();
+              };
+              cr.onerror = finishOne;
+            } catch (_) {
+              finishOne();
+            }
+          });
+          tx.onerror = () => {
+            try { db.close(); } catch (_) {}
+            done({ exists: true, articlesCount, packsCount });
+          };
+        } catch (_) {
+          try { db.close(); } catch (_) {}
+          done({ exists: true, articlesCount: 0, packsCount: 0 });
+        }
+      };
+    });
+  }
+
+  async function saveCachedBundle(html) {
+    if (!('caches' in window)) return;
+    try {
+      const sc = await caches.open(SHELL_CACHE);
+      await sc.put(BUNDLE_KEY, new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+    } catch (_) {}
+  }
+
+  async function loadCachedBundle() {
+    if (!('caches' in window)) return '';
+    try {
+      const sc = await caches.open(SHELL_CACHE);
+      const r = await sc.match(BUNDLE_KEY);
+      return r ? await r.text() : '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function collectBridgeDeviceInfo(proof) {
+    const info = {};
+    try {
+      const sw = Math.min(Number(screen.width) || 0, Number(screen.height) || 0);
+      const sh = Math.max(Number(screen.width) || 0, Number(screen.height) || 0);
+      if (sw > 0 && sh > 0) {
+        info.sw = sw;
+        info.sh = sh;
+        info.dpr = Number(window.devicePixelRatio || 1);
+      }
+      info.tz = (Intl && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
+      info.lang = String(navigator.language || '').slice(0, 20);
+      info.tp = Number(navigator.maxTouchPoints || 0);
+      info.standalone = Boolean(
+        (window.navigator && window.navigator.standalone === true) ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+      );
+      if (proof) {
+        info.articlesCount = Number(proof.articlesCount) || 0;
+        info.packsCount = Number(proof.packsCount) || 0;
+      }
+      try {
+        const hlRaw = JSON.parse(localStorage.getItem('ministry_highlights') || 'null');
+        if (Array.isArray(hlRaw)) info.hlCount = hlRaw.length;
+        else if (hlRaw && typeof hlRaw === 'object') {
+          let c = 0;
+          Object.values(hlRaw).forEach((v) => { c += Array.isArray(v) ? v.length : (v ? 1 : 0); });
+          info.hlCount = c;
+        }
+      } catch (_) {}
+      try {
+        const bmRaw = JSON.parse(localStorage.getItem('ministry_bookmarks') || 'null');
+        if (Array.isArray(bmRaw)) info.bmCount = bmRaw.length;
+        else if (bmRaw && typeof bmRaw === 'object') info.bmCount = Object.keys(bmRaw).length;
+      } catch (_) {}
+      try {
+        const rp = JSON.parse(localStorage.getItem('ministry_reading_progress') || 'null');
+        const rs = JSON.parse(localStorage.getItem('v10_reader_state_v1') || 'null');
+        const lr = (rp && (rp.title || rp.bookTitle)) || (rs && rs.title) || '';
+        if (lr) info.lastRead = String(lr).replace(/[\r\n\t]+/g, ' ').trim().slice(0, 42);
+      } catch (_) {}
+    } catch (_) {}
+    return info;
+  }
+
+  async function claimDevice(installId, proof) {
+    const deviceInfo = collectBridgeDeviceInfo(proof);
+    const resp = await fetch(API_BASE + '/api/legacy/claim-device', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ platform: 'ios', installId, proof, deviceInfo }),
+      cache: 'no-store'
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (resp.status === 403 && (data.error === 'ACCOUNT_REVOKED' || data.error === 'DEVICE_REVOKED')) {
+      try { localStorage.removeItem(LS_TOKEN); } catch (_) {}
+      const err = new Error('REVOKED');
+      err.revoked = true;
+      throw err;
+    }
+    if (!resp.ok || !data.ok || !data.pairToken) {
+      throw new Error('CLAIM_' + resp.status);
+    }
+    try { localStorage.setItem(LS_TOKEN, data.pairToken); } catch (_) {}
+    return String(data.pairToken);
+  }
+
+  async function fetchBundleWithTimeout(tok, ms, deviceInfo) {
+    const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const t = ctrl ? setTimeout(() => ctrl.abort(), ms || 10000) : null;
+    try {
+      const qs = deviceInfo ? ('?di=' + encodeURIComponent(JSON.stringify(deviceInfo))) : '';
+      const r = await fetch(API_BASE + '/api/reader-bundle' + qs, {
+        headers: { Authorization: 'MemberDevice ' + tok },
+        cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      return r;
+    } finally {
+      if (t) clearTimeout(t);
+    }
+  }
+
+  function mountBundle(bundleHtml, pairToken) {
+    window.__MR_PRIVATE_CTX__ = {
+      apiBase: API_BASE,
+      authPrefix: 'MemberDevice ',
+      isLegacyBridge: true,
+      isAdmin: false,
+      email: '',
+      getToken: async function () {
+        try { return localStorage.getItem(LS_TOKEN) || pairToken || ''; } catch (_) { return pairToken || ''; }
+      }
+    };
+    document.open();
+    document.write(bundleHtml);
+    document.close();
+  }
+
+  async function boot() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    }
+    let savedToken = '';
+    try { savedToken = localStorage.getItem(LS_TOKEN) || ''; } catch (_) {}
+    const [dbInfo, hasCache] = await Promise.all([inspectExistingOfflineDb(), hasLegacyCacheStorage()]);
+    const hasProgress = hasLocalStorageLegacy();
+    const proof = {
+      articlesCount: dbInfo.articlesCount || 0,
+      packsCount: dbInfo.packsCount || 0,
+      hasProgress: Boolean(hasProgress),
+      hasLegacyCache: Boolean(hasCache)
+    };
+    const isLegacy = Boolean(
+      savedToken ||
+      proof.articlesCount > 0 ||
+      proof.packsCount > 0 ||
+      proof.hasProgress ||
+      proof.hasLegacyCache
+    );
+
+    if (!isLegacy) {
+      window.location.replace(API_BASE + '/' + (window.location.search || '') + (window.location.hash || ''));
+      return;
+    }
+
+    const installId = getOrCreateInstallId();
+    const cachedHtml = await loadCachedBundle();
+    let tok = savedToken;
+
+    if (!navigator.onLine && cachedHtml) {
+      mountBundle(cachedHtml, tok);
+      return;
+    }
+
+    try {
+      setStatus('正在為您無縫升級…', '保留你嘅全部離線書庫與筆記，免邀請碼、免重新下載');
+      const diNow = collectBridgeDeviceInfo(proof);
+      if (!tok) {
+        tok = await claimDevice(installId, proof);
+      }
+      let resp = await fetchBundleWithTimeout(tok, cachedHtml ? 7000 : 12000, diNow);
+      if (resp.status === 401) {
+        tok = await claimDevice(installId, proof);
+        resp = await fetchBundleWithTimeout(tok, 12000, diNow);
+      }
+      if (resp.status === 403) {
+        const errData = await resp.json().catch(() => ({}));
+        if (errData && (errData.error === 'ACCOUNT_REVOKED' || errData.error === 'DEVICE_REVOKED')) {
+          try { localStorage.removeItem(LS_TOKEN); } catch (_) {}
+          setStatus('存取權限已停用', '此裝置已被管理員停用，如有疑問請聯絡管理員。', { stop: true, gate: true });
+          return;
+        }
+        throw new Error('FORBIDDEN_' + resp.status);
+      }
+      if (!resp.ok) throw new Error('BUNDLE_' + resp.status);
+      const html = await resp.text();
+      await saveCachedBundle(html);
+      mountBundle(html, tok);
+    } catch (e) {
+      if (e && e.revoked) {
+        setStatus('存取權限已停用', '此裝置已被管理員停用，如有疑問請聯絡管理員。', { stop: true, gate: true });
+        return;
+      }
+      if (cachedHtml) {
+        mountBundle(cachedHtml, tok);
+        return;
+      }
+      setStatus('暫時未能連線升級', '請確認網路連線正常後再撳「重試」（你嘅離線書庫完全無遺失）。', { stop: true, retry: true });
+    }
+  }
+
+  document.getElementById('retryBtn').addEventListener('click', () => {
+    setStatus('正在重新連線…', '保留你嘅全部離線書庫與筆記');
+    boot();
+  });
+  boot();
+})();
+</script>
+</body>
+</html>
