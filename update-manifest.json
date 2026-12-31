@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-31T07:57:52Z",
+  "updated_at": "2026-12-31T08:43:58Z",
   "apk": {
     "version_code": 59,
     "min_recommended_code": 53,
@@ -16,16 +16,16 @@
     "notes": "v6.0.0：新增詩歌頁底 CD 原唱與真人鋼琴影音播放器（2,121 首配對，頁底播放唔阻歌詞）"
   },
   "web": {
-    "version": "6.0.0",
-    "build": 6000,
+    "version": "6.0.1",
+    "build": 6001,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "8170745f01008f7ff796c5f586ea575038717357756c1a87a3ff424942c78d62",
-    "html_size": 2011088,
+    "html_sha256": "f9df24c6c8406acbfe2da24c20020ee6c78e1af08ba0c77e9601d00d2839f64c",
+    "html_size": 2029176,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "v6.0.0：新增詩歌頁底 CD 原唱與真人鋼琴影音播放器（2,121 首配對，頁底播放唔阻歌詞）"
+    "notes": "v6.0.1：詩歌介面精簡重排、木吉他與英文 A 圖示、多節自適應詩歌圖卡、修復 iPad 晨興大中小點左突對齊"
   },
   "patches": [
     {
