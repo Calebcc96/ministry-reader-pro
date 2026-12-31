@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-31T05:38:42Z",
+  "updated_at": "2026-12-31T06:47:44Z",
   "apk": {
     "version_code": 58,
     "min_recommended_code": 53,
@@ -13,19 +13,19 @@
     "full_offline_sha256": "0ec74a9205f3cbddcf869e8bbc047df47bd2a2c64ba3016d4d70a34489361fa3",
     "size_bytes": 5134772,
     "sha256": "8e90b805da6924854e8e442174a9b0468616056f5a5ebe72904868cae457ee44",
-    "notes": "v5.9.7：修復聖經書卷背景顯示 [object Object] 問題，完整呈現中英文著者、著時、著地、受者與可點擊經文連結"
+    "notes": "v5.9.8：補齊生命讀經導讀全集 281 週與《神聖的水流》等空白篇章、修復二年生命讀經計劃與並排閱讀及全域防呆"
   },
   "web": {
-    "version": "5.9.7",
-    "build": 5970,
+    "version": "5.9.8",
+    "build": 5980,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "6f5b6cf392c61391a1c440cf66c1b27a6bfdd84f5188a1296046e7e82fec301c",
-    "html_size": 1935338,
+    "html_sha256": "b7f80f8631f412c4817b41d89736f038fd39b32893d9be72487732484dbf81e0",
+    "html_size": 1946063,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "v5.9.7：修復聖經書卷背景顯示 [object Object] 問題，完整呈現中英文著者、著時、著地、受者與可點擊經文連結"
+    "notes": "v5.9.8：補齊生命讀經導讀全集 281 週與《神聖的水流》等空白篇章、修復二年生命讀經計劃與並排閱讀及全域防呆"
   },
   "patches": [
     {
@@ -348,6 +348,29 @@
       "size_bytes": 2391027,
       "min_apk_code": 23,
       "max_apk_code": 54
+    },
+    {
+      "id": "v598-blank-pages",
+      "version": 1,
+      "title": "v5.9.8 補齊生命讀經導讀全集 281 週、神聖的水流與空白書目修復",
+      "file": "patch_v598-blank-pages_v1.json.gz",
+      "packs": [
+        "lifestudy",
+        "books_1",
+        "books_2",
+        "books_3",
+        "books_4",
+        "books_5",
+        "books_8",
+        "others_1",
+        "others_6"
+      ],
+      "settles_since_ms": 0,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v598-blank-pages_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "1f66ab625752dd4a79d0ea7a53497f1979a13a2959842bfaa33e48003c39e806",
+      "size_bytes": 934909,
+      "min_apk_code": 23,
+      "max_apk_code": 0
     }
   ],
   "lite_db": {
