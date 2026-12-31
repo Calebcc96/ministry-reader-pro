@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-31T17:15:30Z",
+  "updated_at": "2026-12-31T18:30:19Z",
   "apk": {
-    "version_code": 59,
-    "min_recommended_code": 53,
-    "version_name": "6.0.0",
+    "version_code": 60,
+    "min_recommended_code": 60,
+    "version_name": "6.1.0",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624343610,
-    "full_offline_sha256": "702339f20cf448118ec9877a84b0617482965ba015b9f9b87b95af0d40b23b2f",
-    "size_bytes": 5216763,
-    "sha256": "4e80896f3be4bd793e8cc37f7542c6738935ba9f96bd88d55b299096ca8c6d8a",
-    "notes": "v6.0.0：新增詩歌頁底 CD 原唱與真人鋼琴影音播放器（2,121 首配對，頁底播放唔阻歌詞）"
+    "full_offline_size_bytes": 624380474,
+    "full_offline_sha256": "d2634b8f31b23c5418f9074e55e4f41230982e3f14c2becd4d8e8fbf9fcb9ddf",
+    "size_bytes": 5253627,
+    "sha256": "601b1858d0bde53aa323d3cde5d1c07447f3d10ece868aa792656fd0b386b20d",
+    "notes": "v6.1.0 終極定版：全新簽署 Android APK (code=60) 整合單字離線檢索與 Android 14/15 穩定性、全線搜尋繁簡跳轉高亮、並排聖經註解串珠、詩歌循環伴奏與和弦指法圖、結晶讀經參讀直達篇號、iOS 小工具與全介面深色對比度全面完善"
   },
   "web": {
-    "version": "6.0.7",
-    "build": 6008,
+    "version": "6.1.0",
+    "build": 6010,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "89c58bfb076e5a33e01231385320998ccaefe3d914c9c72bea6b944fdc2a7b41",
-    "html_size": 2122468,
+    "html_sha256": "a6e43512142aab8242f6ab4c1f603907cedda7c07ecbe0e2c413d05ab2ab3089",
+    "html_size": 2136015,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "v6.0.7：精簡單行本書庫畫面（移除重複篩選框）並強化統一搜尋（支援《書名號》、四位書號置頂與作者檢索）"
+    "notes": "v6.1.0 終極定版：全新簽署 Android APK (code=60) 整合單字離線檢索與 Android 14/15 穩定性、全線搜尋繁簡跳轉高亮、並排聖經註解串珠、詩歌循環伴奏與和弦指法圖、結晶讀經參讀直達篇號、iOS 小工具與全介面深色對比度全面完善"
   },
   "patches": [
     {
@@ -365,12 +365,13 @@
         "others_1",
         "others_6"
       ],
-      "settles_since_ms": 1700000000000,
+      "settles_since_ms": 1798655000000,
       "url": "https://ministry-library.cloud.run/static/patches/patch_v598-blank-pages_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
       "sha256": "1f66ab625752dd4a79d0ea7a53497f1979a13a2959842bfaa33e48003c39e806",
       "size_bytes": 934909,
       "min_apk_code": 23,
-      "max_apk_code": 0
+      "max_apk_code": 0,
+      "always_apply": true
     }
   ],
   "lite_db": {
