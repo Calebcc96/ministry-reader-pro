@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-31T06:47:44Z",
+  "updated_at": "2026-12-31T07:15:23Z",
   "apk": {
     "version_code": 58,
     "min_recommended_code": 53,
@@ -13,19 +13,19 @@
     "full_offline_sha256": "0ec74a9205f3cbddcf869e8bbc047df47bd2a2c64ba3016d4d70a34489361fa3",
     "size_bytes": 5134772,
     "sha256": "8e90b805da6924854e8e442174a9b0468616056f5a5ebe72904868cae457ee44",
-    "notes": "v5.9.8：補齊生命讀經導讀全集 281 週與《神聖的水流》等空白篇章、修復二年生命讀經計劃與並排閱讀及全域防呆"
+    "notes": "v5.9.9：iPhone/iPad 無感自動套用更新、長開定時巡檢、管理台顯示成員版本與一鍵廣播同步、Wi-Fi 預載升級"
   },
   "web": {
-    "version": "5.9.8",
-    "build": 5980,
+    "version": "5.9.9",
+    "build": 5990,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "b7f80f8631f412c4817b41d89736f038fd39b32893d9be72487732484dbf81e0",
-    "html_size": 1946063,
+    "html_sha256": "b1e6fa31376b7a7e859c6c2e651267df7c47379ecb70e782923f591eba951772",
+    "html_size": 1961606,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "v5.9.8：補齊生命讀經導讀全集 281 週與《神聖的水流》等空白篇章、修復二年生命讀經計劃與並排閱讀及全域防呆"
+    "notes": "v5.9.9：iPhone/iPad 無感自動套用更新、長開定時巡檢、管理台顯示成員版本與一鍵廣播同步、Wi-Fi 預載升級"
   },
   "patches": [
     {
