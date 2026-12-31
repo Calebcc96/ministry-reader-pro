@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-31T12:12:48Z",
+  "updated_at": "2026-12-31T12:40:13Z",
   "apk": {
     "version_code": 59,
     "min_recommended_code": 53,
@@ -16,16 +16,16 @@
     "notes": "v6.0.0：新增詩歌頁底 CD 原唱與真人鋼琴影音播放器（2,121 首配對，頁底播放唔阻歌詞）"
   },
   "web": {
-    "version": "6.0.3",
-    "build": 6003,
+    "version": "6.0.4",
+    "build": 6004,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "cfdc86dd9561b41c74e109883975588467a8d03e084d44f27ca7ccc708c62b25",
-    "html_size": 2055143,
+    "html_sha256": "2888d0717cab5880cb9126a35f8aa33a4e8ce0f5fa7140e7afeed4dcc22d3af2",
+    "html_size": 2065328,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "v6.0.3：全面升級聖經（中英經文精準到節＋跨註解號搜尋＋一鍵開註解）與全書庫檢索"
+    "notes": "v6.0.4：支援單字極速搜尋（如「神」「靈」「愛」「風」全聖經＋舊約／新約篩選＋顯示更多＋全書庫檢索）"
   },
   "patches": [
     {
