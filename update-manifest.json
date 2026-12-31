@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-31T07:15:23Z",
+  "updated_at": "2026-12-31T07:21:15Z",
   "apk": {
     "version_code": 58,
     "min_recommended_code": 53,
@@ -17,11 +17,11 @@
   },
   "web": {
     "version": "5.9.9",
-    "build": 5990,
+    "build": 5991,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "b1e6fa31376b7a7e859c6c2e651267df7c47379ecb70e782923f591eba951772",
-    "html_size": 1961606,
+    "html_sha256": "2be9bd95d156bb617f938bca0f2c99c519421f06cc54a8fe17eed0815dab0407",
+    "html_size": 1961836,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
