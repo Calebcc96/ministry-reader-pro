@@ -1,34 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-31T03:25:07Z",
+  "updated_at": "2026-12-31T05:23:28Z",
   "apk": {
-    "version_code": 56,
+    "version_code": 58,
     "min_recommended_code": 53,
-    "version_name": "5.9.1",
+    "version_name": "5.9.6",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624249331,
-    "full_offline_sha256": "3cda13cca1742258cecd625f729e129d8e64cb4ae70b43cb302f88eebb5c8f93",
-    "size_bytes": 5122484,
-    "sha256": "8dfd56374833a9bee5a55a8eb2dc1413db8e03434f8ce2c5f55d0e99ad34231b",
-    "notes": "v5.9.1：回報裝置型號至管理員後台（無任何彈窗干擾）並支援後台專屬改名備註",
-    "admin_url": "https://ministry-library.cloud.run/api/admin/download-admin-apk",
-    "admin_size_bytes": 5122555,
-    "admin_sha256": "ae592e3320668ec274377edacbb7056e0e66641ddda7e237b58d5bcb42ebc78d"
+    "full_offline_size_bytes": 624261619,
+    "full_offline_sha256": "0ec74a9205f3cbddcf869e8bbc047df47bd2a2c64ba3016d4d70a34489361fa3",
+    "size_bytes": 5134772,
+    "sha256": "8e90b805da6924854e8e442174a9b0468616056f5a5ebe72904868cae457ee44",
+    "notes": "v5.9.6：精準修復全本英文聖經註解見註上標與跨句書卷連結、同步舊版升級清單與掃碼同步"
   },
   "web": {
-    "version": "5.9.2",
-    "build": 5920,
+    "version": "5.9.6",
+    "build": 5960,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "f6f8bcc8122d00ecd2b38821b020c28aa6745e4f7f31874f02d89fb8fd85506c",
-    "html_size": 1901134,
+    "html_sha256": "0c29b7ec17d8337a6b65b07abff9fbbf4d437c0177e99e984b55c75e3bda9d00",
+    "html_size": 1931923,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "v5.9.2：後台新增城市／電訊商／同Wi-Fi識別、成員重新整理掣與封鎖後刪除功能"
+    "notes": "v5.9.6：精準修復全本英文聖經註解 4,178 處見註上標與跨句書卷連結、同步舊版升級清單與掃碼同步"
   },
   "patches": [
     {
