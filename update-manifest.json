@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-31T05:23:28Z",
+  "updated_at": "2026-12-31T05:38:42Z",
   "apk": {
     "version_code": 58,
     "min_recommended_code": 53,
@@ -13,19 +13,19 @@
     "full_offline_sha256": "0ec74a9205f3cbddcf869e8bbc047df47bd2a2c64ba3016d4d70a34489361fa3",
     "size_bytes": 5134772,
     "sha256": "8e90b805da6924854e8e442174a9b0468616056f5a5ebe72904868cae457ee44",
-    "notes": "v5.9.6：精準修復全本英文聖經註解見註上標與跨句書卷連結、同步舊版升級清單與掃碼同步"
+    "notes": "v5.9.7：修復聖經書卷背景顯示 [object Object] 問題，完整呈現中英文著者、著時、著地、受者與可點擊經文連結"
   },
   "web": {
-    "version": "5.9.6",
-    "build": 5960,
+    "version": "5.9.7",
+    "build": 5970,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "0c29b7ec17d8337a6b65b07abff9fbbf4d437c0177e99e984b55c75e3bda9d00",
-    "html_size": 1931923,
+    "html_sha256": "6f5b6cf392c61391a1c440cf66c1b27a6bfdd84f5188a1296046e7e82fec301c",
+    "html_size": 1935338,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "v5.9.6：精準修復全本英文聖經註解 4,178 處見註上標與跨句書卷連結、同步舊版升級清單與掃碼同步"
+    "notes": "v5.9.7：修復聖經書卷背景顯示 [object Object] 問題，完整呈現中英文著者、著時、著地、受者與可點擊經文連結"
   },
   "patches": [
     {
