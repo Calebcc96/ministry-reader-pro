@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-31T09:13:31Z",
+  "updated_at": "2026-12-31T12:12:48Z",
   "apk": {
     "version_code": 59,
     "min_recommended_code": 53,
@@ -16,16 +16,16 @@
     "notes": "v6.0.0：新增詩歌頁底 CD 原唱與真人鋼琴影音播放器（2,121 首配對，頁底播放唔阻歌詞）"
   },
   "web": {
-    "version": "6.0.2",
-    "build": 6002,
+    "version": "6.0.3",
+    "build": 6003,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "b1b2c99080ed546d1b581701bf0972e39a62d77e562e20b84ffac27ede98463b",
-    "html_size": 2031811,
+    "html_sha256": "cfdc86dd9561b41c74e109883975588467a8d03e084d44f27ca7ccc708c62b25",
+    "html_size": 2055143,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "v6.0.2：修復 iPhone/iPad 綱目大中小點左移出界及底部按鍵列貼邊難按問題"
+    "notes": "v6.0.3：全面升級聖經（中英經文精準到節＋跨註解號搜尋＋一鍵開註解）與全書庫檢索"
   },
   "patches": [
     {
