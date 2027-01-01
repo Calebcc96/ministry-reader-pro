@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T10:43:09Z",
+  "updated_at": "2027-01-01T10:50:40Z",
   "apk": {
     "version_code": 63,
     "min_recommended_code": 61,
@@ -10,9 +10,9 @@
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_size_bytes": 624433722,
-    "full_offline_sha256": "6b516cfed96e16edf3d7929fece349843ded99fa255320cdc5bb37160bade9c5",
+    "full_offline_sha256": "898c6495d5d8b66ff99f418da5949f3e2dce1a9406b81df259e61dbd1621bb1d",
     "size_bytes": 5306875,
-    "sha256": "c7366fe9d28e44a14e35dc35414a77f7c8da5611dd938fd6f932d742085d2d4b",
+    "sha256": "87f3b34f9a4d1cbcf1ba15c8fcb563f56f943da0825ef03e7dd28c0367afe71e",
     "notes": "新增小排／主日申言「共讀分享」與「聚會共讀包」：一鍵摘錄單篇或多篇書報、段落點選與自由刪改裁剪、整週晨興與詩歌手機大字版 PDF（支援 A+/A- 字級微調）直傳 WhatsApp"
   },
   "web": {
@@ -20,8 +20,8 @@
     "build": 6013,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "182ea4ad4c9f96f2476f966ce2384da37c3e7d465fda4332524d79c2d05d43a9",
-    "html_size": 2287015,
+    "html_sha256": "44e0469f9a724e3a87ab1a19c5efe8f8f167df69a6fe2ce13caaa85841727ece",
+    "html_size": 2288938,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
