@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T08:29:26Z",
+  "updated_at": "2027-01-01T10:43:09Z",
   "apk": {
-    "version_code": 62,
+    "version_code": 63,
     "min_recommended_code": 61,
-    "version_name": "6.1.2",
+    "version_name": "6.1.3",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624409146,
-    "full_offline_sha256": "8ce0d7ad30edde43ab38c703aa0b40d1bab39d6d73cd37d318a6cca2b7b5ffcb",
-    "size_bytes": 5282299,
-    "sha256": "6d391e3581574dc44671510b65fbd11c8218ed1b23d88bccc9d0c9691988e885",
-    "notes": "全方位極致完善：全引擎異體字零差異檢索、廿卅卌與約一經節精準解析、詩歌分頁與和弦跳節高亮修復、圖卡多節中英與暗色對比優化、快閃免登雲端書庫與小工具完善"
+    "full_offline_size_bytes": 624433722,
+    "full_offline_sha256": "6b516cfed96e16edf3d7929fece349843ded99fa255320cdc5bb37160bade9c5",
+    "size_bytes": 5306875,
+    "sha256": "c7366fe9d28e44a14e35dc35414a77f7c8da5611dd938fd6f932d742085d2d4b",
+    "notes": "新增小排／主日申言「共讀分享」與「聚會共讀包」：一鍵摘錄單篇或多篇書報、段落點選與自由刪改裁剪、整週晨興與詩歌手機大字版 PDF（支援 A+/A- 字級微調）直傳 WhatsApp"
   },
   "web": {
-    "version": "6.1.2",
-    "build": 6012,
+    "version": "6.1.3",
+    "build": 6013,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "19f8ef7354915369ccd82c4e77157998f6b9140adb6b51776387fdd0dd9bb545",
-    "html_size": 2180358,
+    "html_sha256": "182ea4ad4c9f96f2476f966ce2384da37c3e7d465fda4332524d79c2d05d43a9",
+    "html_size": 2287015,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "全方位極致完善：全引擎異體字零差異檢索、廿卅卌與約一經節精準解析、詩歌分頁與和弦跳節高亮修復、圖卡多節中英與暗色對比優化、快閃免登雲端書庫與小工具完善"
+    "notes": "新增小排／主日申言「共讀分享」與「聚會共讀包」：一鍵摘錄單篇或多篇書報、段落點選與自由刪改裁剪、整週晨興與詩歌手機大字版 PDF（支援 A+/A- 字級微調）直傳 WhatsApp"
   },
   "patches": [
     {
