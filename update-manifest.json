@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T17:00:43Z",
+  "updated_at": "2027-01-01T17:25:45Z",
   "apk": {
-    "version_code": 68,
+    "version_code": 69,
     "min_recommended_code": 65,
-    "version_name": "6.1.8",
+    "version_name": "6.1.9",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624486970,
-    "full_offline_sha256": "42dea8e921274924689f309313f82c5d5748d8370f54b0f10b2b8e52633ca1e2",
-    "size_bytes": 5360123,
-    "sha256": "24c4abd2ba2eb73bcace58d39400ed11937a05776165ef61332eaccab7d1d5a9",
-    "notes": "全面升級經文與參讀引導引擎（修復約一至三／二十至二一章、跨章經節、─N節、結晶讀經特會與文集子書跳轉）並強化共讀分享與安全性"
+    "full_offline_size_bytes": 624491066,
+    "full_offline_sha256": "8e549a721e479d2cdda809a59e38b998e2b43f0e933b253915103da92bef2392",
+    "size_bytes": 5364219,
+    "sha256": "420c55d3b742a1a94f1a0e794fd8447af45203e0de4063d2b6f659a74f210e39",
+    "notes": "精修經文／參讀繁簡與跨篇範圍解析、共讀分享標記保護、Mac 離線 PDF 匯入與伺服器快取安全標頭"
   },
   "web": {
-    "version": "6.1.8",
-    "build": 6019,
+    "version": "6.1.9",
+    "build": 6020,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "dffd39c195c07ec17639f0645ad161f76825faa6ac56253000e4ee430382d0a4",
-    "html_size": 2479442,
+    "html_sha256": "1397eae885c4c1a16c6cce393df363ebca65269b109924bf3579f185adb485c9",
+    "html_size": 2482788,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "全面升級經文與參讀引導引擎（修復約一至三／二十至二一章、跨章經節、─N節、結晶讀經特會與文集子書跳轉）並強化共讀分享與安全性"
+    "notes": "精修經文／參讀繁簡與跨篇範圍解析、共讀分享標記保護、Mac 離線 PDF 匯入與伺服器快取安全標頭"
   },
   "patches": [
     {
