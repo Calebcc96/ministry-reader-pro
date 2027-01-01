@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T17:34:58Z",
+  "updated_at": "2027-01-01T17:49:29Z",
   "apk": {
-    "version_code": 70,
+    "version_code": 71,
     "min_recommended_code": 65,
-    "version_name": "6.1.10",
+    "version_name": "6.1.11",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_size_bytes": 624491066,
-    "full_offline_sha256": "c402aa36be02d67119c6c2e85e68b4662463737345160fee0c859a7d2d8741d4",
+    "full_offline_sha256": "ee2951adb54b136ac419a4afe410e7e47f7779d313d7a83c54a74498b5336648",
     "size_bytes": 5364219,
-    "sha256": "f8c2c02056230a37faee4248051f7c4a690058538b8d61066a769fd2b1965672",
-    "notes": "完整對齊繁簡經節／參讀跨篇解析、共讀分享標記保護、Mac 離線 PDF 匯入與快取安全標頭"
+    "sha256": "a63c86c8abfb9713858d356cfe1eb77118e5fbf96f36912f7a079b65849f9971",
+    "notes": "完整對齊繁簡經節／參讀跨篇解析、晨興全路徑來源展開、共讀標記保護、Mac 離線 PDF 匯入與快取安全標頭"
   },
   "web": {
-    "version": "6.1.10",
-    "build": 6021,
+    "version": "6.1.11",
+    "build": 6022,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "116ebea5443942990560ec510ead88f78da6731531847a98088e0ff3181af102",
-    "html_size": 2483287,
+    "html_sha256": "5e55988301e434bbf936a8ca39c489b0a53151f280bc39f2ad0ff62087376b60",
+    "html_size": 2484782,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "完整對齊繁簡經節／參讀跨篇解析、共讀分享標記保護、Mac 離線 PDF 匯入與快取安全標頭"
+    "notes": "完整對齊繁簡經節／參讀跨篇解析、晨興全路徑來源展開、共讀標記保護、Mac 離線 PDF 匯入與快取安全標頭"
   },
   "patches": [
     {
