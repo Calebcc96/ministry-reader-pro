@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T16:37:07Z",
+  "updated_at": "2027-01-01T17:00:43Z",
   "apk": {
-    "version_code": 67,
+    "version_code": 68,
     "min_recommended_code": 65,
-    "version_name": "6.1.7",
+    "version_name": "6.1.8",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_size_bytes": 624486970,
-    "full_offline_sha256": "7592415cf442637d4ae32e2787756825eb5126dac5a0bfebf9e102e52c324147",
+    "full_offline_sha256": "42dea8e921274924689f309313f82c5d5748d8370f54b0f10b2b8e52633ca1e2",
     "size_bytes": 5360123,
-    "sha256": "6629396ab91bcd4163575a3654833e4bc89a7194f58f5d5f389c3aded92927a1",
-    "notes": "全面升級經文與參讀引導引擎（修復約一至三／二十至二一章、跨章經節、─N節與文集子書跳轉）並強化共讀分享與安全性"
+    "sha256": "24c4abd2ba2eb73bcace58d39400ed11937a05776165ef61332eaccab7d1d5a9",
+    "notes": "全面升級經文與參讀引導引擎（修復約一至三／二十至二一章、跨章經節、─N節、結晶讀經特會與文集子書跳轉）並強化共讀分享與安全性"
   },
   "web": {
-    "version": "6.1.7",
-    "build": 6018,
+    "version": "6.1.8",
+    "build": 6019,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "68446df51aa722d077d8630ad64a3cb3cd4448f77af3b0edb9ac458b686c321b",
-    "html_size": 2472891,
+    "html_sha256": "dffd39c195c07ec17639f0645ad161f76825faa6ac56253000e4ee430382d0a4",
+    "html_size": 2479442,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "全面升級經文與參讀引導引擎（修復約一至三／二十至二一章、跨章經節、─N節與文集子書跳轉）並強化共讀分享與安全性"
+    "notes": "全面升級經文與參讀引導引擎（修復約一至三／二十至二一章、跨章經節、─N節、結晶讀經特會與文集子書跳轉）並強化共讀分享與安全性"
   },
   "patches": [
     {
