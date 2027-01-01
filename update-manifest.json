@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T10:50:40Z",
+  "updated_at": "2027-01-01T13:12:21Z",
   "apk": {
-    "version_code": 63,
+    "version_code": 64,
     "min_recommended_code": 61,
-    "version_name": "6.1.3",
+    "version_name": "6.1.4",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624433722,
-    "full_offline_sha256": "898c6495d5d8b66ff99f418da5949f3e2dce1a9406b81df259e61dbd1621bb1d",
-    "size_bytes": 5306875,
-    "sha256": "87f3b34f9a4d1cbcf1ba15c8fcb563f56f943da0825ef03e7dd28c0367afe71e",
-    "notes": "新增小排／主日申言「共讀分享」與「聚會共讀包」：一鍵摘錄單篇或多篇書報、段落點選與自由刪改裁剪、整週晨興與詩歌手機大字版 PDF（支援 A+/A- 字級微調）直傳 WhatsApp"
+    "full_offline_size_bytes": 624466490,
+    "full_offline_sha256": "2f7dc0331df7de612bb08a9705894ae0a908d9f0a68e56e09a5343bd1d9ac15a",
+    "size_bytes": 5339643,
+    "sha256": "35bee58cb989e8abe2b782b2c36b6f50b6e78bff4c9d78b1ef47580529e3e506",
+    "notes": "全面升級「共讀分享」與「聚會共讀包」：支援螢光筆重點標示與禱讀問題入 PDF、詩歌附印簡譜／五線譜與試聽連結、福音原圖入 PDF、書報一鍵附錄引經、多份命名共讀包雲端同步及全平台細節修復"
   },
   "web": {
-    "version": "6.1.3",
-    "build": 6013,
+    "version": "6.1.4",
+    "build": 6014,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "44e0469f9a724e3a87ab1a19c5efe8f8f167df69a6fe2ce13caaa85841727ece",
-    "html_size": 2288938,
+    "html_sha256": "d6d3d8c65e495d21b72ab89e5e4926e70a487f4c9b8acc968b24cd95006d90e2",
+    "html_size": 2400567,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "新增小排／主日申言「共讀分享」與「聚會共讀包」：一鍵摘錄單篇或多篇書報、段落點選與自由刪改裁剪、整週晨興與詩歌手機大字版 PDF（支援 A+/A- 字級微調）直傳 WhatsApp"
+    "notes": "全面升級「共讀分享」與「聚會共讀包」：支援螢光筆重點標示與禱讀問題入 PDF、詩歌附印簡譜／五線譜與試聽連結、福音原圖入 PDF、書報一鍵附錄引經、多份命名共讀包雲端同步及全平台細節修復"
   },
   "patches": [
     {
