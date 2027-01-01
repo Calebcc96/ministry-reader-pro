@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T13:22:25Z",
+  "updated_at": "2027-01-01T14:08:47Z",
   "apk": {
-    "version_code": 64,
-    "min_recommended_code": 61,
-    "version_name": "6.1.4",
+    "version_code": 65,
+    "min_recommended_code": 65,
+    "version_name": "6.1.5",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624466490,
-    "full_offline_sha256": "14c21663a9615ef07f7862e033a453fafea7acaa596f178308ebf90f6440034f",
-    "size_bytes": 5339643,
-    "sha256": "2933248356bfe795c6a9a3ee010a0e97c33d9ec58ba992ee339fcbad32992ef9",
-    "notes": "全面升級「共讀分享」與「聚會共讀包」：支援螢光筆重點標示與禱讀問題入 PDF、詩歌附印簡譜／五線譜與試聽連結、福音原圖入 PDF、書報一鍵附錄引經、多份命名共讀包雲端同步及全平台細節修復"
+    "full_offline_size_bytes": 624478778,
+    "full_offline_sha256": "382defa3f3bf92597a2d0a2bab633489ee14e436420eefb1f22cfe54a010efda",
+    "size_bytes": 5351931,
+    "sha256": "307686ecf3efb480c85ad5e080eb65dee5dddd44b5365ed02eaa55bbabc2168c",
+    "notes": "新增舊版 App 免更新雲端 PDF 直出通道與視窗內一鍵升級按鈕、完善 PDF 精準重點標示與簡譜延音線／五線譜自動分行、聖經金句複製與圖卡簡繁細節、區網同步共讀包及深色模式與 iOS 動態島優化"
   },
   "web": {
-    "version": "6.1.4",
-    "build": 6015,
+    "version": "6.1.5",
+    "build": 6016,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "d77c7c05e77867b30806301d50fd560d3bb0094b22c4ffad69567355ce2d8901",
-    "html_size": 2401768,
+    "html_sha256": "4ee7089e936a0e2a06d5c365a9f2a5246ee7d81ffe8df4db08331c33a82d38a8",
+    "html_size": 2434482,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "全面升級「共讀分享」與「聚會共讀包」：支援螢光筆重點標示與禱讀問題入 PDF、詩歌附印簡譜／五線譜與試聽連結、福音原圖入 PDF、書報一鍵附錄引經、多份命名共讀包雲端同步及全平台細節修復"
+    "notes": "新增舊版 App 免更新雲端 PDF 直出通道與視窗內一鍵升級按鈕、完善 PDF 精準重點標示與簡譜延音線／五線譜自動分行、聖經金句複製與圖卡簡繁細節、區網同步共讀包及深色模式與 iOS 動態島優化"
   },
   "patches": [
     {
