@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T17:49:29Z",
+  "updated_at": "2027-01-01T18:06:28Z",
   "apk": {
-    "version_code": 71,
+    "version_code": 72,
     "min_recommended_code": 65,
-    "version_name": "6.1.11",
+    "version_name": "6.1.12",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_size_bytes": 624491066,
-    "full_offline_sha256": "ee2951adb54b136ac419a4afe410e7e47f7779d313d7a83c54a74498b5336648",
+    "full_offline_sha256": "b8b0ac9df9cf91a03155b6d833fe11bb7abadf9d49d580059f4124fbaba602de",
     "size_bytes": 5364219,
-    "sha256": "a63c86c8abfb9713858d356cfe1eb77118e5fbf96f36912f7a079b65849f9971",
-    "notes": "完整對齊繁簡經節／參讀跨篇解析、晨興全路徑來源展開、共讀標記保護、Mac 離線 PDF 匯入與快取安全標頭"
+    "sha256": "aa0e2d160541dd8fe9eec6f4562bf79c36bb211baec63f249cd9b1b854a812ce",
+    "notes": "完整對齊繁簡經節／參讀防回溯解析、SVG 嚴格白名單防護、晨興全路徑來源展開、共讀標記保護、Mac 離線 PDF 匯入與快取安全標頭"
   },
   "web": {
-    "version": "6.1.11",
-    "build": 6022,
+    "version": "6.1.12",
+    "build": 6023,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "5e55988301e434bbf936a8ca39c489b0a53151f280bc39f2ad0ff62087376b60",
-    "html_size": 2484782,
+    "html_sha256": "fb11183bd80aacbeb9dd30874cd5a8291687bc5bfb24e2a8f62135d0ff941c8a",
+    "html_size": 2486353,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "完整對齊繁簡經節／參讀跨篇解析、晨興全路徑來源展開、共讀標記保護、Mac 離線 PDF 匯入與快取安全標頭"
+    "notes": "完整對齊繁簡經節／參讀防回溯解析、SVG 嚴格白名單防護、晨興全路徑來源展開、共讀標記保護、Mac 離線 PDF 匯入與快取安全標頭"
   },
   "patches": [
     {
