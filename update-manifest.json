@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T13:12:21Z",
+  "updated_at": "2027-01-01T13:22:25Z",
   "apk": {
     "version_code": 64,
     "min_recommended_code": 61,
@@ -10,18 +10,18 @@
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_size_bytes": 624466490,
-    "full_offline_sha256": "2f7dc0331df7de612bb08a9705894ae0a908d9f0a68e56e09a5343bd1d9ac15a",
+    "full_offline_sha256": "14c21663a9615ef07f7862e033a453fafea7acaa596f178308ebf90f6440034f",
     "size_bytes": 5339643,
-    "sha256": "35bee58cb989e8abe2b782b2c36b6f50b6e78bff4c9d78b1ef47580529e3e506",
+    "sha256": "2933248356bfe795c6a9a3ee010a0e97c33d9ec58ba992ee339fcbad32992ef9",
     "notes": "全面升級「共讀分享」與「聚會共讀包」：支援螢光筆重點標示與禱讀問題入 PDF、詩歌附印簡譜／五線譜與試聽連結、福音原圖入 PDF、書報一鍵附錄引經、多份命名共讀包雲端同步及全平台細節修復"
   },
   "web": {
     "version": "6.1.4",
-    "build": 6014,
+    "build": 6015,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "d6d3d8c65e495d21b72ab89e5e4926e70a487f4c9b8acc968b24cd95006d90e2",
-    "html_size": 2400567,
+    "html_sha256": "d77c7c05e77867b30806301d50fd560d3bb0094b22c4ffad69567355ce2d8901",
+    "html_size": 2401768,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
