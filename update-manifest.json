@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T05:41:11Z",
+  "updated_at": "2027-01-01T08:29:26Z",
   "apk": {
-    "version_code": 61,
+    "version_code": 62,
     "min_recommended_code": 61,
-    "version_name": "6.1.1",
+    "version_name": "6.1.2",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624400954,
-    "full_offline_sha256": "a1c94fa54b6f7e0cbb3c8145da6819834d23b05c216aa275d27d00891dec01d2",
-    "size_bytes": 5274107,
-    "sha256": "230ae845b8299279040019de0c768558190baafef9faa7346d785bc86b72b6db",
-    "notes": "v6.1.1 全面升級：支援所有繁體／港台異體字與書房繁正字雙向全庫搜尋及精準高亮（才↔纔、預↔豫、夠↔彀、軟↔輭、警醒↔儆醒、提醒↔題醒、唯一↔惟一、什麼↔甚麼等）與系統細節完美打磨"
+    "full_offline_size_bytes": 624409146,
+    "full_offline_sha256": "8ce0d7ad30edde43ab38c703aa0b40d1bab39d6d73cd37d318a6cca2b7b5ffcb",
+    "size_bytes": 5282299,
+    "sha256": "6d391e3581574dc44671510b65fbd11c8218ed1b23d88bccc9d0c9691988e885",
+    "notes": "全方位極致完善：全引擎異體字零差異檢索、廿卅卌與約一經節精準解析、詩歌分頁與和弦跳節高亮修復、圖卡多節中英與暗色對比優化、快閃免登雲端書庫與小工具完善"
   },
   "web": {
-    "version": "6.1.1",
-    "build": 6011,
+    "version": "6.1.2",
+    "build": 6012,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "cd085d33defa5e2aea2556410861c10b7bb2d2bc26e23656d827279edfeb037f",
-    "html_size": 2156063,
+    "html_sha256": "19f8ef7354915369ccd82c4e77157998f6b9140adb6b51776387fdd0dd9bb545",
+    "html_size": 2180358,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "v6.1.1 全面升級：支援所有繁體／港台異體字與書房繁正字雙向全庫搜尋及精準高亮（才↔纔、預↔豫、夠↔彀、軟↔輭、警醒↔儆醒、提醒↔題醒、唯一↔惟一、什麼↔甚麼等）與系統細節完美打磨"
+    "notes": "全方位極致完善：全引擎異體字零差異檢索、廿卅卌與約一經節精準解析、詩歌分頁與和弦跳節高亮修復、圖卡多節中英與暗色對比優化、快閃免登雲端書庫與小工具完善"
   },
   "patches": [
     {
