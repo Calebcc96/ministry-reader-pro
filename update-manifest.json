@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T05:35:00Z",
+  "updated_at": "2027-01-01T05:41:11Z",
   "apk": {
     "version_code": 61,
     "min_recommended_code": 61,
@@ -10,9 +10,9 @@
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_size_bytes": 624400954,
-    "full_offline_sha256": "8af9abf301aeb04a9255bc3fec191d302cd7df2c2fa318ec49b3b68c8ec14782",
+    "full_offline_sha256": "a1c94fa54b6f7e0cbb3c8145da6819834d23b05c216aa275d27d00891dec01d2",
     "size_bytes": 5274107,
-    "sha256": "61440d2f36e12f7836441f4eae04e1bf211351fd1388a34ac89821a9fb23b04d",
+    "sha256": "230ae845b8299279040019de0c768558190baafef9faa7346d785bc86b72b6db",
     "notes": "v6.1.1 全面升級：支援所有繁體／港台異體字與書房繁正字雙向全庫搜尋及精準高亮（才↔纔、預↔豫、夠↔彀、軟↔輭、警醒↔儆醒、提醒↔題醒、唯一↔惟一、什麼↔甚麼等）與系統細節完美打磨"
   },
   "web": {
@@ -20,8 +20,8 @@
     "build": 6011,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "784f396521fd95f66b142fb724764434def9fded85f9112b3abe3265ff9b1147",
-    "html_size": 2156033,
+    "html_sha256": "cd085d33defa5e2aea2556410861c10b7bb2d2bc26e23656d827279edfeb037f",
+    "html_size": 2156063,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
