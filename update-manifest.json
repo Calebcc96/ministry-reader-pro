@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T17:25:45Z",
+  "updated_at": "2027-01-01T17:34:58Z",
   "apk": {
-    "version_code": 69,
+    "version_code": 70,
     "min_recommended_code": 65,
-    "version_name": "6.1.9",
+    "version_name": "6.1.10",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_size_bytes": 624491066,
-    "full_offline_sha256": "8e549a721e479d2cdda809a59e38b998e2b43f0e933b253915103da92bef2392",
+    "full_offline_sha256": "c402aa36be02d67119c6c2e85e68b4662463737345160fee0c859a7d2d8741d4",
     "size_bytes": 5364219,
-    "sha256": "420c55d3b742a1a94f1a0e794fd8447af45203e0de4063d2b6f659a74f210e39",
-    "notes": "精修經文／參讀繁簡與跨篇範圍解析、共讀分享標記保護、Mac 離線 PDF 匯入與伺服器快取安全標頭"
+    "sha256": "f8c2c02056230a37faee4248051f7c4a690058538b8d61066a769fd2b1965672",
+    "notes": "完整對齊繁簡經節／參讀跨篇解析、共讀分享標記保護、Mac 離線 PDF 匯入與快取安全標頭"
   },
   "web": {
-    "version": "6.1.9",
-    "build": 6020,
+    "version": "6.1.10",
+    "build": 6021,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "1397eae885c4c1a16c6cce393df363ebca65269b109924bf3579f185adb485c9",
-    "html_size": 2482788,
+    "html_sha256": "116ebea5443942990560ec510ead88f78da6731531847a98088e0ff3181af102",
+    "html_size": 2483287,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "精修經文／參讀繁簡與跨篇範圍解析、共讀分享標記保護、Mac 離線 PDF 匯入與伺服器快取安全標頭"
+    "notes": "完整對齊繁簡經節／參讀跨篇解析、共讀分享標記保護、Mac 離線 PDF 匯入與快取安全標頭"
   },
   "patches": [
     {
