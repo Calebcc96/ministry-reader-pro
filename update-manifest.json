@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T14:08:47Z",
+  "updated_at": "2027-01-01T15:00:32Z",
   "apk": {
-    "version_code": 65,
+    "version_code": 66,
     "min_recommended_code": 65,
-    "version_name": "6.1.5",
+    "version_name": "6.1.6",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624478778,
-    "full_offline_sha256": "382defa3f3bf92597a2d0a2bab633489ee14e436420eefb1f22cfe54a010efda",
-    "size_bytes": 5351931,
-    "sha256": "307686ecf3efb480c85ad5e080eb65dee5dddd44b5365ed02eaa55bbabc2168c",
-    "notes": "新增舊版 App 免更新雲端 PDF 直出通道與視窗內一鍵升級按鈕、完善 PDF 精準重點標示與簡譜延音線／五線譜自動分行、聖經金句複製與圖卡簡繁細節、區網同步共讀包及深色模式與 iOS 動態島優化"
+    "full_offline_size_bytes": 624482874,
+    "full_offline_sha256": "545ff2db7755c348f6b143312c62dcfa17f5097d07ad7a9976b72ca76c6c2409",
+    "size_bytes": 5356027,
+    "sha256": "96cc578d9090647031b754855352d32a2452d73950ea76f82408405468815f92",
+    "notes": "修復職事書報綱目排版：大中小細點與文字同行緊湊對齊、支援書報大點快速跳轉與共讀分享階層縮排"
   },
   "web": {
-    "version": "6.1.5",
-    "build": 6016,
+    "version": "6.1.6",
+    "build": 6017,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "4ee7089e936a0e2a06d5c365a9f2a5246ee7d81ffe8df4db08331c33a82d38a8",
-    "html_size": 2434482,
+    "html_sha256": "dc81f1cc1ad0abd9826346c8f6fb5c5027810fd749b98cb307968b4a312e5068",
+    "html_size": 2453509,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "新增舊版 App 免更新雲端 PDF 直出通道與視窗內一鍵升級按鈕、完善 PDF 精準重點標示與簡譜延音線／五線譜自動分行、聖經金句複製與圖卡簡繁細節、區網同步共讀包及深色模式與 iOS 動態島優化"
+    "notes": "修復職事書報綱目排版：大中小細點與文字同行緊湊對齊、支援書報大點快速跳轉與共讀分享階層縮排"
   },
   "patches": [
     {
