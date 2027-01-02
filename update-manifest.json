@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-02T10:43:41Z",
+  "updated_at": "2027-01-02T11:11:25Z",
   "apk": {
-    "version_code": 81,
+    "version_code": 82,
     "min_recommended_code": 65,
-    "version_name": "6.1.19",
+    "version_name": "6.1.20",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624654906,
-    "full_offline_sha256": "afbea338ea4d7f040373d77653af0c4651b11cb8e294344b3a318c57a80f756d",
-    "size_bytes": 5528059,
-    "sha256": "6ea38e2aab0bd8464b6bb9657921956ffac3db7ce2c1fa80899a5f0c583cf6be",
-    "notes": "新增主恢復詩歌 v2 雙軌索引（2,953 首・YouTube + SoundCloud 原唱與純音樂雙引擎內嵌）；全面補齊英文模式設置與閱讀器介面英文化"
+    "full_offline_size_bytes": 624659002,
+    "full_offline_sha256": "8ace4a7a042fed16b9e1754f5a0d4361170095a9d3de7f89086343d110552da9",
+    "size_bytes": 5532155,
+    "sha256": "dc7ff88fd3a3185fe774c0c3fa13b367618cb3140b17132533bed6988841a060",
+    "notes": "修正 iOS 5 分鐘快閃連結「加入主畫面」免 Google 登入直達閱讀器；補齊英文模式續讀列、首次離線提示列與離線下載中心英文化"
   },
   "web": {
-    "version": "6.1.19",
-    "build": 6032,
+    "version": "6.1.20",
+    "build": 6033,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "ffdbd192d314550440efd2964fb03bcf671cd6604c3187218fa4ad8c4c446b1e",
-    "html_size": 2809637,
+    "html_sha256": "02e50db3ce4d6345adcd9419fc8d0df247320ea972e51b6ed1e7a65f41847d6f",
+    "html_size": 2830353,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "新增主恢復詩歌 v2 雙軌索引（2,953 首・YouTube + SoundCloud 原唱與純音樂雙引擎內嵌）；全面補齊英文模式設置與閱讀器介面英文化"
+    "notes": "修正 iOS 5 分鐘快閃連結「加入主畫面」免 Google 登入直達閱讀器；補齊英文模式續讀列、首次離線提示列與離線下載中心英文化"
   },
   "patches": [
     {
