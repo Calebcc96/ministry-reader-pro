@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-02T03:19:11Z",
+  "updated_at": "2027-01-02T05:02:55Z",
   "apk": {
-    "version_code": 77,
+    "version_code": 78,
     "min_recommended_code": 65,
-    "version_name": "6.1.16",
+    "version_name": "6.1.17",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624507450,
-    "full_offline_sha256": "8c06f7b10e21f3b7fe2f8c4d1b09c6eaeaec40c81032ea49a14dfd22ae238623",
-    "size_bytes": 5380603,
-    "sha256": "7db84b9465de15b420a532297fded7d4524b99b3c4b58e0298c105c5c8b62e79",
-    "notes": "圖卡多款模板、署名開關與字數自適應尺寸；全面修復跨平台朗讀／有聲書／詩歌音訊；介面按鍵精簡整合"
+    "full_offline_size_bytes": 624532026,
+    "full_offline_sha256": "799fa226161e4e2416e24a13a0eda2dc3dff0b1d163445d5786bbea74f570b87",
+    "size_bytes": 5405179,
+    "sha256": "425f3c722e977f950d799987e375efabb491258064e88e3cf26e10460a0172b4",
+    "notes": "圖卡移除頂部菱形並升級四款精緻無菱形版型；全面修復詩歌小調／延長號／學唱、共讀英文問號、簡繁搜尋、聖經地圖離線讀取與跨平台穩定性優化"
   },
   "web": {
-    "version": "6.1.16",
-    "build": 6028,
+    "version": "6.1.17",
+    "build": 6029,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "0cacf9afa1c4e6a4284f7cf97b3182cc2ecd91d08570e887bf83ca5c3cc9f4ab",
-    "html_size": 2555893,
+    "html_sha256": "802bdb98aa3ca823c7baec057f72fd2c43c2101e1c733bc59c13703f0af8b32c",
+    "html_size": 2636661,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "圖卡多款模板、署名開關與字數自適應尺寸；全面修復跨平台朗讀／有聲書／詩歌音訊；介面按鍵精簡整合"
+    "notes": "圖卡移除頂部菱形並升級四款精緻無菱形版型；全面修復詩歌小調／延長號／學唱、共讀英文問號、簡繁搜尋、聖經地圖離線讀取與跨平台穩定性優化"
   },
   "patches": [
     {
