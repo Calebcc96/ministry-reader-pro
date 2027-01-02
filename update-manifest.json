@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-02T02:13:29Z",
+  "updated_at": "2027-01-02T03:09:20Z",
   "apk": {
-    "version_code": 75,
+    "version_code": 76,
     "min_recommended_code": 65,
-    "version_name": "6.1.15",
+    "version_name": "6.1.16",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624495162,
-    "full_offline_sha256": "a7fe086540787d46497e4d42a14711e53247dea1ea1ad76b2e1c0126182a39cc",
-    "size_bytes": 5368315,
-    "sha256": "50a6b0e1749a33486a977122b24047a4760c57074693e05dea2196b629039308",
-    "notes": "晨興每日綱目支援一鍵收合與展開（跨日記憶狀態、點大點自動展開、深色與翻頁模式適配）"
+    "full_offline_size_bytes": 624507450,
+    "full_offline_sha256": "cea033794a833286399aca5166c7e3abfe8d93066e8e34c47fb4b4a7b2cc084f",
+    "size_bytes": 5380603,
+    "sha256": "6920fbdf07dddd2d5db98ad63b81b89e2f9020d9eb9da1c2259a8692201445aa",
+    "notes": "圖卡多款模板、署名開關與字數自適應尺寸；全面修復跨平台朗讀／有聲書／詩歌音訊；介面按鍵精簡整合"
   },
   "web": {
-    "version": "6.1.15",
-    "build": 6026,
+    "version": "6.1.16",
+    "build": 6027,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "e20b2f7bbc65c0068f08276d4ce7860dc76adf5be448458e7bad5bb7c9f92797",
-    "html_size": 2507821,
+    "html_sha256": "06f69cbb833748d35d8f11845384f78a92a4e79a3cd052d51a402a7c7d86d6e3",
+    "html_size": 2555219,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "晨興每日綱目支援一鍵收合與展開（跨日記憶狀態、點大點自動展開、深色與翻頁模式適配）"
+    "notes": "圖卡多款模板、署名開關與字數自適應尺寸；全面修復跨平台朗讀／有聲書／詩歌音訊；介面按鍵精簡整合"
   },
   "patches": [
     {
