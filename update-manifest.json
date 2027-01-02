@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-02T11:11:25Z",
+  "updated_at": "2027-01-02T13:55:59Z",
   "apk": {
-    "version_code": 82,
+    "version_code": 83,
     "min_recommended_code": 65,
-    "version_name": "6.1.20",
+    "version_name": "6.1.21",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624659002,
-    "full_offline_sha256": "8ace4a7a042fed16b9e1754f5a0d4361170095a9d3de7f89086343d110552da9",
-    "size_bytes": 5532155,
-    "sha256": "dc7ff88fd3a3185fe774c0c3fa13b367618cb3140b17132533bed6988841a060",
-    "notes": "修正 iOS 5 分鐘快閃連結「加入主畫面」免 Google 登入直達閱讀器；補齊英文模式續讀列、首次離線提示列與離線下載中心英文化"
+    "full_offline_size_bytes": 624663098,
+    "full_offline_sha256": "b28907a848f4412d4a7465fecd743eff5c6be1752fa94334f18642ae2e15beb0",
+    "size_bytes": 5536251,
+    "sha256": "2cd431e7ad7dbd8cbd2be4c67c1dd34fa615af745285fefcdfc38702fbf775c5",
+    "notes": "新增全套66卷英文生命讀經（1,984篇）、2026感恩節與2025冬季詩歌等雙語晨興及2021-2026英文篇題；全面修復中英切換與系統臭蟲"
   },
   "web": {
-    "version": "6.1.20",
-    "build": 6033,
+    "version": "6.1.21",
+    "build": 6034,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "02e50db3ce4d6345adcd9419fc8d0df247320ea972e51b6ed1e7a65f41847d6f",
-    "html_size": 2830353,
+    "html_sha256": "8e26cfd60dbe610c53df150fdbc5d6194bc06d59c38d92272489eb0ea97c7d53",
+    "html_size": 2842663,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "修正 iOS 5 分鐘快閃連結「加入主畫面」免 Google 登入直達閱讀器；補齊英文模式續讀列、首次離線提示列與離線下載中心英文化"
+    "notes": "新增全套66卷英文生命讀經（1,984篇）、2026感恩節與2025冬季詩歌等雙語晨興及2021-2026英文篇題；全面修復中英切換與系統臭蟲"
   },
   "patches": [
     {
@@ -540,6 +540,440 @@
       "url": "https://ministry-library.cloud.run/static/patches/patch_v618-7cth-en-p9_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
       "sha256": "1786d5e76f65b96bbce4b162859dde964551ca9a337f9fde8af30543ac26ddab",
       "size_bytes": 2005348,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p1",
+      "version": 1,
+      "title": "英文生命讀經 1/21",
+      "file": "patch_v621-ls-en-p1_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p1_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "d0777e305c99a0a372272fc19719d7282a6de2f5fd930765a1792de21ce239b1",
+      "size_bytes": 1945939,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p2",
+      "version": 1,
+      "title": "英文生命讀經 2/21",
+      "file": "patch_v621-ls-en-p2_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p2_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "7f75ef0f36d789cc9d9593ec8839c00d29891a69f9da9ab77780916ea6a44b4f",
+      "size_bytes": 1972026,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p3",
+      "version": 1,
+      "title": "英文生命讀經 3/21",
+      "file": "patch_v621-ls-en-p3_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p3_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "7cf329a00b1dcacbfd26e060b23fc51ab606b2ef72e046e3a82cb3560f8908e2",
+      "size_bytes": 1919971,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p4",
+      "version": 1,
+      "title": "英文生命讀經 4/21",
+      "file": "patch_v621-ls-en-p4_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p4_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "32b42c6ff55259ecc63aae76ee487e2037de950d3a983ffc97eab4dd7584209f",
+      "size_bytes": 1857517,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p5",
+      "version": 1,
+      "title": "英文生命讀經 5/21",
+      "file": "patch_v621-ls-en-p5_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p5_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "3fb73fe9578b9472a0c5bbe32ec02dadf52a73542d290f689f64bf202da8f3c5",
+      "size_bytes": 1770082,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p6",
+      "version": 1,
+      "title": "英文生命讀經 6/21",
+      "file": "patch_v621-ls-en-p6_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p6_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "e8dd8a1ab61e43ea7ce39bcba9b01025b56a8e6e68847fd3bda824d404384abf",
+      "size_bytes": 1761395,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p7",
+      "version": 1,
+      "title": "英文生命讀經 7/21",
+      "file": "patch_v621-ls-en-p7_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p7_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "c83ab71c54798b5cece729566acdd223e97fb3c483b7b3c74ba7f432d64d6cbe",
+      "size_bytes": 1869263,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p8",
+      "version": 1,
+      "title": "英文生命讀經 8/21",
+      "file": "patch_v621-ls-en-p8_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p8_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "ed8cb23e5ba609d8ecc4799eaf6474cd1917316b10cc2267be95e9dac2a5303e",
+      "size_bytes": 1837421,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p9",
+      "version": 1,
+      "title": "英文生命讀經 9/21",
+      "file": "patch_v621-ls-en-p9_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p9_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "8ff96da197842fd28d6b62f430138a26cf1c0c76a022928167cf3001ae3d5df5",
+      "size_bytes": 1806832,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p10",
+      "version": 1,
+      "title": "英文生命讀經 10/21",
+      "file": "patch_v621-ls-en-p10_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p10_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "789cdef9e014b070f4fdef74fdfd3e0e99d7f54137567f82bb9277d3179b9cbe",
+      "size_bytes": 1867456,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p11",
+      "version": 1,
+      "title": "英文生命讀經 11/21",
+      "file": "patch_v621-ls-en-p11_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p11_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "d46dc3718d8ab2b7dc2fc6c3a970885370c4ff3158c9007dfa197c3fe6158b73",
+      "size_bytes": 1881467,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p12",
+      "version": 1,
+      "title": "英文生命讀經 12/21",
+      "file": "patch_v621-ls-en-p12_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p12_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "4363e57a56bd74eaae10870033728b6f608af624864d08e852657433c6c8bb00",
+      "size_bytes": 1864045,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p13",
+      "version": 1,
+      "title": "英文生命讀經 13/21",
+      "file": "patch_v621-ls-en-p13_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p13_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "7cbace9ab65568255e0d879b23620b2ec8bde7ceaacdca36fe0ed4de1691f9a7",
+      "size_bytes": 1881644,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p14",
+      "version": 1,
+      "title": "英文生命讀經 14/21",
+      "file": "patch_v621-ls-en-p14_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p14_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "f22496d64174497aa2fc24aa1ed3912c07644a03943e65dec0392dd9e3eb3192",
+      "size_bytes": 1859846,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p15",
+      "version": 1,
+      "title": "英文生命讀經 15/21",
+      "file": "patch_v621-ls-en-p15_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p15_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "61aeb5dfe45834b63bfb7d4629e469f7bda2ea9a94fd8c44bd76901b8d5a5851",
+      "size_bytes": 1832589,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p16",
+      "version": 1,
+      "title": "英文生命讀經 16/21",
+      "file": "patch_v621-ls-en-p16_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p16_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "e150620f89a8005a6473419000654e2d35a51363f6dea3c1789695a698cd846e",
+      "size_bytes": 1841000,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p17",
+      "version": 1,
+      "title": "英文生命讀經 17/21",
+      "file": "patch_v621-ls-en-p17_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p17_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "e14288f3e41e679ba7964e80b787599dcb078c99ff3d6b7b086fe9c0bd0ddd95",
+      "size_bytes": 1856903,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p18",
+      "version": 1,
+      "title": "英文生命讀經 18/21",
+      "file": "patch_v621-ls-en-p18_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p18_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "e52efe5e97e6c2091ec9928e899d7ba7f8f20d648a056efaf7dc68fe9133ef72",
+      "size_bytes": 1868084,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p19",
+      "version": 1,
+      "title": "英文生命讀經 19/21",
+      "file": "patch_v621-ls-en-p19_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p19_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "d586159a25a7d6fe6d80bb222087daa038f4a7cff00cacc4dc8db1a92e71e4ed",
+      "size_bytes": 1870920,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p20",
+      "version": 1,
+      "title": "英文生命讀經 20/21",
+      "file": "patch_v621-ls-en-p20_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p20_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "bbe615cfe97881ed616ddd8355aaf8a232e7328e56c238f11eb7498d46663f21",
+      "size_bytes": 1800746,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-ls-en-p21",
+      "version": 1,
+      "title": "英文生命讀經 21/21",
+      "file": "patch_v621-ls-en-p21_v1.json.gz",
+      "packs": [
+        "lifestudy"
+      ],
+      "settles_since_ms": 1798894762808,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-ls-en-p21_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "f616250a2db2ba98b172b7d2035af8e3f83ccd43864446ba9a5cd568390e59e9",
+      "size_bytes": 1201910,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-7cth-en-p1",
+      "version": 1,
+      "title": "晨興聖言英文補齊 1/4",
+      "file": "patch_v621-7cth-en-p1_v1.json.gz",
+      "packs": [
+        "7cth_1",
+        "7cth_2",
+        "7cth_3",
+        "7cth_index"
+      ],
+      "settles_since_ms": 1798895786399,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-7cth-en-p1_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "fa126e4a2a948682b238eecae30c654e2b35a68e294f3120d2da06bad79ff307",
+      "size_bytes": 1656768,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-7cth-en-p2",
+      "version": 1,
+      "title": "晨興聖言英文補齊 2/4",
+      "file": "patch_v621-7cth-en-p2_v1.json.gz",
+      "packs": [
+        "7cth_1",
+        "7cth_2",
+        "7cth_3",
+        "7cth_index"
+      ],
+      "settles_since_ms": 1798895786399,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-7cth-en-p2_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "4e2a21cd5fe29e78e669e133a9712ba155d4a36b2b1850ea808e69dc1889071d",
+      "size_bytes": 1727955,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-7cth-en-p3",
+      "version": 1,
+      "title": "晨興聖言英文補齊 3/4",
+      "file": "patch_v621-7cth-en-p3_v1.json.gz",
+      "packs": [
+        "7cth_1",
+        "7cth_2",
+        "7cth_3",
+        "7cth_index"
+      ],
+      "settles_since_ms": 1798895786399,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-7cth-en-p3_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "9c0294e18c7f7af13e3e99e559a8c7aa241385a898f392f54954dfdd84bf4ae8",
+      "size_bytes": 1805794,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-7cth-en-p4",
+      "version": 1,
+      "title": "晨興聖言英文補齊 4/4",
+      "file": "patch_v621-7cth-en-p4_v1.json.gz",
+      "packs": [
+        "7cth_1",
+        "7cth_2",
+        "7cth_3",
+        "7cth_index"
+      ],
+      "settles_since_ms": 1798895786399,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-7cth-en-p4_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "78910eaf3ff58c4e3b4df2dfb95abda38ee500492d5f44b6d1c04d4ea661de24",
+      "size_bytes": 641285,
+      "min_apk_code": 23,
+      "max_apk_code": 0,
+      "always_apply": true
+    },
+    {
+      "id": "v621-data-fixes",
+      "version": 1,
+      "title": "書庫內容與註解校對",
+      "file": "patch_v621-data-fixes_v1.json.gz",
+      "packs": [
+        "7cth_1",
+        "7cth_2",
+        "7cth_3",
+        "7cth_index",
+        "bible",
+        "others_1",
+        "others_2"
+      ],
+      "settles_since_ms": 1798895786399,
+      "url": "https://ministry-library.cloud.run/static/patches/patch_v621-data-fixes_v1.json.gz?ota_bridge=6ede1bd6bc0006e3151e19ae",
+      "sha256": "b46c81140437ce4ae82e139b9e8b896190474ffc72dac59d94989ee3966912d9",
+      "size_bytes": 1198927,
       "min_apk_code": 23,
       "max_apk_code": 0,
       "always_apply": true
