@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-02T09:34:25Z",
+  "updated_at": "2027-01-02T10:43:41Z",
   "apk": {
-    "version_code": 80,
+    "version_code": 81,
     "min_recommended_code": 65,
-    "version_name": "6.1.18",
+    "version_name": "6.1.19",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624560698,
-    "full_offline_sha256": "f2d7a8b2ccf2e0f47dc2af70cb8ade3b132effdfea6e41c6415a662e5bffd1b0",
-    "size_bytes": 5433851,
-    "sha256": "0541149f1a9b1e0e5cdcd53ced844eaf651bcaadee06060433262586620eb708",
-    "notes": "語音朗讀新增點字即讀、駕車黑屏熄Mon連播與聚會防誤觸靜音保護；全面補齊晨興聖言英文版與純英文介面"
+    "full_offline_size_bytes": 624654906,
+    "full_offline_sha256": "afbea338ea4d7f040373d77653af0c4651b11cb8e294344b3a318c57a80f756d",
+    "size_bytes": 5528059,
+    "sha256": "6ea38e2aab0bd8464b6bb9657921956ffac3db7ce2c1fa80899a5f0c583cf6be",
+    "notes": "新增主恢復詩歌 v2 雙軌索引（2,953 首・YouTube + SoundCloud 原唱與純音樂雙引擎內嵌）；全面補齊英文模式設置與閱讀器介面英文化"
   },
   "web": {
-    "version": "6.1.18",
-    "build": 6031,
+    "version": "6.1.19",
+    "build": 6032,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "4dd17469ca39613428ff872920f0714545ccbe1fe96446c6a7825cb3e1b8e804",
-    "html_size": 2746254,
+    "html_sha256": "ffdbd192d314550440efd2964fb03bcf671cd6604c3187218fa4ad8c4c446b1e",
+    "html_size": 2809637,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "語音朗讀新增點字即讀、駕車黑屏熄Mon連播與聚會防誤觸靜音保護；全面補齊晨興聖言英文版與純英文介面"
+    "notes": "新增主恢復詩歌 v2 雙軌索引（2,953 首・YouTube + SoundCloud 原唱與純音樂雙引擎內嵌）；全面補齊英文模式設置與閱讀器介面英文化"
   },
   "patches": [
     {
