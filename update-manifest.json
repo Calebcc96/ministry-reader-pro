@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-02T14:06:45Z",
+  "updated_at": "2027-01-02T15:10:24Z",
   "apk": {
-    "version_code": 84,
+    "version_code": 85,
     "min_recommended_code": 65,
-    "version_name": "6.1.21",
+    "version_name": "6.1.22",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624663098,
-    "full_offline_sha256": "5d442355bc49d7938c7f614ac7cc5f363dfef4d20841778e0ebcd3f598dd3268",
-    "size_bytes": 5536251,
-    "sha256": "4ffe26eef153994fdbe3f9ddfa50bf4fe9a9fe22d1937d77a5edc8f2e548c453",
-    "notes": "新增全套66卷英文生命讀經（1,984篇）、2026感恩節與2025冬季詩歌等雙語晨興及2021-2026英文篇題；全面修復中英切換與系統臭蟲"
+    "full_offline_size_bytes": 624679482,
+    "full_offline_sha256": "a567509a4995ceafb3283b9cc053ef3c1d53658f37fe0e6d319f8bcca5632ed3",
+    "size_bytes": 5552635,
+    "sha256": "ddcc273617566269384eb19b5d8bb6d8fa59be1031430ea6823c4598384f1ca6",
+    "notes": "新增多組別閱讀進度管理（支援自訂改名、同書不同進度、鎖定進度）與 QR Code 跨用戶即時共讀同步"
   },
   "web": {
-    "version": "6.1.21",
-    "build": 6035,
+    "version": "6.1.22",
+    "build": 6036,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "08355c42d79838a932af6d4fd3edc97eadf5183851d6dfc1b7ff672075988377",
-    "html_size": 2842720,
+    "html_sha256": "dd02390c0decedfad08d004c335c7927b52ff96f122c63d037384067b1e7bf4b",
+    "html_size": 2915654,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "新增全套66卷英文生命讀經（1,984篇）、2026感恩節與2025冬季詩歌等雙語晨興及2021-2026英文篇題；全面修復中英切換與系統臭蟲"
+    "notes": "新增多組別閱讀進度管理（支援自訂改名、同書不同進度、鎖定進度）與 QR Code 跨用戶即時共讀同步"
   },
   "patches": [
     {
