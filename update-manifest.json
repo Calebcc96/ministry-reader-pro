@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-02T09:20:49Z",
+  "updated_at": "2027-01-02T09:34:25Z",
   "apk": {
     "version_code": 80,
     "min_recommended_code": 65,
@@ -10,9 +10,9 @@
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_size_bytes": 624560698,
-    "full_offline_sha256": "767541d1ea0ced42cd084c6468c7776bd879fc2ec3d7f85dcae80b4ee6e1f4ae",
+    "full_offline_sha256": "f2d7a8b2ccf2e0f47dc2af70cb8ade3b132effdfea6e41c6415a662e5bffd1b0",
     "size_bytes": 5433851,
-    "sha256": "4442f43dc2032950fcfce601df2df02f95828ab613a22e734a239b39a7372ba7",
+    "sha256": "0541149f1a9b1e0e5cdcd53ced844eaf651bcaadee06060433262586620eb708",
     "notes": "語音朗讀新增點字即讀、駕車黑屏熄Mon連播與聚會防誤觸靜音保護；全面補齊晨興聖言英文版與純英文介面"
   },
   "web": {
@@ -20,8 +20,8 @@
     "build": 6031,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "614a33feb8802b004c0454cb5e0c488de342c596908b89c76e20850a17468ddf",
-    "html_size": 2744210,
+    "html_sha256": "4dd17469ca39613428ff872920f0714545ccbe1fe96446c6a7825cb3e1b8e804",
+    "html_size": 2746254,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
