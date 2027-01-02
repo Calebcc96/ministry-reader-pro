@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-02T15:26:23Z",
+  "updated_at": "2027-01-02T18:21:24Z",
   "apk": {
-    "version_code": 85,
+    "version_code": 86,
     "min_recommended_code": 65,
-    "version_name": "6.1.22",
+    "version_name": "6.1.23",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
-    "full_offline_size_bytes": 624683578,
-    "full_offline_sha256": "ffa7d30070b4fbe818cef47a4280fce3d5ede8441adfd8b10e571c844c06e1a8",
-    "size_bytes": 5556731,
-    "sha256": "30afbe220357c390e903572ca15bcbe215d72063bd48830430e9dedce16b6f8c",
-    "notes": "新增多組別閱讀進度管理（支援自訂改名、同書不同進度、鎖定進度）與 QR Code 跨用戶即時共讀同步"
+    "full_offline_size_bytes": 624704058,
+    "full_offline_sha256": "264313c62a97c6fd49293067de51a1bd816d3c41f45d6bf47b1257d2aaa2963f",
+    "size_bytes": 5577211,
+    "sha256": "46e03cade10559be725228316a126949726e9b1f32ed073351a633be89c7ff4c",
+    "notes": "新增手機與 iPad 掃一次 QR 永久雙向自動同步劃線、筆記、書籤與進度（支援刪除與改色同步）"
   },
   "web": {
-    "version": "6.1.22",
-    "build": 6037,
+    "version": "6.1.23",
+    "build": 6038,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "30fe00dfcc5ecff92f01f4d9e4c7df579c91a7513f183e52724baefdaae0d984",
-    "html_size": 2925819,
+    "html_sha256": "3ab4c6454551718fcf13bbb2c4abfb846d3fe12e43955beffca8793834d13f72",
+    "html_size": 3027251,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "新增多組別閱讀進度管理（支援自訂改名、同書不同進度、鎖定進度）與 QR Code 跨用戶即時共讀同步"
+    "notes": "新增手機與 iPad 掃一次 QR 永久雙向自動同步劃線、筆記、書籤與進度（支援刪除與改色同步）"
   },
   "patches": [
     {
