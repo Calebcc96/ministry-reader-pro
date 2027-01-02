@@ -1,31 +1,31 @@
 {
   "schema": 2,
-  "updated_at": "2027-01-01T18:16:57Z",
+  "updated_at": "2027-01-02T01:16:42Z",
   "apk": {
-    "version_code": 73,
+    "version_code": 74,
     "min_recommended_code": 65,
-    "version_name": "6.1.13",
+    "version_name": "6.1.14",
     "url": "https://ministry-library.cloud.run/MinistryReader-Lite.apk?ota_bridge=fba34ce9f0d32c95786e03f2",
     "fallback_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_drive_url": "https://drive.usercontent.google.com/download?id=1dqz4T0dteS3OeCtMnXJPzY-8mar2Axfc&export=download&confirm=t",
     "full_offline_size_bytes": 624491066,
-    "full_offline_sha256": "bec9bd335368b8ea6015552ce7aafb75dfde9193fa1482bf368bcbbef4d83460",
+    "full_offline_sha256": "be6ae720c7b7f546489fad1730a81341dc673f8790c7c96656ba5ed4cf9641c7",
     "size_bytes": 5364219,
-    "sha256": "bb65aa456b784b9073a02401d2ffffe5df90c647b87ad211cc09cc301682ae48",
-    "notes": "完整對齊繁簡經節／參讀零回溯解析、SVG 嚴格白名單與 CSS 轉義防護、晨興全路徑來源展開、共讀標記保護、Mac 離線 PDF 匯入與快取安全標頭"
+    "sha256": "9f5c4df0108331809eaed6bf20523087a17d6a7bc389659105ee887141a51b86",
+    "notes": "修復共讀分享段落裁剪勾選時自動跳回頂端問題；晨興分享真正分開綱目與每日晨興（並提供可選附當日綱目）"
   },
   "web": {
-    "version": "6.1.13",
-    "build": 6024,
+    "version": "6.1.14",
+    "build": 6025,
     "min_apk_code": 23,
     "html_url": "https://ministry-library.cloud.run/ota/index.html?ota_bridge=30509b3000f1b5c4ecce85fa",
-    "html_sha256": "c9bfcc2f7d3f643171f9d44cd4f6c1b37069bf8b89116e3f2f78a93e911f9bcd",
-    "html_size": 2486492,
+    "html_sha256": "fd737a7dc15c3a42f8f7d4857acb3d40e0b411656d2130451b3d70efc7ffc7fc",
+    "html_size": 2494836,
     "catalog_url": "https://ministry-library.cloud.run/static/catalog.json.gz?ota_bridge=1b373af75c75c8338e5be845",
     "catalog_sha256": "9cc44fa41a48bde77525724cc1fefd45dde431625c513ff16062131289d68319",
     "catalog_size": 1613312,
-    "notes": "完整對齊繁簡經節／參讀零回溯解析、SVG 嚴格白名單與 CSS 轉義防護、晨興全路徑來源展開、共讀標記保護、Mac 離線 PDF 匯入與快取安全標頭"
+    "notes": "修復共讀分享段落裁剪勾選時自動跳回頂端問題；晨興分享真正分開綱目與每日晨興（並提供可選附當日綱目）"
   },
   "patches": [
     {
