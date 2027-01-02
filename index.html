@@ -314,6 +314,16 @@
       email: '',
       getToken: async function () {
         try { return localStorage.getItem(LS_TOKEN) || pairToken || ''; } catch (_) { return pairToken || ''; }
+      },
+      signOut: async function () {
+        try { localStorage.removeItem(LS_TOKEN); } catch (_) {}
+        try {
+          if ('caches' in window) {
+            const sc = await caches.open(SHELL_CACHE);
+            await sc.delete(BUNDLE_KEY);
+          }
+        } catch (_) {}
+        window.location.href = './';
       }
     };
     document.open();
